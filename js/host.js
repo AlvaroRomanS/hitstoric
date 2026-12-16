@@ -4,7 +4,7 @@
 import { loadLibrary } from './library.js';
 import { findPreview } from './preview.js';
 import { MODES, buildDeck, isCorrectPlacement, insertCard, cardOf, makeRoomCode, makeId } from './game.js';
-import { openHostPeer, keepScreenAwake } from './net.js';
+import { openHostRoom, keepScreenAwake } from './net.js';
 import { $, escapeHtml, show, timelineHtml, toast } from './ui.js';
 
 /* global qrcode */
@@ -36,7 +36,6 @@ const state = {
 };
 
 let library = [];
-let peer = null;
 const conns = new Map(); // playerId -> DataConnection
 let upcoming = null; // Promise<{ song, preview } | null> for the next round
 let autoRevealTimer = null;
@@ -53,8 +52,8 @@ async function init() {
     state.genreIds = state.genreIds.filter((id) => library.some((g) => g.id === id));
 
     $('#loading-text').textContent = 'Opening room…';
-    peer = await openRoom();
-    peer.on('connection', handleConnection);
+    const room = await openHostRoom(makeRoomCode, handleConnection);
+    state.code = room.code;
     keepScreenAwake();
 
     setupLobbyControls();
@@ -66,20 +65,6 @@ async function init() {
     $('#error-text').textContent = err.message || String(err.type || err);
     show('error');
   }
-}
-
-async function openRoom() {
-  for (let attempt = 0; attempt < 5; attempt++) {
-    const code = makeRoomCode();
-    try {
-      const p = await openHostPeer(code);
-      state.code = code;
-      return p;
-    } catch (err) {
-      if (!err.taken) throw new Error('Could not reach the connection service. Check your internet connection.');
-    }
-  }
-  throw new Error('Could not find a free room code. Try again.');
 }
 
 function saveSettings() {

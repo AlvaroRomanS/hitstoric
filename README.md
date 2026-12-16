@@ -9,7 +9,7 @@ A party game for players in the same room. The host screen plays a short clip of
 
 Everything is free, with no accounts or keys:
 - Song clips are the 30-second previews from Apple's public iTunes Search API.
-- Phones connect directly to the host's browser (peer-to-peer with [PeerJS](https://peerjs.com)). There is no game server, and PeerJS's free public service is only used to introduce the devices to each other.
+- Phones and the host exchange small game messages through free public MQTT servers ([EMQX](https://www.emqx.com/en/mqtt/public-mqtt5-broker), with [HiveMQ](https://www.hivemq.com/mqtt/public-mqtt-broker/) as a backup). This works on any Wi-Fi or mobile network. The host's browser still runs the game, so there's no game server of our own. These are public test servers with no uptime guarantee, and anyone who guessed a room's channel could see its player names and songs.
 - The game is plain HTML/CSS/JavaScript with no build step, so any static web host works.
 
 ## Game modes
@@ -95,5 +95,5 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `js/game.js` | Game rules: deck, placement check, card insertion |
 | `js/library.js` | Reads the `songs/` folder |
 | `js/preview.js` | Finds iTunes previews (cached in the browser) |
-| `js/net.js` | Peer-to-peer connection helpers |
+| `js/net.js` | Host/player connections through the MQTT relay servers |
 | `css/style.css` | All styling |

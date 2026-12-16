@@ -1,6 +1,6 @@
 // Player screen: joins the host's room, shows the player's timeline and lets them place the song.
 
-import { openPlayerPeer, hostPeerId, keepScreenAwake } from './net.js';
+import { connectToRoom, keepScreenAwake } from './net.js';
 import { makeId } from './game.js';
 import { $, escapeHtml, show, cardHtml, mysteryCardHtml, timelineHtml, slotLabel } from './ui.js';
 
@@ -16,8 +16,9 @@ if (!token) {
   sessionStorage.setItem('needledrop.token', token);
 }
 
-let peer = null;
 let conn = null;
+let welcomed = false;
+let welcomeTimer = null;
 let playerId = null;
 let view = null;
 let wantConnected = false;
@@ -70,44 +71,42 @@ async function connect() {
     show('connecting');
   }
   setConnectionBadge(false);
+  clearTimeout(welcomeTimer);
+  welcomed = false;
+  if (conn) {
+    const old = conn;
+    conn = null;
+    old.close();
+  }
 
+  let c;
   try {
-    if (!peer || peer.destroyed) {
-      peer = await openPlayerPeer();
-      peer.on('error', onPeerError);
-      peer.on('disconnected', () => !peer.destroyed && peer.reconnect());
-    }
+    c = await connectToRoom(code);
   } catch (err) {
-    console.warn('Could not open peer', err);
-    peer = null;
+    if (err?.notFound) return roomMissing();
+    console.warn('Could not connect', err);
     return scheduleRetry();
   }
-  if (!wantConnected) return;
+  if (!wantConnected) return c.close();
 
-  if (conn) conn.close();
-  const c = peer.connect(hostPeerId(code), { reliable: true });
   conn = c;
-  const timeout = setTimeout(() => {
-    if (conn === c && !c.open) {
-      c.close();
-      scheduleRetry();
-    }
-  }, 8000);
-  c.on('open', () => {
-    clearTimeout(timeout);
-    c.send({ t: 'join', name, token });
-  });
   c.on('data', onMessage);
   c.on('close', () => conn === c && scheduleRetry());
-  c.on('error', () => conn === c && scheduleRetry());
+  c.send({ t: 'join', name, token });
+  // If nobody answers (for example a room that closed without clearing its marker), treat it as missing.
+  welcomeTimer = setTimeout(() => {
+    if (conn === c && !welcomed) {
+      conn = null;
+      c.close();
+      roomMissing();
+    }
+  }, 6000);
 }
 
-function onPeerError(err) {
-  if (err.type === 'peer-unavailable') {
-    notFoundCount += 1;
-    if (!view && notFoundCount >= 3) return fail(`Room ${code} wasn't found. Check the code, and that the host page is still open.`);
-    if (view && notFoundCount >= 10) return fail(`Room ${code} has closed. If the host started a new room, join it with the new code.`);
-  }
+function roomMissing() {
+  notFoundCount += 1;
+  if (!view) return fail(`Room ${code} wasn't found. Check the code, and that the host page is still open.`);
+  if (notFoundCount >= 3) return fail(`Room ${code} has closed. If the host started a new room, join it with the new code.`);
   scheduleRetry();
 }
 
@@ -125,6 +124,8 @@ function fail(message) {
   conn = null;
   view = null;
   sessionStorage.removeItem(SESSION_KEY);
+  clearTimeout(welcomeTimer);
+  $('#topbar-info').textContent = '';
   $('#join-error').textContent = message;
   $('#join-error').hidden = !message;
   show('join');
@@ -144,6 +145,8 @@ function setConnectionBadge(connected) {
 
 function onMessage(msg) {
   if (msg.t === 'welcome') {
+    welcomed = true;
+    clearTimeout(welcomeTimer);
     playerId = msg.playerId;
     notFoundCount = 0;
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ code, name }));
