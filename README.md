@@ -2,6 +2,8 @@
 
 A party game for players in the same room. The host screen plays a short clip of a hit song, and each player places the song in their timeline of earlier cards on their phone. A correct placement keeps the card, a wrong one discards it.
 
+**Play it at https://alvaroromans.github.io/needle-drop/**. Open **Host a game** on the device connected to your speaker, and players scan the QR code with their phones. Phones don't need to be on the same Wi-Fi.
+
 - **Host screen** (`host.html`): plays the music, so open it on the device connected to your speaker. It shows the room code and QR code, the settings and the scoreboard.
 - **Player screen** (`play.html`): each player's phone. Join by scanning the QR code or typing the room code.
 
@@ -17,9 +19,21 @@ Everything is free, with no accounts or keys:
 
 Everyone starts with one face-up card. The host sets the number of cards needed to win, which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
 
-## Running it at home
+## Updating the live site
 
-You need Python, which is already installed on this computer.
+The site is served by GitHub Pages from the `main` branch of https://github.com/AlvaroRomanS/needle-drop. After changing anything (songs included), commit and push. The site updates about a minute later:
+
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+If a phone still shows the old version, reload the page.
+
+## Running it locally (for testing changes before pushing)
+
+You need Python.
 
 1. In this folder, start the web server:
 
@@ -38,16 +52,6 @@ You need Python, which is already installed on this computer.
 3. Players scan the QR code on the host screen. Their phones must be on the same Wi-Fi.
 
 The host page must stay open for the whole game, because it holds the game. If it's closed or reloaded, the room ends and players join again with the new code. A player who reloads or whose phone sleeps rejoins automatically.
-
-## Putting it online (free)
-
-To play without running the server, upload this folder to any free static host:
-
-- **Netlify Drop**: drag the folder onto https://app.netlify.com/drop
-- **GitHub Pages**: push the folder to a GitHub repository and enable Pages
-- **Cloudflare Pages**: also free
-
-Then open `https://your-site/host.html` on the speaker device. The invite link will use your online address.
 
 ## Editing the song library
 
