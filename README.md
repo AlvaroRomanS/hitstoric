@@ -1,4 +1,6 @@
-# Needle Drop
+# Hitstoric / Hitstorico
+
+The game is called **Hitstoric** in English and **Hitstorico** in Spanish (it follows the interface language).
 
 A party game for players in the same room. The host screen plays a short clip of a hit song, and each player places the song in their timeline of earlier cards on their phone. A correct placement keeps the card, a wrong one discards it.
 
@@ -102,6 +104,8 @@ The library comes with 211 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & 
 
 The host picks which genres to use in the lobby, and the choice is remembered. A song listed in two selected genres only appears once.
 
+**Release years**: the two-handle slider in the lobby limits the game to songs released between two years (for example only 1980–1999). It spans the earliest to the latest year in the song lists, so it grows when you add older or newer songs. The genre and language counts follow it.
+
 If a song has no preview on iTunes, it's skipped automatically. Skipped songs are listed under **Songs with no preview found** on the host screen so you can fix or remove them.
 
 ## Files
@@ -111,6 +115,13 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `index.html` | Home page (host or join, interface language flags) |
 | `host.html`, `js/host.js` | Host screen: room, settings, audio, game state, reveal |
 | `play.html`, `js/player.js` | Player screen: join, timeline, placing a card |
+| `js/drag.js` | Dragging the mystery card along the timeline (cards slide out of the way) |
+| `js/ui.js` | Shared screen helpers: cards, timelines, decade colours |
+| `fonts/Flames.ttf` | The "Flames" logo and number font ([FontSpace](https://www.fontspace.com/flames-font-f25529), freeware) |
+| `img/hero.jpg` | Guitarist poster on the home page |
+| `img/swirl2.jpg` | Swirl painting behind the game screens |
+| `img/swirl3.jpg` | Blue-green swirl on the mystery song card |
+| `img/grain.svg`, `img/specks.svg`, `img/wear.svg` | Film grain and worn-print textures |
 | `js/game.js` | Game rules: song piles per language, weighted draw, placement check, card insertion |
 | `js/library.js` | Reads the `songs/` folder, including each song's language |
 | `js/i18n.js` | Interface text in Spanish and English, and the flag language picker |

@@ -19,18 +19,35 @@ export function show(viewId) {
   });
 }
 
+// Each decade gets its own card colour (see .card[data-decade] in style.css).
+export function decadeOf(year) {
+  const decade = Math.floor(Number(year) / 10) * 10;
+  if (!decade || decade < 1960) return 'old';
+  return String(Math.min(decade, 2020));
+}
+
+// Album cover for a card: a small version of the iTunes artwork, or a plain record while it loads.
+function coverHtml(art) {
+  if (!art) return '<div class="card-art card-art-empty" aria-hidden="true"></div>';
+  const small = String(art).replace('600x600bb', '200x200bb');
+  return `<img class="card-art" src="${escapeHtml(small)}" alt="" loading="lazy">`;
+}
+
 export function cardHtml(card, extraClass = '') {
-  return `<div class="card ${extraClass}">
-    <div class="card-year">${escapeHtml(card.year)}</div>
-    <div class="card-title">${escapeHtml(card.title)}</div>
-    <div class="card-artist">${escapeHtml(card.artist)}</div>
+  return `<div class="card ${extraClass}" data-decade="${decadeOf(card.year)}">
+    ${coverHtml(card.art)}
+    <div class="card-text">
+      <div class="card-year">${escapeHtml(card.year)}</div>
+      <div class="card-title">${escapeHtml(card.title)}</div>
+      <div class="card-artist">${escapeHtml(card.artist)}</div>
+    </div>
   </div>`;
 }
 
 export function mysteryCardHtml(extraClass = '') {
   return `<div class="card card-mystery ${extraClass}">
-    <div class="card-year">?</div>
-    <div class="card-title">${escapeHtml(t('song.mystery'))}</div>
+    <div class="card-art card-year">?</div>
+    <div class="card-text"><div class="card-title">${escapeHtml(t('song.mystery'))}</div></div>
   </div>`;
 }
 

@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16121c">
-  <title>Needle Drop</title>
+  <meta name="theme-color" content="#0f0c11">
+  <title>Hitstoric</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="preload" href="fonts/Flames.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module">
     import { applyTranslations, mountLanguagePicker } from './js/i18n.js';
@@ -13,14 +17,15 @@
   </script>
 </head>
 <body class="home">
+  <div class="home-backdrop" aria-hidden="true"></div>
   <div class="home-lang">
     <div id="lang-picker"></div>
   </div>
   <main class="center-view">
     <div class="hero">
-      <div class="hero-disc"><span></span></div>
-      <h1>Needle Drop</h1>
-      <p class="muted" data-i18n="home.tagline"></p>
+      <p class="kicker" data-i18n="home.kicker"></p>
+      <h1 class="logo" data-i18n="app.name">Hitstoric</h1>
+      <p class="tagline" data-i18n="home.tagline"></p>
     </div>
     <div class="home-actions">
       <a class="btn primary big" href="host.html" data-i18n="home.host"></a>
@@ -31,5 +36,6 @@
       </form>
     </div>
   </main>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 </body>
 </html>

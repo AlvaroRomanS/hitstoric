@@ -12,15 +12,17 @@ export function shuffle(list) {
   return copy;
 }
 
-// Builds one shuffled pile of songs per selected language, from the selected genres.
+// Builds one shuffled pile of songs per selected language, from the selected genres and,
+// optionally, only songs released within `years` ([from, to], inclusive).
 // Songs listed in several genres are only included once.  →  { es: [...], en: [...] }
-export function buildPools(library, genreIds, languages) {
+export function buildPools(library, genreIds, languages, years = null) {
   const pools = Object.fromEntries(languages.map((lang) => [lang, []]));
   const seen = new Set();
   for (const genre of library) {
     if (!genreIds.includes(genre.id)) continue;
     for (const song of genre.songs) {
       if (!pools[song.language]) continue;
+      if (years && (song.year < years[0] || song.year > years[1])) continue;
       const key = `${song.artist}|${song.title}`.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
@@ -69,11 +71,13 @@ export function insertCard(timeline, card) {
   return copy;
 }
 
-export function cardOf(song) {
-  return { year: song.year, artist: song.artist, title: song.title };
+// `art` is the album cover URL, when known.
+export function cardOf(song, art = null) {
+  return { year: song.year, artist: song.artist, title: song.title, art };
 }
 
-const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+// No I/O (look like 1/0) and no J/L/U/V (look alike in the Flames font the code is shown in).
+const CODE_LETTERS = 'ABCDEFGHKMNPQRSTWXYZ';
 export function makeRoomCode() {
   let code = '';
   for (let i = 0; i < 4; i++) code += CODE_LETTERS[Math.floor(Math.random() * CODE_LETTERS.length)];

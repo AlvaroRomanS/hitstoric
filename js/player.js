@@ -3,7 +3,8 @@
 
 import { connectToRoom, keepScreenAwake } from './net.js';
 import { makeId } from './game.js';
-import { $, escapeHtml, show, cardHtml, mysteryCardHtml, timelineHtml, slotLabel } from './ui.js';
+import { $, escapeHtml, show, cardHtml, timelineHtml, slotLabel } from './ui.js';
+import { setupDragTimeline } from './drag.js';
 import { t, getLang, setLang, applyTranslations } from './i18n.js';
 
 const NAME_KEY = 'needledrop.name';
@@ -27,7 +28,8 @@ let wantConnected = false;
 let retryTimer = null;
 let notFoundCount = 0;
 
-let selected = null; // chosen slot index for the current round
+let selected = null; // where the mystery card sits in the player's timeline this round
+let moved = false; // has the player moved the mystery card yet this round?
 let selectedRound = null;
 let lastRoundSeen = null;
 
@@ -49,7 +51,6 @@ function init() {
     connect();
   });
   $('#cancel-join').addEventListener('click', () => fail(''));
-  $('#board').addEventListener('click', onBoardClick);
   $('#lock-in').addEventListener('click', lockIn);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && wantConnected && !(conn && conn.open)) connect();
@@ -181,14 +182,6 @@ function canPlace() {
   return view.mode === 'together' || r.activeId === playerId;
 }
 
-function onBoardClick(e) {
-  const slot = e.target.closest('[data-slot]');
-  if (!slot || !canPlace()) return;
-  selected = Number(slot.dataset.slot);
-  selectedRound = view.round.num;
-  render();
-}
-
 function lockIn() {
   if (!canPlace() || selected === null || !conn?.open) return;
   conn.send({ t: 'place', index: selected });
@@ -222,6 +215,7 @@ function renderGame() {
 
   if (r && selectedRound !== r.num) {
     selected = null;
+    moved = false;
     selectedRound = r.num;
   }
   if (r && r.num !== lastRoundSeen) {
@@ -233,6 +227,7 @@ function renderGame() {
   const activeName = escapeHtml(active?.name ?? '?');
   const watchingOther = r && view.mode === 'turns' && r.activeId !== playerId;
   const placing = canPlace();
+  if (placing && selected === null) selected = Math.floor(mine.timeline.length / 2); // start in the middle
   const myPlacement = r?.placements[playerId];
   const banner = $('#banner');
   const board = $('#board');
@@ -250,7 +245,7 @@ function renderGame() {
   } else if (watchingOther) {
     banner.innerHTML = t(r.placements[r.activeId] !== undefined ? 'player.theyLocked' : 'player.theyPlacing', { name: activeName });
   } else if (placing) {
-    banner.textContent = t(selected === null ? 'player.listen' : 'player.happy');
+    banner.textContent = t(moved ? 'player.happy' : 'player.listen');
     banner.classList.add('turn');
   } else {
     banner.textContent = t('player.waitingReveal');
@@ -272,8 +267,13 @@ function renderGame() {
   }
 
   // Timeline
+  const boardKey = placing ? `${r.num}|${mine.timeline.length}|${getLang()}` : '';
   if (placing) {
-    board.innerHTML = interactiveTimelineHtml(mine.timeline);
+    // Rebuild only when something changed, so a drag in progress isn't interrupted by other players' updates.
+    if (board.dataset.key !== boardKey) {
+      board.innerHTML = interactiveTimelineHtml(mine.timeline);
+      attachDrag(mine.timeline);
+    }
   } else if (watchingOther && active) {
     const res = r.results?.[active.id];
     board.innerHTML = `<h3 class="board-title">${escapeHtml(t('common.timelineOf', { name: active.name }))}</h3>${timelineHtml(active.timeline, {
@@ -287,6 +287,7 @@ function renderGame() {
       highlight: r?.revealed && res?.correct ? r.song : null,
     })}`;
   }
+  board.dataset.key = boardKey;
 
   $('#lock-bar').hidden = !placing;
   $('#lock-in').disabled = selected === null;
@@ -295,17 +296,45 @@ function renderGame() {
 }
 
 function interactiveTimelineHtml(timeline) {
-  const parts = [`<h3 class="board-title">${escapeHtml(t('player.tapGap'))}</h3>`, '<div class="timeline interactive">'];
-  for (let i = 0; i <= timeline.length; i++) {
-    if (i === selected) {
-      parts.push(`<button class="slot selected" data-slot="${i}">${mysteryCardHtml('card-placed')}<span class="slot-label">${escapeHtml(slotLabel(timeline, i))}</span></button>`);
-    } else {
-      parts.push(`<button class="slot" data-slot="${i}"><span class="slot-label">＋ ${escapeHtml(slotLabel(timeline, i))}</span></button>`);
-    }
-    if (i < timeline.length) parts.push(cardHtml(timeline[i]));
-  }
+  const mystery = `<div class="card card-mystery drag" id="mystery-card" tabindex="0" aria-label="${escapeHtml(t('song.mystery'))}">
+      <div class="mystery-main">
+        <div class="card-art card-year">?</div>
+        <div class="card-text"><div class="card-title">${escapeHtml(t('song.mystery'))}</div></div>
+        <span class="grip" aria-hidden="true">⋮⋮</span>
+      </div>
+      <div class="nudge">
+        <button type="button" id="nudge-up" data-nudge="-1" aria-label="${escapeHtml(t('player.moveEarlier'))}">▲</button>
+        <button type="button" id="nudge-down" data-nudge="1" aria-label="${escapeHtml(t('player.moveLater'))}">▼</button>
+      </div>
+      <div class="slot-where" id="mystery-where" aria-live="polite"></div>
+    </div>`;
+  const parts = [`<h3 class="board-title">${escapeHtml(t('player.tapGap'))}</h3>`, '<div class="timeline draggable" id="drag-timeline">'];
+  timeline.forEach((card, i) => {
+    if (i === selected) parts.push(mystery);
+    parts.push(cardHtml(card));
+  });
+  if (selected >= timeline.length) parts.push(mystery);
   parts.push('</div>');
   return parts.join('');
+}
+
+function attachDrag(timeline) {
+  const update = () => {
+    $('#mystery-where').textContent = slotLabel(timeline, selected);
+    $('#nudge-up').disabled = selected === 0;
+    $('#nudge-down').disabled = selected === timeline.length;
+  };
+  setupDragTimeline($('#drag-timeline'), $('#mystery-card'), {
+    onMove(index) {
+      selected = index;
+      if (!moved) {
+        moved = true;
+        $('#banner').textContent = t('player.happy');
+      }
+      update();
+    },
+  });
+  update();
 }
 
 function renderScores(listEl) {

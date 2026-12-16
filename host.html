@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Needle Drop · Host</title>
+  <title>Hitstoric · Host</title>
+  <meta name="theme-color" content="#0f0c11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="preload" href="fonts/Flames.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
   <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -11,7 +16,7 @@
 </head>
 <body class="host" data-i18n-title="host.title">
   <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-disc"></span>Needle Drop</a>
+    <a class="brand" href="index.html"><span class="brand-disc"></span><span data-i18n="app.name">Hitstoric</span></a>
     <div class="topbar-right">
       <div class="topbar-info" id="topbar-info"></div>
       <div id="lang-picker"></div>
@@ -57,6 +62,14 @@
 
           <h2 data-i18n="host.genres"></h2>
           <div id="genre-options" class="options genres"></div>
+
+          <h2 data-i18n="host.years"></h2>
+          <p class="years-value"><span id="years-from"></span><span class="dash">–</span><span id="years-to"></span></p>
+          <div class="year-range" id="year-range">
+            <input type="range" id="year-from" step="1" data-i18n-aria="host.yearsFrom">
+            <input type="range" id="year-to" step="1" data-i18n-aria="host.yearsTo">
+          </div>
+          <div class="year-ends"><span id="years-min"></span><span id="years-max"></span></div>
           <p id="genre-total" class="hint"></p>
 
           <h2 data-i18n="host.cardsToWin"></h2>

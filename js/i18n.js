@@ -10,7 +10,9 @@ export const UI_LANGUAGES = {
 
 const STRINGS = {
   en: {
+    'app.name': 'Hitstoric', // the game's name changes with the language
     // Home
+    'home.kicker': 'The party game of hits through the decades',
     'home.tagline': 'Hear a hit and slot it into your timeline. Was it before or after the others?',
     'home.host': 'Host a game',
     'home.hostHint': 'The host screen plays the music. Open it on the device connected to your speaker.',
@@ -115,17 +117,24 @@ const STRINGS = {
     'player.youWrong': 'Wrong, the card is discarded.',
     'player.theyPlacing': '<strong>{name}</strong> is placing the song…',
     'player.theyLocked': '<strong>{name}</strong> is placing the song (locked in)',
-    'player.listen': 'Listen, then tap where the song belongs.',
+    'player.listen': 'Listen, then drag the mystery song to where it belongs.',
     'player.happy': 'Happy with it? Lock it in.',
     'player.waitingReveal': 'Locked in! Waiting for the reveal…',
     'player.yourTimeline': 'Your timeline',
     'player.yourTimelineCount': 'Your timeline · {n}/{target}',
-    'player.tapGap': 'Your timeline · tap a gap',
+    'player.tapGap': 'Your timeline · drag the mystery song',
+    'player.moveEarlier': 'Move earlier',
+    'host.years': 'Release years',
+    'host.yearsFrom': 'Earliest year',
+    'host.yearsTo': 'Latest year',
+    'player.moveLater': 'Move later',
     'player.youWin': 'You win!',
   },
 
   es: {
+    'app.name': 'Hitstorico',
     // Home
+    'home.kicker': 'El juego de los éxitos de todas las décadas',
     'home.tagline': 'Escucha un éxito y colócalo en tu línea temporal. ¿Salió antes o después que los demás?',
     'home.host': 'Crear partida',
     'home.hostHint': 'La pantalla del anfitrión reproduce la música. Ábrela en el dispositivo conectado al altavoz.',
@@ -230,12 +239,17 @@ const STRINGS = {
     'player.youWrong': 'Fallo, la carta se descarta.',
     'player.theyPlacing': '<strong>{name}</strong> está colocando la canción…',
     'player.theyLocked': '<strong>{name}</strong> está colocando la canción (confirmado)',
-    'player.listen': 'Escucha y pulsa donde va la canción.',
+    'player.listen': 'Escucha y arrastra la canción misteriosa a su sitio.',
     'player.happy': '¿Seguro? Confírmalo.',
     'player.waitingReveal': '¡Confirmado! Esperando a que se revele…',
     'player.yourTimeline': 'Tu línea temporal',
     'player.yourTimelineCount': 'Tu línea temporal · {n}/{target}',
-    'player.tapGap': 'Tu línea temporal · pulsa un hueco',
+    'player.tapGap': 'Tu línea temporal · arrastra la canción misteriosa',
+    'player.moveEarlier': 'Mover antes',
+    'host.years': 'Años de lanzamiento',
+    'host.yearsFrom': 'Año más antiguo',
+    'host.yearsTo': 'Año más reciente',
+    'player.moveLater': 'Mover después',
     'player.youWin': '¡Has ganado!',
   },
 };
@@ -280,8 +294,9 @@ export function applyTranslations(root = document) {
   document.documentElement.lang = current;
   root.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
   root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+  root.querySelectorAll('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   const titleKey = document.body?.dataset.i18nTitle;
-  document.title = titleKey ? `Needle Drop · ${t(titleKey)}` : 'Needle Drop';
+  document.title = titleKey ? `${t('app.name')} · ${t(titleKey)}` : t('app.name');
   document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.langChoice === current));
   });

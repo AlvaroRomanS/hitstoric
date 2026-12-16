@@ -5,7 +5,7 @@ import { loadLibrary, SONG_LANGUAGES } from './library.js';
 import { findPreview } from './preview.js';
 import { MODES, buildPools, poolsSize, drawSong, isCorrectPlacement, insertCard, cardOf, makeRoomCode, makeId } from './game.js';
 import { openHostRoom, keepScreenAwake } from './net.js';
-import { $, escapeHtml, show, timelineHtml, toast } from './ui.js';
+import { $, decadeOf, escapeHtml, show, timelineHtml, toast } from './ui.js';
 import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagSvg } from './i18n.js';
 
 /* global qrcode */
@@ -29,6 +29,7 @@ const state = {
   genreIds: saved.genreIds || null, // null = all genres
   songLanguages: (saved.songLanguages || SONG_LANGUAGES).filter((l) => SONG_LANGUAGES.includes(l)),
   spanishShare: Number.isFinite(saved.spanishShare) ? saved.spanishShare : 50, // % of Spanish songs when both are on
+  years: Array.isArray(saved.years) ? saved.years : null, // [from, to]; null = every year in the library
   players: [], // { id, token, name, connected, timeline }
   pools: {}, // { es: [...songs], en: [...songs] } still to be drawn
   round: null, // { num, song, preview, activeId, placements, revealed, results }
@@ -39,6 +40,7 @@ const state = {
 };
 
 let library = [];
+let libraryYears = [1950, 2025]; // earliest and latest year in the song lists, set after loading
 const conns = new Map(); // playerId -> connection
 let upcoming = null; // Promise<{ song, preview } | null> for the next round
 let autoRevealTimer = null;
@@ -55,6 +57,11 @@ async function init() {
     library = await loadLibrary();
     if (!state.genreIds) state.genreIds = library.map((g) => g.id);
     state.genreIds = state.genreIds.filter((id) => library.some((g) => g.id === id));
+    const allYears = library.flatMap((g) => g.songs.map((s) => s.year));
+    if (allYears.length) libraryYears = [Math.min(...allYears), Math.max(...allYears)];
+    const [lo, hi] = state.years || libraryYears;
+    const clamp = (y) => Math.min(libraryYears[1], Math.max(libraryYears[0], y));
+    state.years = [clamp(Math.min(lo, hi)), clamp(Math.max(lo, hi))];
 
     $('#loading-text').textContent = t('host.openingRoom');
     const room = await openHostRoom(makeRoomCode, handleConnection);
@@ -86,6 +93,7 @@ function saveSettings() {
       genreIds: state.genreIds,
       songLanguages: state.songLanguages,
       spanishShare: state.spanishShare,
+      years: state.years,
     })
   );
 }
@@ -214,11 +222,25 @@ function nextSong() {
 
 function dealStartingCard(player) {
   const song = nextSong();
-  player.timeline = song ? [cardOf(song)] : [];
+  if (!song) {
+    player.timeline = [];
+    return;
+  }
+  const card = cardOf(song);
+  player.timeline = [card];
+  // Fetch the album cover in the background; the card updates when it arrives.
+  findPreview(song)
+    .then((preview) => {
+      if (preview?.artworkUrl) {
+        card.art = preview.artworkUrl;
+        broadcast();
+      }
+    })
+    .catch(() => {});
 }
 
 function selectedPools() {
-  return buildPools(library, state.genreIds, state.songLanguages);
+  return buildPools(library, state.genreIds, state.songLanguages, state.years);
 }
 
 function startGame() {
@@ -343,7 +365,7 @@ function reveal() {
   if (!r || r.revealed) return;
   clearTimeout(autoRevealTimer);
   r.revealed = true;
-  const card = cardOf(r.song);
+  const card = cardOf(r.song, r.preview?.artworkUrl);
   for (const [playerId, index] of Object.entries(r.placements)) {
     const player = findPlayer(playerId);
     if (!player) continue;
@@ -419,6 +441,22 @@ function setupLobbyControls() {
     renderMix();
   });
   slider.addEventListener('change', saveSettings);
+
+  // Year range: the two handles can meet but not cross.
+  const from = $('#year-from');
+  const to = $('#year-to');
+  from.addEventListener('input', () => {
+    state.years = [Math.min(Number(from.value), state.years[1]), state.years[1]];
+    from.value = state.years[0];
+    renderLobby();
+  });
+  to.addEventListener('input', () => {
+    state.years = [state.years[0], Math.max(Number(to.value), state.years[0])];
+    to.value = state.years[1];
+    renderLobby();
+  });
+  from.addEventListener('change', saveSettings);
+  to.addEventListener('change', saveSettings);
 
   document.querySelectorAll('[data-target-step]').forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -504,7 +542,7 @@ function renderLobby() {
   // Genre counts follow the selected song languages.
   $('#genre-options').innerHTML = library
     .map((g) => {
-      const count = g.songs.filter((s) => state.songLanguages.includes(s.language)).length;
+      const count = g.songs.filter((s) => state.songLanguages.includes(s.language) && inYears(s.year)).length;
       return `<label class="option">
         <input type="checkbox" name="genre" value="${escapeHtml(g.id)}" ${state.genreIds.includes(g.id) ? 'checked' : ''}>
         <span><strong>${escapeHtml(g.name)}</strong><small>${g.error ? escapeHtml(g.error) : escapeHtml(t('common.songsCount', { n: count }))}</small></span>
@@ -513,7 +551,7 @@ function renderLobby() {
     .join('');
 
   // Song language boxes, each with how many songs it has in the selected genres.
-  const allSelectedGenres = buildPools(library, state.genreIds, SONG_LANGUAGES);
+  const allSelectedGenres = buildPools(library, state.genreIds, SONG_LANGUAGES, state.years);
   $('#song-lang-options').innerHTML = SONG_LANGUAGES.map(
     (lang) => `<label class="option">
         <input type="checkbox" name="song-lang" value="${lang}" ${state.songLanguages.includes(lang) ? 'checked' : ''}>
@@ -523,6 +561,7 @@ function renderLobby() {
   ).join('');
 
   renderMix();
+  renderYears();
 
   const pools = selectedPools();
   const total = poolsSize(pools);
@@ -532,6 +571,32 @@ function renderLobby() {
       : t('host.songsSelected', { n: total });
   $('#target-value').textContent = state.target;
   $('#start-game').disabled = !players.length || total < 2;
+}
+
+function inYears(year) {
+  return year >= state.years[0] && year <= state.years[1];
+}
+
+function renderYears() {
+  const [min, max] = libraryYears;
+  const from = $('#year-from');
+  const to = $('#year-to');
+  for (const input of [from, to]) {
+    input.min = min;
+    input.max = max;
+  }
+  if (document.activeElement !== from) from.value = state.years[0];
+  if (document.activeElement !== to) to.value = state.years[1];
+  // When both handles meet at the right end, keep "from" on top so it can still be dragged back.
+  from.style.zIndex = state.years[0] >= max - (max - min) * 0.1 ? 2 : 1;
+  const pct = (y) => `${((y - min) / (max - min || 1)) * 100}%`;
+  const track = $('#year-range');
+  track.style.setProperty('--lo', pct(state.years[0]));
+  track.style.setProperty('--hi', pct(state.years[1]));
+  $('#years-from').textContent = state.years[0];
+  $('#years-to').textContent = state.years[1];
+  $('#years-min').textContent = min;
+  $('#years-max').textContent = max;
 }
 
 function renderMix() {
@@ -624,7 +689,7 @@ function renderScoreboard(listEl) {
         <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.connected ? '' : ` <small>${escapeHtml(t('common.offline'))}</small>`}</span>
         <span class="tags">${lockedIn ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
         <span class="score">${p.timeline.length}<small>/${state.target}</small></span>
-        <span class="years">${p.timeline.map((c) => `<span>${c.year}</span>`).join('')}</span>
+        <span class="years">${p.timeline.map((c) => `<span data-decade="${decadeOf(c.year)}">${c.year}</span>`).join('')}</span>
       </li>`;
     })
     .join('');
