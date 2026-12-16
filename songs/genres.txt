@@ -7,3 +7,5 @@ Rock | rock.txt
 Hip-Hop & R&B | hiphop.txt
 Dance & Disco | dance.txt
 Latin | latin.txt
+Pop en español | espanol-pop.txt
+Rock en español | espanol-rock.txt

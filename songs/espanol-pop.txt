@@ -1,0 +1,54 @@
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+
+1966 | Raphael | Yo soy aquel | es
+1968 | Massiel | La, la, la | es
+1970 | Los Diablos | Un rayo de sol | es
+1971 | Joan Manuel Serrat | Mediterráneo | es
+1971 | Peret | Borriquito | es
+1972 | Nino Bravo | Libre | es
+1973 | Mocedades | Eres tú | es
+1978 | Camilo Sesto | Vivir así es morir de amor | es
+1978 | Julio Iglesias | Soy un truhán, soy un señor | es
+1981 | Rocío Dúrcal | La gata bajo la lluvia | es
+1984 | Miguel Bosé | Amante bandido | es
+1986 | Mecano | Me cuesta tanto olvidarte | es
+1986 | Mecano | Hijo de la Luna | es
+1986 | Alaska y Dinarama | A quién le importa | es
+1987 | Luis Miguel | Ahora te puedes marchar | es
+1989 | Juan Luis Guerra | Ojalá que llueva café | es
+1990 | Juan Luis Guerra | Burbujas de amor | es
+1991 | Presuntos Implicados | Cómo hemos cambiado | es
+1993 | Gloria Estefan | Mi tierra | es
+1993 | Carlos Vives | La gota fría | es
+1995 | Ricky Martin | María | es
+1995 | Enrique Iglesias | Experiencia religiosa | es
+1996 | Ella Baila Sola | Lo echamos a suertes | es
+1996 | Rosana | El talismán | es
+1997 | Alejandro Sanz | Corazón partío | es
+1998 | Shakira | Ciega, sordomuda | es
+1998 | Malú | Aprendiz | es
+2000 | Mónica Naranjo | Sobreviviré | es
+2000 | Paulina Rubio | Y yo sigo aquí | es
+2002 | David Bisbal | Ave María | es
+2002 | Chenoa | Cuando tú vas | es
+2002 | Juanes | A Dios le pido | es
+2003 | La Oreja de Van Gogh | Rosas | es
+2005 | Melendi | Caminando por la vida | es
+2012 | Daddy Yankee | Limbo | es
+2013 | Marc Anthony | Vivir mi vida | es
+2016 | Álvaro Soler | Sofia | es
+2017 | J Balvin | Mi Gente | es
+2017 | Pablo Alborán | Saturno | es
+2018 | Aitana | Lo malo | es
+2018 | Lola Índigo | Ya no quiero ná | es
+2018 | Bad Bunny | MÍA | es
+2019 | ROSALÍA | Con Altura | es
+2020 | C. Tangana | Tú me dejaste de querer | es
+2020 | Camilo | Vida de rico | es
+2021 | Sebastián Yatra | Tacones rojos | es
+2022 | Bizarrap | Quevedo: Bzrp Music Sessions, Vol. 52 | es
+2022 | Manuel Turizo | La Bachata | es
+2023 | Aitana | Los Ángeles | es

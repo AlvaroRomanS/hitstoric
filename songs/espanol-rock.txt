@@ -1,0 +1,35 @@
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+
+1980 | Nacha Pop | La chica de ayer | es
+1981 | Los Secretos | Déjame | es
+1983 | Loquillo y Los Trogloditas | Cadillac solitario | es
+1984 | La Unión | Lobo hombre en París | es
+1984 | Radio Futura | Escuela de calor | es
+1985 | Hombres G | Devuélveme a mi chica | es
+1985 | Hombres G | Venezia | es
+1986 | El Último de la Fila | Insurrección | es
+1987 | Duncan Dhu | En algún lugar | es
+1987 | Gabinete Caligari | Camino Soria | es
+1990 | Héroes del Silencio | Entre dos tierras | es
+1990 | Héroes del Silencio | Maldito duende | es
+1990 | Soda Stereo | De música ligera | es
+1990 | Maná | Rayando el sol | es
+1991 | Celtas Cortos | 20 de abril | es
+1993 | Los Rodríguez | Sin documentos | es
+1993 | Los Fabulosos Cadillacs | Matador | es
+1994 | Enanitos Verdes | Lamento boliviano | es
+1996 | Jarabe de Palo | La flaca | es
+1996 | Extremoduro | So payaso | es
+1997 | Maná | Clavado en un bar | es
+1997 | Andrés Calamaro | Flaca | es
+1998 | Manolo García | Pájaros de barro | es
+1999 | Estopa | Como Camarón | es
+1999 | Joaquín Sabina | 19 días y 500 noches | es
+2000 | Mägo de Oz | Fiesta pagana | es
+2002 | Amaral | Sin ti no soy nada | es
+2003 | Fito & Fitipaldis | Soldadito marinero | es
+2003 | Café Tacvba | Eres | es
+2005 | El Canto del Loco | Zapatillas | es

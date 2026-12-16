@@ -1,10 +1,15 @@
 // Finds a free 30-second preview for a song using the iTunes Search API (no account or key needed).
 // Results are cached in localStorage so each song is only looked up once per device.
 
-const CACHE_KEY = 'needledrop.previewCache.v2';
-const BAD_WORDS = ['live', 'karaoke', 'instrumental', 'remix', 'rmx', 'cover', 'tribute', 'acoustic', 'unplugged', 'demo', 'edit', 'version', 'mix', 'sped up', 'slowed'];
-// Apple's song catalog differs per country store. If the US store has no clean match, try these too.
-const STOREFRONTS = ['US', 'GB', 'ES'];
+const CACHE_KEY = 'needledrop.previewCache.v3';
+// Words in a track title that mean it isn't the original recording (English and Spanish, accents removed).
+const BAD_WORDS = [
+  'live', 'karaoke', 'instrumental', 'remix', 'rmx', 'cover', 'tribute', 'acoustic', 'unplugged', 'demo', 'edit',
+  'version', 'mix', 'sped up', 'slowed', 'directo', 'vivo', 'acustico', 'concierto', 'remezcla',
+];
+// Apple's song catalog differs per country store. Spanish songs look in the Spanish store first;
+// if the first store has no clean match, the others are tried too.
+const STOREFRONTS = { es: ['ES', 'US', 'GB'], default: ['US', 'GB', 'ES'] };
 const CLEAN_SCORE = 15; // exact-ish title + artist with no "remix/live/…" penalty
 
 let cache = {};
@@ -60,7 +65,7 @@ function scoreCandidate(song, track) {
   }
   if (fullTitle.includes(' / ') && !requested.includes(' / ')) score -= 12; // medleys
   if (/karaoke|tribute|made famous|in the style of|cover/.test(album)) score -= 15;
-  if (/\blive\b/.test(album)) score -= 4;
+  if (/\blive\b|en vivo|en directo|concierto|unplugged|\bmtv\b/.test(album)) score -= 4;
   return score;
 }
 
@@ -93,7 +98,7 @@ export async function findPreview(song) {
     const term = encodeURIComponent(`${song.artist} ${song.title}`);
     let best = null;
     let bestScore = 4; // minimum score to accept a match at all
-    for (const country of STOREFRONTS) {
+    for (const country of STOREFRONTS[song.language] || STOREFRONTS.default) {
       const tracks = await itunes(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=25&country=${country}`);
       for (const track of tracks) {
         const score = scoreCandidate(song, track);

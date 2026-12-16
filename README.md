@@ -71,9 +71,10 @@ Songs live in the `songs/` folder, with one text file per genre:
 
 ```
 songs/
-  genres.txt   ← list of genres
+  genres.txt        ← list of genres
   pop.txt
   rock.txt
+  espanol-pop.txt
   ...
 ```
 
@@ -89,6 +90,9 @@ songs/
 - Lines starting with `#` are ignored.
 - If a song plays the wrong recording, add the iTunes track ID as a 5th column to choose the exact recording: `1975 | Queen | Bohemian Rhapsody | en | 6781024437`. To find the ID, search the song on music.apple.com. The number after `?i=` in the song's link is the track ID.
 - A genre file can mix languages. The Latin list, for example, has Spanish songs and English hits by Latin artists.
+- Spanish songs are looked up in Apple's Spanish store first, which has many Spanish originals the US store doesn't. Live, acoustic and remix versions are avoided when the original is available, in English or Spanish ("En Directo", "Acústico"…).
+
+The library comes with 211 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & Disco, Latin, **Pop en español** and **Rock en español**. That's 96 songs in Spanish and 115 in English.
 
 **Genres**: add a new `.txt` file in `songs/`, then add a line to `genres.txt`:
 
