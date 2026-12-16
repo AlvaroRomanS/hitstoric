@@ -1,29 +1,31 @@
-# One song per line:   Year | Artist | Title
-# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
 
-1979 | The Sugarhill Gang | Rapper's Delight
-1982 | Grandmaster Flash & The Furious Five | The Message
-1986 | Run-DMC | Walk This Way
-1989 | Public Enemy | Fight the Power
-1990 | MC Hammer | U Can't Touch This
-1992 | Dr. Dre | Nuthin' but a "G" Thang
-1994 | The Notorious B.I.G. | Juicy
-1995 | Coolio | Gangsta's Paradise
-1996 | Fugees | Killing Me Softly with His Song
-1997 | Puff Daddy | I'll Be Missing You
-1998 | Lauryn Hill | Doo Wop (That Thing)
-1999 | Destiny's Child | Bills, Bills, Bills
-2000 | Eminem | The Real Slim Shady
-2002 | Eminem | Lose Yourself
-2003 | OutKast | Hey Ya!
-2003 | 50 Cent | In Da Club
-2005 | Kanye West | Gold Digger
-2007 | Rihanna | Umbrella
-2009 | JAY-Z | Empire State of Mind
-2012 | Macklemore & Ryan Lewis | Thrift Shop
-2015 | Kendrick Lamar | Alright
-2016 | Drake | One Dance
-2017 | Kendrick Lamar | HUMBLE.
-2018 | Childish Gambino | This Is America
-2018 | Travis Scott | SICKO MODE
-2024 | Kendrick Lamar | Not Like Us
+1979 | The Sugarhill Gang | Rapper's Delight | en
+1982 | Grandmaster Flash & The Furious Five | The Message | en
+1986 | Run-DMC | Walk This Way | en
+1989 | Public Enemy | Fight the Power | en
+1990 | MC Hammer | U Can't Touch This | en
+1992 | Dr. Dre | Nuthin' but a "G" Thang | en
+1994 | The Notorious B.I.G. | Juicy | en
+1995 | Coolio | Gangsta's Paradise | en
+1996 | Fugees | Killing Me Softly with His Song | en
+1997 | Puff Daddy | I'll Be Missing You | en
+1998 | Lauryn Hill | Doo Wop (That Thing) | en
+1999 | Destiny's Child | Bills, Bills, Bills | en
+2000 | Eminem | The Real Slim Shady | en
+2002 | Eminem | Lose Yourself | en
+2003 | OutKast | Hey Ya! | en
+2003 | 50 Cent | In Da Club | en
+2005 | Kanye West | Gold Digger | en
+2007 | Rihanna | Umbrella | en
+2009 | JAY-Z | Empire State of Mind | en
+2012 | Macklemore & Ryan Lewis | Thrift Shop | en
+2015 | Kendrick Lamar | Alright | en
+2016 | Drake | One Dance | en
+2017 | Kendrick Lamar | HUMBLE. | en
+2018 | Childish Gambino | This Is America | en
+2018 | Travis Scott | SICKO MODE | en
+2024 | Kendrick Lamar | Not Like Us | en

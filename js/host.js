@@ -1,11 +1,12 @@
 // Host ("room master") screen. This browser holds the official game state, plays the audio,
-// and sends each player a view of the game over a peer-to-peer connection.
+// and sends each player a view of the game through the relay (see net.js).
 
-import { loadLibrary } from './library.js';
+import { loadLibrary, SONG_LANGUAGES } from './library.js';
 import { findPreview } from './preview.js';
-import { MODES, buildDeck, isCorrectPlacement, insertCard, cardOf, makeRoomCode, makeId } from './game.js';
+import { MODES, buildPools, poolsSize, drawSong, isCorrectPlacement, insertCard, cardOf, makeRoomCode, makeId } from './game.js';
 import { openHostRoom, keepScreenAwake } from './net.js';
 import { $, escapeHtml, show, timelineHtml, toast } from './ui.js';
+import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagSvg } from './i18n.js';
 
 /* global qrcode */
 
@@ -23,11 +24,13 @@ const saved = (() => {
 const state = {
   code: null,
   phase: 'lobby', // lobby | playing | ended
-  mode: MODES[saved.mode] ? saved.mode : 'turns',
+  mode: MODES.includes(saved.mode) ? saved.mode : 'turns',
   target: saved.target || 10,
   genreIds: saved.genreIds || null, // null = all genres
+  songLanguages: (saved.songLanguages || SONG_LANGUAGES).filter((l) => SONG_LANGUAGES.includes(l)),
+  spanishShare: Number.isFinite(saved.spanishShare) ? saved.spanishShare : 50, // % of Spanish songs when both are on
   players: [], // { id, token, name, connected, timeline }
-  deck: [],
+  pools: {}, // { es: [...songs], en: [...songs] } still to be drawn
   round: null, // { num, song, preview, activeId, placements, revealed, results }
   roundCount: 0,
   turnIndex: 0,
@@ -36,7 +39,7 @@ const state = {
 };
 
 let library = [];
-const conns = new Map(); // playerId -> DataConnection
+const conns = new Map(); // playerId -> connection
 let upcoming = null; // Promise<{ song, preview } | null> for the next round
 let autoRevealTimer = null;
 
@@ -45,13 +48,15 @@ const audio = $('#audio');
 // ---------- Setup ----------
 
 async function init() {
+  applyTranslations();
+  mountLanguagePicker($('#lang-picker'));
   try {
-    $('#loading-text').textContent = 'Loading songs…';
+    $('#loading-text').textContent = t('host.loadingSongs');
     library = await loadLibrary();
     if (!state.genreIds) state.genreIds = library.map((g) => g.id);
     state.genreIds = state.genreIds.filter((id) => library.some((g) => g.id === id));
 
-    $('#loading-text').textContent = 'Opening room…';
+    $('#loading-text').textContent = t('host.openingRoom');
     const room = await openHostRoom(makeRoomCode, handleConnection);
     state.code = room.code;
     keepScreenAwake();
@@ -60,20 +65,34 @@ async function init() {
     setupGameControls();
     renderInvite();
     render();
+    // The host's language is everyone's language: re-render here and on every phone.
+    onLangChange(() => {
+      renderInvite();
+      broadcast();
+    });
   } catch (err) {
     console.error(err);
-    $('#error-text').textContent = err.message || String(err.type || err);
+    $('#error-text').textContent = err.code ? t(`net.${err.code}`) : err.message || String(err);
     show('error');
   }
 }
 
 function saveSettings() {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mode: state.mode, target: state.target, genreIds: state.genreIds }));
+  localStorage.setItem(
+    SETTINGS_KEY,
+    JSON.stringify({
+      mode: state.mode,
+      target: state.target,
+      genreIds: state.genreIds,
+      songLanguages: state.songLanguages,
+      spanishShare: state.spanishShare,
+    })
+  );
 }
 
 function inviteUrl() {
   const base = location.href.replace(/[^/]*([?#].*)?$/, '');
-  return `${base}play.html?room=${state.code}`;
+  return `${base}play.html?room=${state.code}&lang=${getLang()}`;
 }
 
 function renderInvite() {
@@ -88,8 +107,7 @@ function renderInvite() {
   if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
     const warning = $('#local-warning');
     warning.hidden = false;
-    warning.textContent =
-      "This page is open as \"localhost\", so phones can't use this link. Open the host page with this computer's network address instead (see README).";
+    warning.textContent = t('host.localWarning');
   }
 }
 
@@ -132,7 +150,7 @@ function handleJoin(conn, { name, token }) {
 
   if (!player) {
     if (state.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
-      conn.send({ t: 'rejected', reason: `The name "${name}" is already taken. Pick another one.` });
+      conn.send({ t: 'rejected', reason: 'nameTaken', name, lang: getLang() });
       return;
     }
     player = { id: makeId(), token, name, connected: true, timeline: [] };
@@ -155,6 +173,7 @@ function viewFor(playerId) {
     t: 'state',
     you: playerId,
     code: state.code,
+    lang: getLang(),
     phase: state.phase,
     mode: state.mode,
     target: state.target,
@@ -184,17 +203,30 @@ function findPlayer(id) {
   return state.players.find((p) => p.id === id);
 }
 
+// Chance of each song language, e.g. { es: 70, en: 30 }. Only used when both are selected.
+function languageWeights() {
+  return { es: state.spanishShare, en: 100 - state.spanishShare };
+}
+
+function nextSong() {
+  return drawSong(state.pools, languageWeights());
+}
+
 function dealStartingCard(player) {
-  const song = state.deck.pop();
+  const song = nextSong();
   player.timeline = song ? [cardOf(song)] : [];
 }
 
-function startGame() {
-  if (!state.players.length) return toast('Wait for at least one player to join.');
-  const deck = buildDeck(library, state.genreIds);
-  if (deck.length < state.players.length + 1) return toast('Not enough songs in the selected genres.');
+function selectedPools() {
+  return buildPools(library, state.genreIds, state.songLanguages);
+}
 
-  state.deck = deck;
+function startGame() {
+  if (!state.players.some((p) => p.connected)) return toast(t('host.needPlayer'));
+  const pools = selectedPools();
+  if (poolsSize(pools) < state.players.length + 1) return toast(t('host.notEnoughSongs'));
+
+  state.pools = pools;
   state.phase = 'playing';
   state.roundCount = 0;
   state.turnIndex = 0;
@@ -210,8 +242,8 @@ function startGame() {
 
 // Draws songs until one has a playable preview. Songs without one are listed for the host.
 async function prepareNext() {
-  while (state.deck.length) {
-    const song = state.deck.pop();
+  let song;
+  while ((song = nextSong())) {
     try {
       const preview = await findPreview(song);
       if (preview) {
@@ -256,7 +288,7 @@ async function nextRound(keepActiveId = null) {
   pickingRound = false;
   if (state.phase !== 'playing') return;
   if (!next) {
-    toast('Out of songs!');
+    toast(t('host.outOfSongs'));
     return endGame();
   }
 
@@ -274,7 +306,7 @@ async function nextRound(keepActiveId = null) {
 
   audio.src = next.preview.previewUrl;
   audio.currentTime = 0;
-  audio.play().catch(() => toast('Tap the record to start the music.'));
+  audio.play().catch(() => toast(t('host.tapToPlay')));
   broadcast();
 }
 
@@ -353,7 +385,7 @@ function setupLobbyControls() {
   $('#copy-link').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(inviteUrl());
-      toast('Invite link copied');
+      toast(t('host.copied'));
     } catch {
       $('#invite-link').select();
     }
@@ -372,6 +404,21 @@ function setupLobbyControls() {
     saveSettings();
     render();
   });
+
+  $('#song-lang-options').addEventListener('change', (e) => {
+    if (e.target.name !== 'song-lang') return;
+    state.songLanguages = [...document.querySelectorAll('input[name="song-lang"]:checked')].map((el) => el.value);
+    saveSettings();
+    render();
+  });
+
+  // The slider's value is the English share, so dragging toward the English flag means more English.
+  const slider = $('#mix-slider');
+  slider.addEventListener('input', () => {
+    state.spanishShare = 100 - Number(slider.value);
+    renderMix();
+  });
+  slider.addEventListener('change', saveSettings);
 
   document.querySelectorAll('[data-target-step]').forEach((btn) =>
     btn.addEventListener('click', () => {
@@ -413,14 +460,14 @@ function setupGameControls() {
     if (btn.dataset.armed) {
       clearTimeout(endArmedTimer);
       delete btn.dataset.armed;
-      btn.textContent = 'End game';
+      btn.textContent = t('host.endGame');
       return endGame();
     }
     btn.dataset.armed = '1';
-    btn.textContent = 'Click again to end';
+    btn.textContent = t('host.endConfirm');
     endArmedTimer = setTimeout(() => {
       delete btn.dataset.armed;
-      btn.textContent = 'End game';
+      btn.textContent = t('host.endGame');
     }, 3000);
   });
 }
@@ -433,7 +480,7 @@ function setStatus(html) {
 
 function render() {
   if (!state.code) return;
-  $('#topbar-info').innerHTML = `Room <strong>${state.code}</strong>`;
+  $('#topbar-info').innerHTML = `${escapeHtml(t('common.room'))} <strong>${state.code}</strong>`;
   if (state.phase === 'lobby') renderLobby();
   else if (state.phase === 'playing') renderGame();
   else renderEnded();
@@ -445,30 +492,55 @@ function renderLobby() {
   $('#player-count').textContent = players.length ? `(${players.length})` : '';
   $('#lobby-players').innerHTML = players.length
     ? players.map((p) => `<li>${escapeHtml(p.name)}</li>`).join('')
-    : '<li class="muted">Waiting for players to join…</li>';
+    : `<li class="muted">${escapeHtml(t('host.waitingPlayers'))}</li>`;
 
-  $('#mode-options').innerHTML = Object.values(MODES)
-    .map(
-      (m) => `<label class="option">
-        <input type="radio" name="mode" value="${m.id}" ${state.mode === m.id ? 'checked' : ''}>
-        <span><strong>${m.name}</strong><small>${m.blurb}</small></span>
+  $('#mode-options').innerHTML = MODES.map(
+    (id) => `<label class="option">
+        <input type="radio" name="mode" value="${id}" ${state.mode === id ? 'checked' : ''}>
+        <span><strong>${escapeHtml(t(`mode.${id}`))}</strong><small>${escapeHtml(t(`mode.${id}.blurb`))}</small></span>
       </label>`
-    )
-    .join('');
+  ).join('');
 
+  // Genre counts follow the selected song languages.
   $('#genre-options').innerHTML = library
-    .map(
-      (g) => `<label class="option">
+    .map((g) => {
+      const count = g.songs.filter((s) => state.songLanguages.includes(s.language)).length;
+      return `<label class="option">
         <input type="checkbox" name="genre" value="${escapeHtml(g.id)}" ${state.genreIds.includes(g.id) ? 'checked' : ''}>
-        <span><strong>${escapeHtml(g.name)}</strong><small>${g.error ? escapeHtml(g.error) : `${g.songs.length} songs`}</small></span>
-      </label>`
-    )
+        <span><strong>${escapeHtml(g.name)}</strong><small>${g.error ? escapeHtml(g.error) : escapeHtml(t('common.songsCount', { n: count }))}</small></span>
+      </label>`;
+    })
     .join('');
 
-  const total = buildDeck(library, state.genreIds).length;
-  $('#genre-total').textContent = `${total} songs selected`;
+  // Song language boxes, each with how many songs it has in the selected genres.
+  const allSelectedGenres = buildPools(library, state.genreIds, SONG_LANGUAGES);
+  $('#song-lang-options').innerHTML = SONG_LANGUAGES.map(
+    (lang) => `<label class="option">
+        <input type="checkbox" name="song-lang" value="${lang}" ${state.songLanguages.includes(lang) ? 'checked' : ''}>
+        <span class="flag-inline">${flagSvg(lang)}</span>
+        <span><strong>${escapeHtml(t(`songLang.${lang}`))}</strong><small>${escapeHtml(t('common.songsCount', { n: allSelectedGenres[lang].length }))}</small></span>
+      </label>`
+  ).join('');
+
+  renderMix();
+
+  const pools = selectedPools();
+  const total = poolsSize(pools);
+  $('#genre-total').textContent =
+    pools.es && pools.en
+      ? t('host.songsSelectedSplit', { n: total, es: pools.es.length, en: pools.en.length })
+      : t('host.songsSelected', { n: total });
   $('#target-value').textContent = state.target;
   $('#start-game').disabled = !players.length || total < 2;
+}
+
+function renderMix() {
+  const both = state.songLanguages.includes('es') && state.songLanguages.includes('en');
+  $('#mix').hidden = !both;
+  const slider = $('#mix-slider');
+  if (document.activeElement !== slider) slider.value = 100 - state.spanishShare;
+  slider.style.setProperty('--fill', `${100 - state.spanishShare}%`);
+  $('#mix-value').textContent = t('host.mixValue', { es: state.spanishShare, en: 100 - state.spanishShare });
 }
 
 function renderAudio() {
@@ -482,15 +554,15 @@ function renderGame() {
   const active = r && findPlayer(r.activeId);
 
   if (!r) {
-    setStatus('Picking a song…');
+    setStatus(escapeHtml(t('host.picking')));
   } else if (r.revealed) {
-    setStatus(`Round ${r.num}`);
+    setStatus(escapeHtml(t('host.round', { n: r.num })));
   } else if (state.mode === 'turns') {
-    setStatus(`Round ${r.num} · <strong>${escapeHtml(active?.name ?? '?')}</strong> is placing the song`);
+    setStatus(t('host.roundPlacing', { n: r.num, name: escapeHtml(active?.name ?? '?') }));
   } else {
     const eligible = eligiblePlayers();
     const locked = eligible.filter((p) => r.placements[p.id] !== undefined).length;
-    setStatus(`Round ${r.num} · ${locked} of ${eligible.length} locked in`);
+    setStatus(escapeHtml(t('host.roundLocked', { n: r.num, locked, total: eligible.length })));
   }
 
   // Reveal panel
@@ -500,7 +572,8 @@ function renderGame() {
       .filter((p) => r.results[p.id])
       .map((p) => {
         const res = r.results[p.id];
-        return `<li class="${res.correct ? 'good' : 'bad'}">${escapeHtml(p.name)}: ${res.correct ? 'correct, keeps the card' : 'wrong, card discarded'}</li>`;
+        const text = t(res.correct ? 'host.resultCorrect' : 'host.resultWrong', { name: p.name });
+        return `<li class="${res.correct ? 'good' : 'bad'}">${escapeHtml(text)}</li>`;
       });
     revealEl.innerHTML = `
       ${r.preview?.artworkUrl ? `<img class="art" src="${escapeHtml(r.preview.artworkUrl)}" alt="">` : ''}
@@ -508,7 +581,7 @@ function renderGame() {
         <div class="reveal-year">${r.song.year}</div>
         <div class="reveal-title">${escapeHtml(r.song.title)}</div>
         <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
-        <ul class="results">${lines.join('') || '<li class="muted">Nobody placed this one.</li>'}</ul>
+        <ul class="results">${lines.join('') || `<li class="muted">${escapeHtml(t('host.nobodyPlaced'))}</li>`}</ul>
       </div>`;
     revealEl.hidden = false;
   } else {
@@ -518,14 +591,15 @@ function renderGame() {
   $('#reveal-now').hidden = !r || r.revealed;
   $('#skip-song').hidden = !r || r.revealed;
   $('#next-song').hidden = !r?.revealed;
-  $('#next-song').textContent = state.winners.length ? 'Show the winner' : 'Next song';
+  $('#next-song').textContent = t(state.winners.length ? 'host.showWinner' : 'host.next');
+  if (!$('#end-game').dataset.armed) $('#end-game').textContent = t('host.endGame');
 
   // In turn mode, show the active player's timeline so the whole room can follow along.
   const spotlight = $('#spotlight');
   if (r && state.mode === 'turns' && active) {
     const placed = r.placements[active.id];
     const res = r.results[active.id];
-    spotlight.innerHTML = `<h3>${escapeHtml(active.name)}'s timeline</h3>${timelineHtml(active.timeline, {
+    spotlight.innerHTML = `<h3>${escapeHtml(t('common.timelineOf', { name: active.name }))}</h3>${timelineHtml(active.timeline, {
       markIndex: r.revealed ? null : placed ?? null,
       highlight: r.revealed && res?.correct ? cardOf(r.song) : null,
     })}`;
@@ -547,8 +621,8 @@ function renderScoreboard(listEl) {
       const isActive = r && state.mode === 'turns' && r.activeId === p.id;
       const winner = state.winners.includes(p.id);
       return `<li class="${p.connected ? '' : 'offline'} ${isActive ? 'active' : ''}">
-        <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.connected ? '' : ' <small>(offline)</small>'}</span>
-        <span class="tags">${lockedIn ? '<span class="tag">locked in</span>' : ''}</span>
+        <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.connected ? '' : ` <small>${escapeHtml(t('common.offline'))}</small>`}</span>
+        <span class="tags">${lockedIn ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
         <span class="score">${p.timeline.length}<small>/${state.target}</small></span>
         <span class="years">${p.timeline.map((c) => `<span>${c.year}</span>`).join('')}</span>
       </li>`;
@@ -564,7 +638,9 @@ function renderSkipped() {
 function renderEnded() {
   show('ended');
   const names = state.players.filter((p) => state.winners.includes(p.id)).map((p) => p.name);
-  $('#winner-title').textContent = names.length ? `🏆 ${names.join(' & ')} ${names.length > 1 ? 'win' : 'wins'}!` : 'Game over';
+  $('#winner-title').textContent = names.length
+    ? `🏆 ${t(names.length > 1 ? 'common.winPlural' : 'common.wins', { names: names.join(t('common.and')) })}`
+    : t('common.gameOver');
   renderScoreboard($('#final-standings'));
 }
 

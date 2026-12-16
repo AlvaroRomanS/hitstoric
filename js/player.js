@@ -1,8 +1,10 @@
 // Player screen: joins the host's room, shows the player's timeline and lets them place the song.
+// The interface language follows the host (from the invite link first, then from the game state).
 
 import { connectToRoom, keepScreenAwake } from './net.js';
 import { makeId } from './game.js';
 import { $, escapeHtml, show, cardHtml, mysteryCardHtml, timelineHtml, slotLabel } from './ui.js';
+import { t, getLang, setLang, applyTranslations } from './i18n.js';
 
 const NAME_KEY = 'needledrop.name';
 const SESSION_KEY = 'needledrop.session';
@@ -32,6 +34,7 @@ let lastRoundSeen = null;
 // ---------- Joining ----------
 
 function init() {
+  applyTranslations();
   $('#room-input').value = code;
   $('#name-input').value = name;
   $('#join-form').addEventListener('submit', (e) => {
@@ -40,7 +43,7 @@ function init() {
     name = $('#name-input').value.trim();
     if (!code || !name) return;
     localStorage.setItem(NAME_KEY, name);
-    history.replaceState(null, '', `?room=${code}`);
+    history.replaceState(null, '', `?room=${code}&lang=${getLang()}`);
     $('#join-error').hidden = true;
     notFoundCount = 0;
     connect();
@@ -67,7 +70,7 @@ async function connect() {
   wantConnected = true;
   clearTimeout(retryTimer);
   if (!view) {
-    $('#connecting-text').textContent = `Connecting to room ${code}…`;
+    $('#connecting-text').textContent = t('player.connecting', { code });
     show('connecting');
   }
   setConnectionBadge(false);
@@ -105,8 +108,8 @@ async function connect() {
 
 function roomMissing() {
   notFoundCount += 1;
-  if (!view) return fail(`Room ${code} wasn't found. Check the code, and that the host page is still open.`);
-  if (notFoundCount >= 3) return fail(`Room ${code} has closed. If the host started a new room, join it with the new code.`);
+  if (!view) return fail(t('player.notFound', { code }));
+  if (notFoundCount >= 3) return fail(t('player.closed', { code }));
   scheduleRetry();
 }
 
@@ -139,8 +142,12 @@ function setConnectionBadge(connected) {
   }
   const me = view.players.find((p) => p.id === playerId);
   info.innerHTML = connected
-    ? `${escapeHtml(me?.name ?? name)} · Room <strong>${escapeHtml(code)}</strong>`
-    : '<span class="reconnecting">Reconnecting…</span>';
+    ? `${escapeHtml(me?.name ?? name)} · ${escapeHtml(t('common.room'))} <strong>${escapeHtml(code)}</strong>`
+    : `<span class="reconnecting">${escapeHtml(t('player.reconnecting'))}</span>`;
+}
+
+function followHostLanguage(lang) {
+  if (lang && lang !== getLang()) setLang(lang, { persist: false });
 }
 
 function onMessage(msg) {
@@ -152,10 +159,12 @@ function onMessage(msg) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ code, name }));
     keepScreenAwake();
   } else if (msg.t === 'rejected') {
-    fail(msg.reason);
+    followHostLanguage(msg.lang);
+    fail(msg.reason === 'nameTaken' ? t('player.nameTaken', { name: msg.name }) : String(msg.reason || ''));
   } else if (msg.t === 'state') {
     view = msg;
     playerId = msg.you;
+    followHostLanguage(msg.lang);
     render();
   }
 }
@@ -198,10 +207,10 @@ function render() {
 function renderLobby() {
   show('lobby');
   selected = null;
-  $('#lobby-mode').textContent = `Mode: ${view.mode === 'turns' ? 'Take turns' : 'All at once'} · ${view.target} cards to win`;
+  $('#lobby-mode').textContent = t('player.lobbyMode', { mode: t(`mode.${view.mode}`), n: view.target });
   $('#lobby-players').innerHTML = view.players
     .filter((p) => p.connected)
-    .map((p) => `<li>${escapeHtml(p.name)}${p.id === playerId ? ' <small>(you)</small>' : ''}</li>`)
+    .map((p) => `<li>${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</li>`)
     .join('');
 }
 
@@ -221,6 +230,7 @@ function renderGame() {
   }
 
   const active = r && view.players.find((p) => p.id === r.activeId);
+  const activeName = escapeHtml(active?.name ?? '?');
   const watchingOther = r && view.mode === 'turns' && r.activeId !== playerId;
   const placing = canPlace();
   const myPlacement = r?.placements[playerId];
@@ -230,20 +240,20 @@ function renderGame() {
   // Banner
   banner.className = 'banner';
   if (!r) {
-    banner.textContent = 'Next song coming up…';
+    banner.textContent = t('player.nextSong');
   } else if (r.revealed) {
     const res = r.results[watchingOther ? r.activeId : playerId];
-    if (!res) banner.textContent = watchingOther ? `${active?.name ?? 'They'} didn't place this one.` : "You didn't place this one.";
-    else if (watchingOther) banner.textContent = `${active?.name}: ${res.correct ? 'correct!' : 'wrong, card discarded'}`;
-    else banner.textContent = res.correct ? 'Correct! The card is yours.' : 'Wrong, the card is discarded.';
+    if (!res) banner.textContent = watchingOther ? t('player.theyDidntPlace', { name: active?.name ?? '?' }) : t('player.youDidntPlace');
+    else if (watchingOther) banner.textContent = t(res.correct ? 'player.theyCorrect' : 'player.theyWrong', { name: active?.name ?? '?' });
+    else banner.textContent = t(res.correct ? 'player.youCorrect' : 'player.youWrong');
     if (res) banner.classList.add(res.correct ? 'good' : 'bad');
   } else if (watchingOther) {
-    banner.innerHTML = `<strong>${escapeHtml(active?.name ?? '?')}</strong> is placing the song${r.placements[r.activeId] !== undefined ? ' (locked in)' : '…'}`;
+    banner.innerHTML = t(r.placements[r.activeId] !== undefined ? 'player.theyLocked' : 'player.theyPlacing', { name: activeName });
   } else if (placing) {
-    banner.textContent = selected === null ? 'Listen, then tap where the song belongs.' : 'Happy with it? Lock it in.';
+    banner.textContent = t(selected === null ? 'player.listen' : 'player.happy');
     banner.classList.add('turn');
   } else {
-    banner.textContent = 'Locked in! Waiting for the reveal…';
+    banner.textContent = t('player.waitingReveal');
   }
 
   // Revealed song
@@ -266,13 +276,13 @@ function renderGame() {
     board.innerHTML = interactiveTimelineHtml(mine.timeline);
   } else if (watchingOther && active) {
     const res = r.results?.[active.id];
-    board.innerHTML = `<h3 class="board-title">${escapeHtml(active.name)}'s timeline</h3>${timelineHtml(active.timeline, {
+    board.innerHTML = `<h3 class="board-title">${escapeHtml(t('common.timelineOf', { name: active.name }))}</h3>${timelineHtml(active.timeline, {
       markIndex: r.revealed ? null : r.placements[active.id] ?? null,
       highlight: r.revealed && res?.correct ? r.song : null,
-    })}<h3 class="board-title">Your timeline</h3>${timelineHtml(mine.timeline)}`;
+    })}<h3 class="board-title">${escapeHtml(t('player.yourTimeline'))}</h3>${timelineHtml(mine.timeline)}`;
   } else {
     const res = r?.results?.[playerId];
-    board.innerHTML = `<h3 class="board-title">Your timeline · ${mine.timeline.length}/${view.target}</h3>${timelineHtml(mine.timeline, {
+    board.innerHTML = `<h3 class="board-title">${escapeHtml(t('player.yourTimelineCount', { n: mine.timeline.length, target: view.target }))}</h3>${timelineHtml(mine.timeline, {
       markIndex: r && !r.revealed && myPlacement !== undefined ? myPlacement : null,
       highlight: r?.revealed && res?.correct ? r.song : null,
     })}`;
@@ -285,7 +295,7 @@ function renderGame() {
 }
 
 function interactiveTimelineHtml(timeline) {
-  const parts = [`<h3 class="board-title">Your timeline · tap a gap</h3>`, '<div class="timeline interactive">'];
+  const parts = [`<h3 class="board-title">${escapeHtml(t('player.tapGap'))}</h3>`, '<div class="timeline interactive">'];
   for (let i = 0; i <= timeline.length; i++) {
     if (i === selected) {
       parts.push(`<button class="slot selected" data-slot="${i}">${mysteryCardHtml('card-placed')}<span class="slot-label">${escapeHtml(slotLabel(timeline, i))}</span></button>`);
@@ -307,8 +317,8 @@ function renderScores(listEl) {
       const winner = view.winners.includes(p.id);
       const locked = r && !r.revealed && r.placements[p.id] !== undefined;
       return `<li class="${p.connected ? '' : 'offline'}">
-        <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.id === playerId ? ' <small>(you)</small>' : ''}</span>
-        <span class="tags">${locked ? '<span class="tag">locked in</span>' : ''}</span>
+        <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</span>
+        <span class="tags">${locked ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
         <span class="score">${p.timeline.length}<small>/${view.target}</small></span>
       </li>`;
     })
@@ -319,7 +329,11 @@ function renderEnded() {
   show('ended');
   const names = view.players.filter((p) => view.winners.includes(p.id)).map((p) => p.name);
   const iWon = view.winners.includes(playerId);
-  $('#winner-title').textContent = iWon ? '🏆 You win!' : names.length ? `🏆 ${names.join(' & ')} ${names.length > 1 ? 'win' : 'wins'}!` : 'Game over';
+  $('#winner-title').textContent = iWon
+    ? `🏆 ${t('player.youWin')}`
+    : names.length
+      ? `🏆 ${t(names.length > 1 ? 'common.winPlural' : 'common.wins', { names: names.join(t('common.and')) })}`
+      : t('common.gameOver');
   renderScores($('#final-standings'));
 }
 

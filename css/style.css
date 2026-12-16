@@ -242,6 +242,38 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
 .others { margin-top: 1.5rem; }
 .others summary { cursor: pointer; color: var(--muted); margin-bottom: .6rem; }
 
+/* ---------- Languages ---------- */
+
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+.home-lang { position: absolute; top: 1rem; right: 1.2rem; }
+.lang-picker { display: flex; gap: .4rem; }
+.flag-btn {
+  width: 40px; height: 28px; padding: 0; border-radius: 6px; cursor: pointer; overflow: hidden;
+  border: 2px solid transparent; background: none; opacity: .5; transition: opacity .15s, border-color .15s, transform .15s;
+}
+.flag-btn svg, .flag-inline svg { display: block; width: 100%; height: 100%; }
+.flag-btn svg { object-fit: cover; }
+.flag-btn:hover { opacity: .85; }
+.flag-btn[aria-pressed="true"] { opacity: 1; border-color: var(--accent-2); transform: scale(1.05); }
+.flag-inline { width: 30px; height: 20px; flex: none; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px #0006; align-self: center; }
+.flag-inline svg { width: 30px; height: 20px; }
+.options.song-langs { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.options.song-langs .option { align-items: center; }
+
+.mix-row { display: flex; align-items: center; gap: .8rem; }
+.mix-value { text-align: center; font-weight: 700; color: var(--accent-2); margin: .5rem 0 0; }
+#mix-slider {
+  flex: 1; appearance: none; -webkit-appearance: none; height: 8px; border-radius: 4px; padding: 0; border: none;
+  /* Yellow (Spanish) share on the left, blue (English) share on the right. --fill is the English share. */
+  background: linear-gradient(to right, #F1BF00 0, #F1BF00 calc(100% - var(--fill, 50%)), #3b6fd8 calc(100% - var(--fill, 50%)), #3b6fd8 100%);
+}
+#mix-slider:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
+#mix-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); cursor: grab;
+  box-shadow: 0 2px 6px #0008;
+}
+#mix-slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--text); border: 3px solid var(--bg); cursor: grab; }
+
 /* ---------- Misc ---------- */
 
 .spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--accent); animation: spin .9s linear infinite; }

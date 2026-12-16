@@ -1,5 +1,7 @@
 // Small DOM helpers shared by the host and player screens.
 
+import { t } from './i18n.js';
+
 export function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -28,12 +30,13 @@ export function cardHtml(card, extraClass = '') {
 export function mysteryCardHtml(extraClass = '') {
   return `<div class="card card-mystery ${extraClass}">
     <div class="card-year">?</div>
-    <div class="card-title">Mystery song</div>
+    <div class="card-title">${escapeHtml(t('song.mystery'))}</div>
   </div>`;
 }
 
 // Read-only timeline. Optionally shows a mystery card at slot `markIndex`.
-export function timelineHtml(timeline, { markIndex = null, markHtml = mysteryCardHtml('card-placed'), highlight = null } = {}) {
+export function timelineHtml(timeline, { markIndex = null, markHtml = null, highlight = null } = {}) {
+  markHtml ??= mysteryCardHtml('card-placed');
   const parts = [];
   for (let i = 0; i <= timeline.length; i++) {
     if (i === markIndex) parts.push(markHtml);
@@ -49,11 +52,11 @@ export function timelineHtml(timeline, { markIndex = null, markHtml = mysteryCar
 export function slotLabel(timeline, index) {
   const before = timeline[index - 1];
   const after = timeline[index];
-  if (!before && !after) return 'Place it here';
-  if (!before) return `Before ${after.year}`;
-  if (!after) return `After ${before.year}`;
-  if (before.year === after.year) return `Also ${before.year}`;
-  return `Between ${before.year} and ${after.year}`;
+  if (!before && !after) return t('slot.only');
+  if (!before) return t('slot.before', { year: after.year });
+  if (!after) return t('slot.after', { year: before.year });
+  if (before.year === after.year) return t('slot.same', { year: before.year });
+  return t('slot.between', { a: before.year, b: after.year });
 }
 
 export function toast(message, ms = 2500) {

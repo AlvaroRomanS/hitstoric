@@ -1,27 +1,29 @@
-# One song per line:   Year | Artist | Title
-# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
 
-1977 | Donna Summer | I Feel Love
-1977 | Bee Gees | Stayin' Alive
-1978 | Village People | Y.M.C.A.
-1978 | Chic | Le Freak
-1983 | New Order | Blue Monday
-1989 | Technotronic | Pump Up the Jam
-1990 | Snap! | The Power
-1993 | Haddaway | What Is Love
-1997 | Daft Punk | Around the World
-1998 | Cher | Believe
-1999 | Darude | Sandstorm
-2000 | Daft Punk | One More Time
-2000 | Modjo | Lady (Hear Me Tonight)
-2004 | Eric Prydz | Call on Me
-2005 | Madonna | Hung Up
-2009 | David Guetta | When Love Takes Over
-2011 | Avicii | Levels
-2012 | Swedish House Mafia | Don't You Worry Child
-2013 | Daft Punk | Get Lucky
-2013 | Avicii | Wake Me Up
-2014 | Calvin Harris | Summer
-2015 | Major Lazer | Lean On
-2016 | The Chainsmokers | Closer
-2022 | Beyoncé | BREAK MY SOUL
+1977 | Donna Summer | I Feel Love | en
+1977 | Bee Gees | Stayin' Alive | en
+1978 | Village People | Y.M.C.A. | en
+1978 | Chic | Le Freak | en
+1983 | New Order | Blue Monday | en
+1989 | Technotronic | Pump Up the Jam | en
+1990 | Snap! | The Power | en
+1993 | Haddaway | What Is Love | en
+1997 | Daft Punk | Around the World | en
+1998 | Cher | Believe | en
+1999 | Darude | Sandstorm | en
+2000 | Daft Punk | One More Time | en
+2000 | Modjo | Lady (Hear Me Tonight) | en
+2004 | Eric Prydz | Call on Me | en
+2005 | Madonna | Hung Up | en
+2009 | David Guetta | When Love Takes Over | en
+2011 | Avicii | Levels | en
+2012 | Swedish House Mafia | Don't You Worry Child | en
+2013 | Daft Punk | Get Lucky | en
+2013 | Avicii | Wake Me Up | en
+2014 | Calvin Harris | Summer | en
+2015 | Major Lazer | Lean On | en
+2016 | The Chainsmokers | Closer | en
+2022 | Beyoncé | BREAK MY SOUL | en

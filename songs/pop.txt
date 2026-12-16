@@ -1,33 +1,34 @@
-# One song per line:   Year | Artist | Title
-# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
 # Lines starting with # are ignored.
 
-1963 | The Beatles | I Want to Hold Your Hand
-1966 | The Beach Boys | Good Vibrations
-1976 | ABBA | Dancing Queen
-1979 | Michael Jackson | Don't Stop 'Til You Get Enough
-1983 | Eurythmics | Sweet Dreams (Are Made of This)
-1984 | Wham! | Wake Me Up Before You Go-Go
-1984 | Madonna | Like a Virgin
-1987 | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me)
-1987 | Rick Astley | Never Gonna Give You Up
-1990 | Madonna | Vogue
-1996 | Spice Girls | Wannabe
-1998 | Britney Spears | ...Baby One More Time
-1999 | Backstreet Boys | I Want It That Way
-2001 | Kylie Minogue | Can't Get You Out of My Head
-2003 | Beyoncé | Crazy in Love
-2006 | Nelly Furtado | Maneater
-2008 | Lady Gaga | Poker Face
-2010 | Katy Perry | Firework
-2011 | Adele | Someone Like You
-2014 | Taylor Swift | Shake It Off
-2014 | Mark Ronson | Uptown Funk
-2017 | Ed Sheeran | Shape of You
-2019 | Billie Eilish | bad guy
-2019 | The Weeknd | Blinding Lights
-2020 | Dua Lipa | Levitating
-2021 | Olivia Rodrigo | drivers license
-2022 | Harry Styles | As It Was
-2023 | Miley Cyrus | Flowers
-2024 | Sabrina Carpenter | Espresso
+1963 | The Beatles | I Want to Hold Your Hand | en
+1966 | The Beach Boys | Good Vibrations | en
+1976 | ABBA | Dancing Queen | en
+1979 | Michael Jackson | Don't Stop 'Til You Get Enough | en
+1983 | Eurythmics | Sweet Dreams (Are Made of This) | en
+1984 | Wham! | Wake Me Up Before You Go-Go | en
+1984 | Madonna | Like a Virgin | en
+1987 | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me) | en
+1987 | Rick Astley | Never Gonna Give You Up | en
+1990 | Madonna | Vogue | en
+1996 | Spice Girls | Wannabe | en
+1998 | Britney Spears | ...Baby One More Time | en
+1999 | Backstreet Boys | I Want It That Way | en
+2001 | Kylie Minogue | Can't Get You Out of My Head | en
+2003 | Beyoncé | Crazy in Love | en
+2006 | Nelly Furtado | Maneater | en
+2008 | Lady Gaga | Poker Face | en
+2010 | Katy Perry | Firework | en
+2011 | Adele | Someone Like You | en
+2014 | Taylor Swift | Shake It Off | en
+2014 | Mark Ronson | Uptown Funk | en
+2017 | Ed Sheeran | Shape of You | en
+2019 | Billie Eilish | bad guy | en
+2019 | The Weeknd | Blinding Lights | en
+2020 | Dua Lipa | Levitating | en
+2021 | Olivia Rodrigo | drivers license | en
+2022 | Harry Styles | As It Was | en
+2023 | Miley Cyrus | Flowers | en
+2024 | Sabrina Carpenter | Espresso | en

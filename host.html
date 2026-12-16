@@ -9,48 +9,64 @@
   <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
   <script type="module" src="js/host.js"></script>
 </head>
-<body class="host">
+<body class="host" data-i18n-title="host.title">
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-disc"></span>Needle Drop</a>
-    <div class="topbar-info" id="topbar-info"></div>
+    <div class="topbar-right">
+      <div class="topbar-info" id="topbar-info"></div>
+      <div id="lang-picker"></div>
+    </div>
   </header>
 
   <main>
     <section data-view="loading" class="center-view">
       <div class="spinner"></div>
-      <p id="loading-text">Opening room…</p>
+      <p id="loading-text"></p>
     </section>
 
     <section data-view="lobby" hidden>
       <div class="lobby-grid">
         <div class="panel invite">
-          <h2>Join the room</h2>
+          <h2 data-i18n="host.joinRoom"></h2>
           <div id="qr" class="qr"></div>
           <div class="room-code" id="room-code"></div>
-          <div class="invite-link"><input id="invite-link" readonly><button id="copy-link" class="btn small">Copy</button></div>
+          <div class="invite-link"><input id="invite-link" readonly><button id="copy-link" class="btn small" data-i18n="host.copy"></button></div>
           <p id="local-warning" class="warning" hidden></p>
-          <p class="hint">Playing too? Join on your phone. This screen plays the music, so connect it to a speaker.</p>
+          <p class="hint" data-i18n="host.playingToo"></p>
         </div>
 
         <div class="panel">
-          <h2>Players <span class="count" id="player-count"></span></h2>
+          <h2><span data-i18n="common.players"></span> <span class="count" id="player-count"></span></h2>
           <ul id="lobby-players" class="player-list"></ul>
 
-          <h2>Mode</h2>
+          <h2 data-i18n="host.mode"></h2>
           <div id="mode-options" class="options"></div>
 
-          <h2>Genres</h2>
+          <h2 data-i18n="host.songLanguages"></h2>
+          <div id="song-lang-options" class="options song-langs"></div>
+
+          <div id="mix" class="mix" hidden>
+            <h2 data-i18n="host.mix"></h2>
+            <div class="mix-row">
+              <span class="flag-inline" title="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span>
+              <input type="range" id="mix-slider" min="0" max="100" step="5" aria-labelledby="mix-value">
+              <span class="flag-inline" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="mix-uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="mix-uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#mix-uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#mix-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>
+            </div>
+            <p id="mix-value" class="mix-value"></p>
+          </div>
+
+          <h2 data-i18n="host.genres"></h2>
           <div id="genre-options" class="options genres"></div>
           <p id="genre-total" class="hint"></p>
 
-          <h2>Cards to win</h2>
+          <h2 data-i18n="host.cardsToWin"></h2>
           <div class="stepper">
             <button class="btn small" data-target-step="-1">−</button>
             <span id="target-value"></span>
             <button class="btn small" data-target-step="1">+</button>
           </div>
 
-          <button id="start-game" class="btn primary big">Start game</button>
+          <button id="start-game" class="btn primary big" data-i18n="host.start"></button>
         </div>
       </div>
     </section>
@@ -61,32 +77,32 @@
           <div class="status" id="round-status"></div>
 
           <div class="player-deck" id="deck-area">
-            <button id="play-toggle" class="record" aria-label="Play or pause">
+            <button id="play-toggle" class="record" aria-label="Play / pause">
               <span class="record-label"><span id="play-icon">▶</span></span>
             </button>
             <div class="progress"><div id="progress-bar"></div></div>
             <div class="row">
-              <button id="replay" class="btn small">↺ From the start</button>
+              <button id="replay" class="btn small" data-i18n="host.fromStart"></button>
             </div>
           </div>
 
           <div id="reveal" class="reveal" hidden></div>
 
           <div class="row actions">
-            <button id="reveal-now" class="btn">Reveal now</button>
-            <button id="skip-song" class="btn ghost">Skip this song</button>
-            <button id="next-song" class="btn primary" hidden>Next song</button>
+            <button id="reveal-now" class="btn" data-i18n="host.revealNow"></button>
+            <button id="skip-song" class="btn ghost" data-i18n="host.skip"></button>
+            <button id="next-song" class="btn primary" hidden></button>
           </div>
 
           <div id="spotlight"></div>
         </div>
 
         <div class="panel">
-          <h2>Players</h2>
+          <h2 data-i18n="common.players"></h2>
           <ul id="scoreboard" class="scoreboard"></ul>
-          <button id="end-game" class="btn ghost small">End game</button>
+          <button id="end-game" class="btn ghost small"></button>
           <details class="skipped" id="skipped-wrap" hidden>
-            <summary>Songs with no preview found</summary>
+            <summary data-i18n="host.noPreview"></summary>
             <ul id="skipped"></ul>
           </details>
         </div>
@@ -97,14 +113,14 @@
       <div class="panel ended">
         <h1 id="winner-title"></h1>
         <ul id="final-standings" class="scoreboard"></ul>
-        <button id="back-to-lobby" class="btn primary big">Back to lobby</button>
+        <button id="back-to-lobby" class="btn primary big" data-i18n="host.backToLobby"></button>
       </div>
     </section>
 
     <section data-view="error" class="center-view" hidden>
-      <h2>Something went wrong</h2>
+      <h2 data-i18n="host.errorTitle"></h2>
       <p id="error-text"></p>
-      <button class="btn" onclick="location.reload()">Try again</button>
+      <button class="btn" onclick="location.reload()" data-i18n="host.tryAgain"></button>
     </section>
   </main>
 

@@ -107,7 +107,7 @@ export async function openHostRoom(makeCode, onConnection) {
     BROKERS.map((url) => connectBroker(url, { clientId: `nd-probe-${hostId}-${BROKERS.indexOf(url)}`, reconnectPeriod: 0 }))
   );
   const probes = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
-  if (!probes.length) throw new Error('Could not reach the connection servers. Check your internet connection.');
+  if (!probes.length) throw Object.assign(new Error('Could not reach the connection servers.'), { code: 'unreachable' });
 
   // Pick a code that no other open room is using.
   let code = null;
@@ -117,7 +117,7 @@ export async function openHostRoom(makeCode, onConnection) {
     if (!found) code = candidate;
   }
   probes.forEach((c) => c.end(true));
-  if (!code) throw new Error('Could not find a free room code. Try again.');
+  if (!code) throw Object.assign(new Error('Could not find a free room code.'), { code: 'noFreeCode' });
 
   const t = topics(code);
   const conns = new Map(); // player client id -> Connection

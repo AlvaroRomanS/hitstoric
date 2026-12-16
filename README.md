@@ -19,6 +19,18 @@ Everything is free, with no accounts or keys:
 
 Everyone starts with one face-up card. The host sets the number of cards needed to win, which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
 
+## Languages
+
+The game has two separate language settings.
+
+**Interface language (Spanish or English).** Pick it with the flags at the top of the home page, or on the host screen. The host's choice is used on everyone's phone:
+- The invite link and QR code include it (`&lang=es`), so the join screen is already in the right language.
+- If the host changes it during the game, every phone switches straight away.
+
+The choice is remembered on the host's device. All interface text is in `js/i18n.js`.
+
+**Song languages.** In the host lobby, tick **Spanish**, **English** or both. When both are ticked, the **Language mix** slider sets how likely each song is to be in each language, for example 70% Spanish and 30% English. Each song is drawn using those chances. If one language runs out of songs, the other one is used. The counts under the genres and languages show how many songs match the current choice.
+
 ## Updating the live site
 
 The site is served by GitHub Pages from the `main` branch of https://github.com/AlvaroRomanS/needle-drop. After changing anything (songs included), commit and push. The site updates about a minute later:
@@ -65,15 +77,18 @@ songs/
   ...
 ```
 
-**Songs**: one per line, as `Year | Artist | Title`:
+**Songs**: one per line, as `Year | Artist | Title | Language`:
 
 ```
-1975 | Queen | Bohemian Rhapsody
+1975 | Queen | Bohemian Rhapsody | en
+2002 | Las Ketchup | Aserejé | es
 ```
 
 - The year shown in the game is the one you write, so set it to the year you want players to guess.
+- **Language** is the language the song is sung in: `es` for Spanish or `en` for English. `español`, `spanish`, `inglés` and `english` also work. A line with a missing or unknown language is skipped, and the browser console lists it.
 - Lines starting with `#` are ignored.
-- If a song plays the wrong recording, add the iTunes track ID as a 4th column to choose the exact recording: `1975 | Queen | Bohemian Rhapsody | 6781024437`. To find the ID, search the song on music.apple.com. The number after `?i=` in the song's link is the track ID.
+- If a song plays the wrong recording, add the iTunes track ID as a 5th column to choose the exact recording: `1975 | Queen | Bohemian Rhapsody | en | 6781024437`. To find the ID, search the song on music.apple.com. The number after `?i=` in the song's link is the track ID.
+- A genre file can mix languages. The Latin list, for example, has Spanish songs and English hits by Latin artists.
 
 **Genres**: add a new `.txt` file in `songs/`, then add a line to `genres.txt`:
 
@@ -89,11 +104,12 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 
 | File | What it does |
 | --- | --- |
-| `index.html` | Home page (host or join) |
+| `index.html` | Home page (host or join, interface language flags) |
 | `host.html`, `js/host.js` | Host screen: room, settings, audio, game state, reveal |
 | `play.html`, `js/player.js` | Player screen: join, timeline, placing a card |
-| `js/game.js` | Game rules: deck, placement check, card insertion |
-| `js/library.js` | Reads the `songs/` folder |
+| `js/game.js` | Game rules: song piles per language, weighted draw, placement check, card insertion |
+| `js/library.js` | Reads the `songs/` folder, including each song's language |
+| `js/i18n.js` | Interface text in Spanish and English, and the flag language picker |
 | `js/preview.js` | Finds iTunes previews (cached in the browser) |
 | `js/net.js` | Host/player connections through the MQTT relay servers |
 | `css/style.css` | All styling |

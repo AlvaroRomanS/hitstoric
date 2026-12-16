@@ -1,9 +1,7 @@
 // Pure game helpers, kept free of networking and DOM so the rules are easy to change later.
 
-export const MODES = {
-  turns: { id: 'turns', name: 'Take turns', blurb: 'Each player gets their own song, one at a time.' },
-  together: { id: 'together', name: 'All at once', blurb: 'Everyone places the same song in their own timeline.' },
-};
+// Mode names and descriptions live in i18n.js under mode.<id> and mode.<id>.blurb.
+export const MODES = ['turns', 'together'];
 
 export function shuffle(list) {
   const copy = list.slice();
@@ -14,20 +12,45 @@ export function shuffle(list) {
   return copy;
 }
 
-// Builds a shuffled deck from the selected genres, dropping duplicates that appear in several genres.
-export function buildDeck(library, genreIds) {
+// Builds one shuffled pile of songs per selected language, from the selected genres.
+// Songs listed in several genres are only included once.  →  { es: [...], en: [...] }
+export function buildPools(library, genreIds, languages) {
+  const pools = Object.fromEntries(languages.map((lang) => [lang, []]));
   const seen = new Set();
-  const songs = [];
   for (const genre of library) {
     if (!genreIds.includes(genre.id)) continue;
     for (const song of genre.songs) {
+      if (!pools[song.language]) continue;
       const key = `${song.artist}|${song.title}`.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
-      songs.push(song);
+      pools[song.language].push(song);
     }
   }
-  return shuffle(songs);
+  for (const lang of Object.keys(pools)) pools[lang] = shuffle(pools[lang]);
+  return pools;
+}
+
+export function poolsSize(pools) {
+  return Object.values(pools).reduce((sum, pile) => sum + pile.length, 0);
+}
+
+// Draws the next song. `weights` gives each language's chance, e.g. { es: 70, en: 30 }.
+// When a language runs out, the remaining ones are used.
+export function drawSong(pools, weights) {
+  const available = Object.keys(pools).filter((lang) => pools[lang].length);
+  if (!available.length) return null;
+  const total = available.reduce((sum, lang) => sum + Math.max(0, weights[lang] ?? 0), 0);
+  if (total <= 0) {
+    const lang = available[Math.floor(Math.random() * available.length)];
+    return pools[lang].pop();
+  }
+  let roll = Math.random() * total;
+  for (const lang of available) {
+    roll -= Math.max(0, weights[lang] ?? 0);
+    if (roll < 0) return pools[lang].pop();
+  }
+  return pools[available[available.length - 1]].pop();
 }
 
 // A timeline is kept sorted by year. A slot index i means "before the card currently at i"

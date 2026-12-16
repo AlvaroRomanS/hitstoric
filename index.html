@@ -6,20 +6,28 @@
   <meta name="theme-color" content="#16121c">
   <title>Needle Drop</title>
   <link rel="stylesheet" href="css/style.css">
+  <script type="module">
+    import { applyTranslations, mountLanguagePicker } from './js/i18n.js';
+    mountLanguagePicker(document.getElementById('lang-picker'));
+    applyTranslations();
+  </script>
 </head>
 <body class="home">
+  <div class="home-lang">
+    <div id="lang-picker"></div>
+  </div>
   <main class="center-view">
     <div class="hero">
       <div class="hero-disc"><span></span></div>
       <h1>Needle Drop</h1>
-      <p class="muted">Hear a hit and slot it into your timeline. Was it before or after the others?</p>
+      <p class="muted" data-i18n="home.tagline"></p>
     </div>
     <div class="home-actions">
-      <a class="btn primary big" href="host.html">Host a game</a>
-      <p class="hint">The host screen plays the music. Open it on the device connected to your speaker.</p>
+      <a class="btn primary big" href="host.html" data-i18n="home.host"></a>
+      <p class="hint" data-i18n="home.hostHint"></p>
       <form class="join-inline" action="play.html">
-        <input name="room" maxlength="4" placeholder="Room code" autocapitalize="characters" autocomplete="off" required>
-        <button class="btn" type="submit">Join</button>
+        <input name="room" maxlength="4" autocapitalize="characters" autocomplete="off" required data-i18n-placeholder="home.codePlaceholder">
+        <button class="btn" type="submit" data-i18n="home.join"></button>
       </form>
     </div>
   </main>

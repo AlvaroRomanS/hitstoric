@@ -9,7 +9,7 @@
   <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
   <script type="module" src="js/player.js"></script>
 </head>
-<body class="player">
+<body class="player" data-i18n-title="player.title">
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-disc"></span>Needle Drop</a>
     <div class="topbar-info" id="topbar-info"></div>
@@ -18,31 +18,31 @@
   <main>
     <section data-view="join" class="center-view">
       <form id="join-form" class="panel join-form">
-        <h1>Join a game</h1>
-        <label>Room code
+        <h1 data-i18n="player.joinTitle"></h1>
+        <label><span data-i18n="player.roomCode"></span>
           <input id="room-input" name="room" autocomplete="off" autocapitalize="characters" maxlength="4" required placeholder="ABCD">
         </label>
-        <label>Your name
-          <input id="name-input" name="name" autocomplete="nickname" maxlength="20" required placeholder="Name">
+        <label><span data-i18n="player.yourName"></span>
+          <input id="name-input" name="name" autocomplete="nickname" maxlength="20" required data-i18n-placeholder="player.namePlaceholder">
         </label>
         <p id="join-error" class="warning" hidden></p>
-        <button class="btn primary big" type="submit">Join</button>
+        <button class="btn primary big" type="submit" data-i18n="player.join"></button>
       </form>
     </section>
 
     <section data-view="connecting" class="center-view" hidden>
       <div class="spinner"></div>
-      <p id="connecting-text">Connecting…</p>
-      <button id="cancel-join" class="btn ghost small">Cancel</button>
+      <p id="connecting-text"></p>
+      <button id="cancel-join" class="btn ghost small" data-i18n="player.cancel"></button>
     </section>
 
     <section data-view="lobby" class="center-view" hidden>
       <div class="panel">
-        <h1>You're in!</h1>
+        <h1 data-i18n="player.youreIn"></h1>
         <p class="muted" id="lobby-mode"></p>
-        <h2>Players</h2>
+        <h2 data-i18n="common.players"></h2>
         <ul id="lobby-players" class="player-list"></ul>
-        <p class="hint">Waiting for the host to start the game…</p>
+        <p class="hint" data-i18n="player.waitingHost"></p>
       </div>
     </section>
 
@@ -51,10 +51,10 @@
       <div id="reveal" class="reveal compact" hidden></div>
       <div id="board"></div>
       <div class="lock-bar" id="lock-bar" hidden>
-        <button id="lock-in" class="btn primary big" disabled>Lock in</button>
+        <button id="lock-in" class="btn primary big" disabled data-i18n="player.lockIn"></button>
       </div>
       <details class="others">
-        <summary>Scores</summary>
+        <summary data-i18n="player.scores"></summary>
         <ul id="scores" class="scoreboard"></ul>
       </details>
     </section>
@@ -63,7 +63,7 @@
       <div class="panel ended">
         <h1 id="winner-title"></h1>
         <ul id="final-standings" class="scoreboard"></ul>
-        <p class="hint">The host can start a new game from the lobby.</p>
+        <p class="hint" data-i18n="player.newGameHint"></p>
       </div>
     </section>
   </main>
