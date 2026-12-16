@@ -1,0 +1,9 @@
+# Genre list. One genre per line:   Display name | file in this folder
+# To add a genre: create a new .txt file in this folder and add a line here.
+# Lines starting with # are ignored.
+
+Pop | pop.txt
+Rock | rock.txt
+Hip-Hop & R&B | hiphop.txt
+Dance & Disco | dance.txt
+Latin | latin.txt

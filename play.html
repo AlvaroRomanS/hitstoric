@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16121c">
+  <title>Needle Drop · Play</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script type="module" src="js/player.js"></script>
+</head>
+<body class="player">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-disc"></span>Needle Drop</a>
+    <div class="topbar-info" id="topbar-info"></div>
+  </header>
+
+  <main>
+    <section data-view="join" class="center-view">
+      <form id="join-form" class="panel join-form">
+        <h1>Join a game</h1>
+        <label>Room code
+          <input id="room-input" name="room" autocomplete="off" autocapitalize="characters" maxlength="4" required placeholder="ABCD">
+        </label>
+        <label>Your name
+          <input id="name-input" name="name" autocomplete="nickname" maxlength="20" required placeholder="Name">
+        </label>
+        <p id="join-error" class="warning" hidden></p>
+        <button class="btn primary big" type="submit">Join</button>
+      </form>
+    </section>
+
+    <section data-view="connecting" class="center-view" hidden>
+      <div class="spinner"></div>
+      <p id="connecting-text">Connecting…</p>
+      <button id="cancel-join" class="btn ghost small">Cancel</button>
+    </section>
+
+    <section data-view="lobby" class="center-view" hidden>
+      <div class="panel">
+        <h1>You're in!</h1>
+        <p class="muted" id="lobby-mode"></p>
+        <h2>Players</h2>
+        <ul id="lobby-players" class="player-list"></ul>
+        <p class="hint">Waiting for the host to start the game…</p>
+      </div>
+    </section>
+
+    <section data-view="game" hidden>
+      <div class="banner" id="banner"></div>
+      <div id="reveal" class="reveal compact" hidden></div>
+      <div id="board"></div>
+      <div class="lock-bar" id="lock-bar" hidden>
+        <button id="lock-in" class="btn primary big" disabled>Lock in</button>
+      </div>
+      <details class="others">
+        <summary>Scores</summary>
+        <ul id="scores" class="scoreboard"></ul>
+      </details>
+    </section>
+
+    <section data-view="ended" class="center-view" hidden>
+      <div class="panel ended">
+        <h1 id="winner-title"></h1>
+        <ul id="final-standings" class="scoreboard"></ul>
+        <p class="hint">The host can start a new game from the lobby.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

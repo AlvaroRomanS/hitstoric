@@ -1,0 +1,323 @@
+// Player screen: joins the host's room, shows the player's timeline and lets them place the song.
+
+import { openPlayerPeer, hostPeerId, keepScreenAwake } from './net.js';
+import { makeId } from './game.js';
+import { $, escapeHtml, show, cardHtml, mysteryCardHtml, timelineHtml, slotLabel } from './ui.js';
+
+const NAME_KEY = 'needledrop.name';
+const SESSION_KEY = 'needledrop.session';
+
+const params = new URLSearchParams(location.search);
+let code = (params.get('room') || '').toUpperCase();
+let name = localStorage.getItem(NAME_KEY) || '';
+let token = sessionStorage.getItem('needledrop.token');
+if (!token) {
+  token = makeId();
+  sessionStorage.setItem('needledrop.token', token);
+}
+
+let peer = null;
+let conn = null;
+let playerId = null;
+let view = null;
+let wantConnected = false;
+let retryTimer = null;
+let notFoundCount = 0;
+
+let selected = null; // chosen slot index for the current round
+let selectedRound = null;
+let lastRoundSeen = null;
+
+// ---------- Joining ----------
+
+function init() {
+  $('#room-input').value = code;
+  $('#name-input').value = name;
+  $('#join-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    code = $('#room-input').value.trim().toUpperCase();
+    name = $('#name-input').value.trim();
+    if (!code || !name) return;
+    localStorage.setItem(NAME_KEY, name);
+    history.replaceState(null, '', `?room=${code}`);
+    $('#join-error').hidden = true;
+    notFoundCount = 0;
+    connect();
+  });
+  $('#cancel-join').addEventListener('click', () => fail(''));
+  $('#board').addEventListener('click', onBoardClick);
+  $('#lock-in').addEventListener('click', lockIn);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && wantConnected && !(conn && conn.open)) connect();
+  });
+
+  // Rejoin automatically after a page reload in the same tab.
+  const session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+  if (session && session.code === code && session.name) {
+    name = session.name;
+    connect();
+  } else {
+    show('join');
+    (code ? $('#name-input') : $('#room-input')).focus();
+  }
+}
+
+async function connect() {
+  wantConnected = true;
+  clearTimeout(retryTimer);
+  if (!view) {
+    $('#connecting-text').textContent = `Connecting to room ${code}…`;
+    show('connecting');
+  }
+  setConnectionBadge(false);
+
+  try {
+    if (!peer || peer.destroyed) {
+      peer = await openPlayerPeer();
+      peer.on('error', onPeerError);
+      peer.on('disconnected', () => !peer.destroyed && peer.reconnect());
+    }
+  } catch (err) {
+    console.warn('Could not open peer', err);
+    peer = null;
+    return scheduleRetry();
+  }
+  if (!wantConnected) return;
+
+  if (conn) conn.close();
+  const c = peer.connect(hostPeerId(code), { reliable: true });
+  conn = c;
+  const timeout = setTimeout(() => {
+    if (conn === c && !c.open) {
+      c.close();
+      scheduleRetry();
+    }
+  }, 8000);
+  c.on('open', () => {
+    clearTimeout(timeout);
+    c.send({ t: 'join', name, token });
+  });
+  c.on('data', onMessage);
+  c.on('close', () => conn === c && scheduleRetry());
+  c.on('error', () => conn === c && scheduleRetry());
+}
+
+function onPeerError(err) {
+  if (err.type === 'peer-unavailable') {
+    notFoundCount += 1;
+    if (!view && notFoundCount >= 3) return fail(`Room ${code} wasn't found. Check the code, and that the host page is still open.`);
+    if (view && notFoundCount >= 10) return fail(`Room ${code} has closed. If the host started a new room, join it with the new code.`);
+  }
+  scheduleRetry();
+}
+
+function scheduleRetry() {
+  if (!wantConnected) return;
+  setConnectionBadge(false);
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(connect, 2000);
+}
+
+function fail(message) {
+  wantConnected = false;
+  clearTimeout(retryTimer);
+  if (conn) conn.close();
+  conn = null;
+  view = null;
+  sessionStorage.removeItem(SESSION_KEY);
+  $('#join-error').textContent = message;
+  $('#join-error').hidden = !message;
+  show('join');
+}
+
+function setConnectionBadge(connected) {
+  const info = $('#topbar-info');
+  if (!view) {
+    info.textContent = '';
+    return;
+  }
+  const me = view.players.find((p) => p.id === playerId);
+  info.innerHTML = connected
+    ? `${escapeHtml(me?.name ?? name)} · Room <strong>${escapeHtml(code)}</strong>`
+    : '<span class="reconnecting">Reconnecting…</span>';
+}
+
+function onMessage(msg) {
+  if (msg.t === 'welcome') {
+    playerId = msg.playerId;
+    notFoundCount = 0;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ code, name }));
+    keepScreenAwake();
+  } else if (msg.t === 'rejected') {
+    fail(msg.reason);
+  } else if (msg.t === 'state') {
+    view = msg;
+    playerId = msg.you;
+    render();
+  }
+}
+
+// ---------- Placing ----------
+
+function me() {
+  return view?.players.find((p) => p.id === playerId);
+}
+
+function canPlace() {
+  const r = view?.round;
+  if (!r || r.revealed || r.placements[playerId] !== undefined) return false;
+  return view.mode === 'together' || r.activeId === playerId;
+}
+
+function onBoardClick(e) {
+  const slot = e.target.closest('[data-slot]');
+  if (!slot || !canPlace()) return;
+  selected = Number(slot.dataset.slot);
+  selectedRound = view.round.num;
+  render();
+}
+
+function lockIn() {
+  if (!canPlace() || selected === null || !conn?.open) return;
+  conn.send({ t: 'place', index: selected });
+  $('#lock-in').disabled = true;
+}
+
+// ---------- Rendering ----------
+
+function render() {
+  setConnectionBadge(true);
+  if (view.phase === 'lobby') return renderLobby();
+  if (view.phase === 'ended') return renderEnded();
+  renderGame();
+}
+
+function renderLobby() {
+  show('lobby');
+  selected = null;
+  $('#lobby-mode').textContent = `Mode: ${view.mode === 'turns' ? 'Take turns' : 'All at once'} · ${view.target} cards to win`;
+  $('#lobby-players').innerHTML = view.players
+    .filter((p) => p.connected)
+    .map((p) => `<li>${escapeHtml(p.name)}${p.id === playerId ? ' <small>(you)</small>' : ''}</li>`)
+    .join('');
+}
+
+function renderGame() {
+  show('game');
+  const r = view.round;
+  const mine = me();
+  if (!mine) return;
+
+  if (r && selectedRound !== r.num) {
+    selected = null;
+    selectedRound = r.num;
+  }
+  if (r && r.num !== lastRoundSeen) {
+    lastRoundSeen = r.num;
+    if (canPlace() && navigator.vibrate) navigator.vibrate(150);
+  }
+
+  const active = r && view.players.find((p) => p.id === r.activeId);
+  const watchingOther = r && view.mode === 'turns' && r.activeId !== playerId;
+  const placing = canPlace();
+  const myPlacement = r?.placements[playerId];
+  const banner = $('#banner');
+  const board = $('#board');
+
+  // Banner
+  banner.className = 'banner';
+  if (!r) {
+    banner.textContent = 'Next song coming up…';
+  } else if (r.revealed) {
+    const res = r.results[watchingOther ? r.activeId : playerId];
+    if (!res) banner.textContent = watchingOther ? `${active?.name ?? 'They'} didn't place this one.` : "You didn't place this one.";
+    else if (watchingOther) banner.textContent = `${active?.name}: ${res.correct ? 'correct!' : 'wrong, card discarded'}`;
+    else banner.textContent = res.correct ? 'Correct! The card is yours.' : 'Wrong, the card is discarded.';
+    if (res) banner.classList.add(res.correct ? 'good' : 'bad');
+  } else if (watchingOther) {
+    banner.innerHTML = `<strong>${escapeHtml(active?.name ?? '?')}</strong> is placing the song${r.placements[r.activeId] !== undefined ? ' (locked in)' : '…'}`;
+  } else if (placing) {
+    banner.textContent = selected === null ? 'Listen, then tap where the song belongs.' : 'Happy with it? Lock it in.';
+    banner.classList.add('turn');
+  } else {
+    banner.textContent = 'Locked in! Waiting for the reveal…';
+  }
+
+  // Revealed song
+  const revealEl = $('#reveal');
+  if (r?.revealed && r.song) {
+    revealEl.innerHTML = `
+      ${r.song.artworkUrl ? `<img class="art" src="${escapeHtml(r.song.artworkUrl)}" alt="">` : ''}
+      <div>
+        <div class="reveal-year">${r.song.year}</div>
+        <div class="reveal-title">${escapeHtml(r.song.title)}</div>
+        <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
+      </div>`;
+    revealEl.hidden = false;
+  } else {
+    revealEl.hidden = true;
+  }
+
+  // Timeline
+  if (placing) {
+    board.innerHTML = interactiveTimelineHtml(mine.timeline);
+  } else if (watchingOther && active) {
+    const res = r.results?.[active.id];
+    board.innerHTML = `<h3 class="board-title">${escapeHtml(active.name)}'s timeline</h3>${timelineHtml(active.timeline, {
+      markIndex: r.revealed ? null : r.placements[active.id] ?? null,
+      highlight: r.revealed && res?.correct ? r.song : null,
+    })}<h3 class="board-title">Your timeline</h3>${timelineHtml(mine.timeline)}`;
+  } else {
+    const res = r?.results?.[playerId];
+    board.innerHTML = `<h3 class="board-title">Your timeline · ${mine.timeline.length}/${view.target}</h3>${timelineHtml(mine.timeline, {
+      markIndex: r && !r.revealed && myPlacement !== undefined ? myPlacement : null,
+      highlight: r?.revealed && res?.correct ? r.song : null,
+    })}`;
+  }
+
+  $('#lock-bar').hidden = !placing;
+  $('#lock-in').disabled = selected === null;
+
+  renderScores($('#scores'));
+}
+
+function interactiveTimelineHtml(timeline) {
+  const parts = [`<h3 class="board-title">Your timeline · tap a gap</h3>`, '<div class="timeline interactive">'];
+  for (let i = 0; i <= timeline.length; i++) {
+    if (i === selected) {
+      parts.push(`<button class="slot selected" data-slot="${i}">${mysteryCardHtml('card-placed')}<span class="slot-label">${escapeHtml(slotLabel(timeline, i))}</span></button>`);
+    } else {
+      parts.push(`<button class="slot" data-slot="${i}"><span class="slot-label">＋ ${escapeHtml(slotLabel(timeline, i))}</span></button>`);
+    }
+    if (i < timeline.length) parts.push(cardHtml(timeline[i]));
+  }
+  parts.push('</div>');
+  return parts.join('');
+}
+
+function renderScores(listEl) {
+  const r = view.round;
+  listEl.innerHTML = view.players
+    .slice()
+    .sort((a, b) => b.timeline.length - a.timeline.length)
+    .map((p) => {
+      const winner = view.winners.includes(p.id);
+      const locked = r && !r.revealed && r.placements[p.id] !== undefined;
+      return `<li class="${p.connected ? '' : 'offline'}">
+        <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.id === playerId ? ' <small>(you)</small>' : ''}</span>
+        <span class="tags">${locked ? '<span class="tag">locked in</span>' : ''}</span>
+        <span class="score">${p.timeline.length}<small>/${view.target}</small></span>
+      </li>`;
+    })
+    .join('');
+}
+
+function renderEnded() {
+  show('ended');
+  const names = view.players.filter((p) => view.winners.includes(p.id)).map((p) => p.name);
+  const iWon = view.winners.includes(playerId);
+  $('#winner-title').textContent = iWon ? '🏆 You win!' : names.length ? `🏆 ${names.join(' & ')} ${names.length > 1 ? 'win' : 'wins'}!` : 'Game over';
+  renderScores($('#final-standings'));
+}
+
+init();

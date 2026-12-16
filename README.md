@@ -1,0 +1,95 @@
+# Needle Drop
+
+A party game for players in the same room. The host screen plays a short clip of a hit song, and each player places the song in their timeline of earlier cards on their phone. A correct placement keeps the card, a wrong one discards it.
+
+- **Host screen** (`host.html`): plays the music, so open it on the device connected to your speaker. It shows the room code and QR code, the settings and the scoreboard.
+- **Player screen** (`play.html`): each player's phone. Join by scanning the QR code or typing the room code.
+
+Everything is free, with no accounts or keys:
+- Song clips are the 30-second previews from Apple's public iTunes Search API.
+- Phones connect directly to the host's browser (peer-to-peer with [PeerJS](https://peerjs.com)). There is no game server, and PeerJS's free public service is only used to introduce the devices to each other.
+- The game is plain HTML/CSS/JavaScript with no build step, so any static web host works.
+
+## Game modes
+
+- **Take turns**: each round, one player places the song in their own timeline while everyone else watches.
+- **All at once**: everyone places the same song in their own timeline. The answer is revealed when everyone has locked in, or when the host presses **Reveal now**.
+
+Everyone starts with one face-up card. The host sets the number of cards needed to win, which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
+
+## Running it at home
+
+You need Python, which is already installed on this computer.
+
+1. In this folder, start the web server:
+
+   ```powershell
+   python -m http.server 8000 --bind 0.0.0.0
+   ```
+
+   If Windows asks whether to allow Python through the firewall, allow it on **private networks**.
+
+2. On the host computer, open the host page using the computer's **network address**, not `localhost`. That way the invite link and QR code work on phones:
+
+   `http://<this computer's IP>:8000/host.html` (for example `http://10.181.26.12:8000/host.html`)
+
+   To find the address, run `ipconfig` and look for "IPv4 Address" under your Wi-Fi adapter.
+
+3. Players scan the QR code on the host screen. Their phones must be on the same Wi-Fi.
+
+The host page must stay open for the whole game, because it holds the game. If it's closed or reloaded, the room ends and players join again with the new code. A player who reloads or whose phone sleeps rejoins automatically.
+
+## Putting it online (free)
+
+To play without running the server, upload this folder to any free static host:
+
+- **Netlify Drop**: drag the folder onto https://app.netlify.com/drop
+- **GitHub Pages**: push the folder to a GitHub repository and enable Pages
+- **Cloudflare Pages**: also free
+
+Then open `https://your-site/host.html` on the speaker device. The invite link will use your online address.
+
+## Editing the song library
+
+Songs live in the `songs/` folder, with one text file per genre:
+
+```
+songs/
+  genres.txt   ← list of genres
+  pop.txt
+  rock.txt
+  ...
+```
+
+**Songs**: one per line, as `Year | Artist | Title`:
+
+```
+1975 | Queen | Bohemian Rhapsody
+```
+
+- The year shown in the game is the one you write, so set it to the year you want players to guess.
+- Lines starting with `#` are ignored.
+- If a song plays the wrong recording, add the iTunes track ID as a 4th column to choose the exact recording: `1975 | Queen | Bohemian Rhapsody | 6781024437`. To find the ID, search the song on music.apple.com. The number after `?i=` in the song's link is the track ID.
+
+**Genres**: add a new `.txt` file in `songs/`, then add a line to `genres.txt`:
+
+```
+80s Classics | eighties.txt
+```
+
+The host picks which genres to use in the lobby, and the choice is remembered. A song listed in two selected genres only appears once.
+
+If a song has no preview on iTunes, it's skipped automatically. Skipped songs are listed under **Songs with no preview found** on the host screen so you can fix or remove them.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Home page (host or join) |
+| `host.html`, `js/host.js` | Host screen: room, settings, audio, game state, reveal |
+| `play.html`, `js/player.js` | Player screen: join, timeline, placing a card |
+| `js/game.js` | Game rules: deck, placement check, card insertion |
+| `js/library.js` | Reads the `songs/` folder |
+| `js/preview.js` | Finds iTunes previews (cached in the browser) |
+| `js/net.js` | Peer-to-peer connection helpers |
+| `css/style.css` | All styling |

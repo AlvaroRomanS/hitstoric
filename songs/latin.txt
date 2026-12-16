@@ -1,0 +1,27 @@
+# One song per line:   Year | Artist | Title
+# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+
+1958 | Ritchie Valens | La Bamba
+1970 | Santana | Oye Como Va
+1985 | Miami Sound Machine | Conga
+1987 | Gipsy Kings | Bamboléo
+1994 | Selena | Bidi Bidi Bom Bom
+1998 | Ricky Martin | La Copa de la Vida
+1999 | Ricky Martin | Livin' la Vida Loca
+1999 | Enrique Iglesias | Bailamos
+2001 | Shakira | Whenever, Wherever
+2002 | Las Ketchup | Aserejé
+2004 | Daddy Yankee | Gasolina
+2006 | Shakira | Hips Don't Lie
+2010 | Shakira | Waka Waka (This Time for Africa)
+2010 | Don Omar | Danza Kuduro
+2013 | Romeo Santos | Propuesta Indecente
+2014 | Enrique Iglesias | Bailando
+2015 | Nicky Jam | El Perdón
+2017 | Luis Fonsi | Despacito
+2018 | ROSALÍA | MALAMENTE
+2018 | Cardi B | I Like It
+2019 | Daddy Yankee | Con Calma
+2022 | Bad Bunny | Ojitos Lindos
+2022 | KAROL G | PROVENZA
+2023 | Bizarrap | Shakira: Bzrp Music Sessions, Vol. 53

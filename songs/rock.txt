@@ -1,0 +1,32 @@
+# One song per line:   Year | Artist | Title
+# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+
+1965 | The Rolling Stones | (I Can't Get No) Satisfaction
+1967 | The Doors | Light My Fire
+1968 | The Jimi Hendrix Experience | All Along the Watchtower
+1969 | Creedence Clearwater Revival | Bad Moon Rising
+1971 | Led Zeppelin | Stairway to Heaven
+1974 | Lynyrd Skynyrd | Sweet Home Alabama
+1975 | Queen | Bohemian Rhapsody
+1977 | Fleetwood Mac | Dreams
+1979 | Pink Floyd | Another Brick in the Wall, Pt. 2
+1980 | AC/DC | Back in Black
+1981 | Journey | Don't Stop Believin'
+1982 | Survivor | Eye of the Tiger
+1983 | The Police | Every Breath You Take
+1984 | Bruce Springsteen | Born in the U.S.A.
+1985 | Dire Straits | Money for Nothing
+1986 | Bon Jovi | Livin' on a Prayer
+1987 | Guns N' Roses | Welcome to the Jungle
+1991 | Nirvana | Smells Like Teen Spirit
+1991 | R.E.M. | Losing My Religion
+1992 | Red Hot Chili Peppers | Under the Bridge
+1995 | Oasis | Wonderwall
+1999 | Red Hot Chili Peppers | Scar Tissue
+2001 | The Strokes | Last Nite
+2003 | The White Stripes | Seven Nation Army
+2003 | Linkin Park | Numb
+2004 | Franz Ferdinand | Take Me Out
+2008 | Kings of Leon | Use Somebody
+2013 | Arctic Monkeys | Do I Wanna Know?
+2017 | Imagine Dragons | Believer

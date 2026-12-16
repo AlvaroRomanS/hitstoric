@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Needle Drop · Host</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script type="module" src="js/host.js"></script>
+</head>
+<body class="host">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-disc"></span>Needle Drop</a>
+    <div class="topbar-info" id="topbar-info"></div>
+  </header>
+
+  <main>
+    <section data-view="loading" class="center-view">
+      <div class="spinner"></div>
+      <p id="loading-text">Opening room…</p>
+    </section>
+
+    <section data-view="lobby" hidden>
+      <div class="lobby-grid">
+        <div class="panel invite">
+          <h2>Join the room</h2>
+          <div id="qr" class="qr"></div>
+          <div class="room-code" id="room-code"></div>
+          <div class="invite-link"><input id="invite-link" readonly><button id="copy-link" class="btn small">Copy</button></div>
+          <p id="local-warning" class="warning" hidden></p>
+          <p class="hint">Playing too? Join on your phone. This screen plays the music, so connect it to a speaker.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Players <span class="count" id="player-count"></span></h2>
+          <ul id="lobby-players" class="player-list"></ul>
+
+          <h2>Mode</h2>
+          <div id="mode-options" class="options"></div>
+
+          <h2>Genres</h2>
+          <div id="genre-options" class="options genres"></div>
+          <p id="genre-total" class="hint"></p>
+
+          <h2>Cards to win</h2>
+          <div class="stepper">
+            <button class="btn small" data-target-step="-1">−</button>
+            <span id="target-value"></span>
+            <button class="btn small" data-target-step="1">+</button>
+          </div>
+
+          <button id="start-game" class="btn primary big">Start game</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="game" hidden>
+      <div class="game-grid">
+        <div class="panel stage">
+          <div class="status" id="round-status"></div>
+
+          <div class="player-deck" id="deck-area">
+            <button id="play-toggle" class="record" aria-label="Play or pause">
+              <span class="record-label"><span id="play-icon">▶</span></span>
+            </button>
+            <div class="progress"><div id="progress-bar"></div></div>
+            <div class="row">
+              <button id="replay" class="btn small">↺ From the start</button>
+            </div>
+          </div>
+
+          <div id="reveal" class="reveal" hidden></div>
+
+          <div class="row actions">
+            <button id="reveal-now" class="btn">Reveal now</button>
+            <button id="skip-song" class="btn ghost">Skip this song</button>
+            <button id="next-song" class="btn primary" hidden>Next song</button>
+          </div>
+
+          <div id="spotlight"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Players</h2>
+          <ul id="scoreboard" class="scoreboard"></ul>
+          <button id="end-game" class="btn ghost small">End game</button>
+          <details class="skipped" id="skipped-wrap" hidden>
+            <summary>Songs with no preview found</summary>
+            <ul id="skipped"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="ended" hidden>
+      <div class="panel ended">
+        <h1 id="winner-title"></h1>
+        <ul id="final-standings" class="scoreboard"></ul>
+        <button id="back-to-lobby" class="btn primary big">Back to lobby</button>
+      </div>
+    </section>
+
+    <section data-view="error" class="center-view" hidden>
+      <h2>Something went wrong</h2>
+      <p id="error-text"></p>
+      <button class="btn" onclick="location.reload()">Try again</button>
+    </section>
+  </main>
+
+  <audio id="audio" preload="auto"></audio>
+</body>
+</html>

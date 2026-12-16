@@ -1,0 +1,3 @@
+This project is a game very similar to the popular table game "Hitster". In Hitster, players scan a QR code on the back of a card, which then plays a chunk of popular hit song through their phone. On the front of the card is the release year, artist and name of the song. The objective is not exactly to guess the exact release year, but to position the card in the correct place amongst other face-up cards they have in front of them from previous correct guesses.
+
+This version is supposed to be a fully digital version of Hitster. The game mechanics are mostly the same, but I would like each player to play on their device simultaneously.

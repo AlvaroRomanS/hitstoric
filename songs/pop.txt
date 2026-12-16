@@ -1,0 +1,33 @@
+# One song per line:   Year | Artist | Title
+# Optional 4th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+
+1963 | The Beatles | I Want to Hold Your Hand
+1966 | The Beach Boys | Good Vibrations
+1976 | ABBA | Dancing Queen
+1979 | Michael Jackson | Don't Stop 'Til You Get Enough
+1983 | Eurythmics | Sweet Dreams (Are Made of This)
+1984 | Wham! | Wake Me Up Before You Go-Go
+1984 | Madonna | Like a Virgin
+1987 | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me)
+1987 | Rick Astley | Never Gonna Give You Up
+1990 | Madonna | Vogue
+1996 | Spice Girls | Wannabe
+1998 | Britney Spears | ...Baby One More Time
+1999 | Backstreet Boys | I Want It That Way
+2001 | Kylie Minogue | Can't Get You Out of My Head
+2003 | Beyoncé | Crazy in Love
+2006 | Nelly Furtado | Maneater
+2008 | Lady Gaga | Poker Face
+2010 | Katy Perry | Firework
+2011 | Adele | Someone Like You
+2014 | Taylor Swift | Shake It Off
+2014 | Mark Ronson | Uptown Funk
+2017 | Ed Sheeran | Shape of You
+2019 | Billie Eilish | bad guy
+2019 | The Weeknd | Blinding Lights
+2020 | Dua Lipa | Levitating
+2021 | Olivia Rodrigo | drivers license
+2022 | Harry Styles | As It Was
+2023 | Miley Cyrus | Flowers
+2024 | Sabrina Carpenter | Espresso
