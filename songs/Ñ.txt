@@ -1,0 +1,190 @@
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+# Made from Ñ.csv with tools/csv-to-songs.py.
+
+1972 | Nino Bravo | Libre | es
+1972 | Nino Bravo | Un Beso Y Una Flor | es
+# 1978 | Asfalto | Días de Escuela | es
+1978 | Tequila | Rock And Roll en la Plaza del Pueblo | es
+1981 | Tequila | Salta!!! | es
+1978 | Topo | Mis Amigos Donde Estaran | es
+# 1978 | Willie Colón & Rubén Blades | Pedro Navaja | es
+# 1979 | Tequila | Me Vuelvo Loco | es
+1980 | Antonio Flores | No Dudaría | es
+1980 | Nacha Pop | Chica de ayer | es
+# 1981 | Barón Rojo | Baron Rojo | es
+1981 | Los Secretos | Déjame | es
+1982 | Leño | Sorprendente | es
+1982 | Miguel Ríos | Bienvenidos | es
+1982 | Obus | Dinero, Dinero | es
+1983 | Barón Rojo | Siempre Estás Allí | es
+1983 | Los Burros | Huesos | es
+1984 | Alaska Y Dinarama | Ni tú ni nadie | es
+1984 | Obus | Vamos Muy Bien | es
+1984 | Radio Futura | Escuela de Calor | es
+1985 | Alarma | Frio | es
+# 1985 | Barón Rojo | Breakthoven | es
+# 1985 | Barón Rojo | Caso Perdido | es
+# 1985 | Barón Rojo | Cuerdas de Acero | es
+1985 | Barón Rojo | Hijos de Caín | es
+1980 | Joaquín Sabina | Pongamos Que Hablo de Madrid | es
+1985 | Obus | Te Visitará la Muerte | es
+1985 | Rosendo | Loco por Incordiar | es
+1986 | Duncan Dhu | Cien gaviotas | es
+1986 | El Último De La Fila | Insurrección | es
+1986 | Mecano | Cruz de navajas | es
+1986 | Mecano | Hijo de la Luna | es
+1986 | Mecano | Me Cuesta Tanto Olvidarte | es
+1987 | Barricada | A Toda Velocidad | es
+1987 | Duncan Dhu | En algún lugar | es
+1987 | Duncan Dhu | Una calle de París | es
+1988 | Danza Invisible | Sabor de amor - Versión 1988 | es
+1988 | Heroes Del Silencio | Héroe de leyenda | es
+1988 | Heroes Del Silencio | Mar adentro | es
+1988 | Joaquín Sabina | Quién Me Ha Robado el Mes de Abril | es
+1988 | Loquillo Y Los Trogloditas | El rompeolas | es
+1988 | Mecano | Me Colé en una Fiesta | es
+1988 | Mecano | Un Año Mas | es
+1988 | Rosendo | Flojos de pantalón | es
+1989 | La Frontera | El Limite | es
+1983 | Loquillo | El ritmo del garaje | es
+1989 | The Refrescos | Aquí No Hay Playa | es
+1986 | Barricada | No Hay Tregua | es
+1990 | Heroes Del Silencio | Entre dos tierras | es
+1990 | Heroes Del Silencio | Maldito duende | es
+1990 | La Guardia | Cuando Brille el Sol | es
+# 1990 | Obus | Venganza | es
+1990 | Soda Stereo | De Música Ligera | es
+1991 | Celtas Cortos | 20 de abril | es
+1991 | Celtas Cortos | Cuéntame un cuento | es
+1981 | Obus | Va a Estallar el Obus | es
+1991 | Seguridad Social | Chiquilla | es
+# 1992 | Doctor Deseo | Corazon de Tango | es
+1992 | Joaquín Sabina | Conductores Suicidas | es
+1992 | Joaquín Sabina | La del Pirata Cojo | es
+1992 | Joaquín Sabina | Y Nos Dieron las Diez | es
+1992 | Medina Azahara | Necesito Respirar | es
+1992 | Platero Y Tu | El roce de tu cuerpo | es
+1993 | Heroes Del Silencio | La sirena varada | es
+1993 | Los Rodriguez | Sin documentos | es
+1993 | Platero Y Tu | Tras la barra | es
+1993 | Seguridad Social | Quiero tener tu presencia | es
+1985 | Alarma | Preparado Para El Rock And Roll | es
+1994 | Joaquín Sabina | Más de Cien Mentiras | es
+1994 | Joaquín Sabina | Por el Bulevar de los Sueños Rotos | es
+1994 | Platero Y Tu | Hay poco rock'n'roll | es
+1992 | Barricada | En Blanco Y Negro | es
+1995 | Heroes Del Silencio | La chispa adecuada | es
+1995 | Los Rodriguez | Para no olvidar | es
+# 1996 | Barón Rojo & Obus | Te Espero en el Infierno | es
+1996 | Jarabe De Palo | El lado oscuro | es
+1996 | Jarabe De Palo | La flaca | es
+1997 | Andrés Calamaro | Flaca | es
+# 1997 | Dover | Devil Came to Me | es
+# 1997 | Dover | Serenade | es
+1981 | Leño | Maneras de Vivir | es
+1997 | Maná | Clavado en Un Bar | es
+1997 | Maná | En El Muelle de San Blas | es
+# 1997 | Platero Y Tu & Robe | Si miro a las nubes (feat. Robe) | es
+1997 | Platero Y Tu | Alucinante | es
+1998 | Extremoduro | Salir | es
+1998 | Fito y Fitipaldis | Quiero beber hasta perder el control | es
+1998 | Fito y Fitipaldis | Rojitas las orejas | es
+1998 | Manolo Garcia | Pajaros de Barro | es
+1982 | Mecano | Maquillaje | es
+1982 | Barón Rojo | Los Rockeros Van al Infierno | es
+1978 | Burning | Que Hace una Chica Como Tu en un Sitio Como Este | es
+# 1999 | Dover | Cherry Lee | es
+1999 | Estopa | Cacho a Cacho | es
+1999 | Estopa | Como Camarón | es
+1999 | Estopa | Me Falta el Aliento | es
+1999 | Estopa | Por la Raja de Tu Falda | es
+1999 | Joaquín Sabina | 19 Dias y 500 Noches | es
+1999 | Joaquín Sabina | El Caso de la Rubia Platino | es
+1999 | M-Clan | Llamando a la tierra | es
+1999 | M-Clan | Quedate a dormir | es
+1999 | Santana & Maná | Corazon Espinado | es
+2000 | Amaral | Cómo hablar | es
+2000 | La Oreja de Van Gogh | Pop | es
+1984 | La Unión | Lobo-hombre en París | es
+1966 | Los Bravos | Black Is Black | es
+# 1989 | Los Suaves | Palabras Para Julia | es
+2000 | Mägo de Oz | Fiesta Pagana | es
+2000 | Platero Y Tu | Entre dos mares | es
+1985 | Rosendo | Agradecido | es
+2001 | Café Quijano | Desde Brasil | es
+2001 | Café Quijano | La taberna del Buda | es
+# 2001 | Dover | King George | es
+2001 | Estopa | Vino Tinto | es
+# 2001 | Extrechinato y Tu | Rojitas | es
+2001 | Loquillo Y Los Trogloditas | Feo Fuerte y Formal | es
+2001 | M-Clan | Carolina | es
+2002 | Amaral | Sin ti no soy nada | es
+2002 | Amaral | Toda la noche en la calle | es
+2002 | Extremoduro | Stand By | es
+# 2002 | Jaime Urrutia & Andrés Calamaro & Bunbury & Loquillo | ¿Dónde estás? (feat. Bunbury, Andrés Calamaro y Loquillo) | es
+2002 | Las Ketchup | The Ketchup Song (Aserejé) | es
+# 2002 | Revolver | Odio | es
+2003 | Babasonicos | Irresponsables | es
+2003 | El Canto Del Loco | Insoportable | es
+2003 | El Canto Del Loco | La Madre de Jose | es
+2003 | El Canto Del Loco | Una Foto en Blanco y Negro | es
+2003 | La Oreja de Van Gogh | 20 de Enero | es
+2003 | La Oreja de Van Gogh | Rosas | es
+2000 | La Oreja de Van Gogh | La Playa | es
+2003 | Mägo de Oz | La Costa Del Silencio | es
+1987 | Orquesta Mondragon | Corazón de neón | es
+2000 | Porretas | Pongamos Que Hablo de Madrid | es
+2003 | Fito y Fitipaldis | La casa por el tejado | es
+2004 | Fito y Fitipaldis | Siempre estoy soñando | es
+2003 | Fito y Fitipaldis | Soldadito marinero | es
+2004 | Fito y Fitipaldis | Whisky barato | es
+2004 | La Quinta Estacion | El Sol No Regresa | es
+2005 | Amaral | Días de verano | es
+2005 | Amaral | El universo sobre mí | es
+2005 | Amaral | Marta, Sebas, Guille y los demás | es
+# 1982 | Barón Rojo | Resistiré | es
+2005 | El Canto Del Loco | Besos | es
+2005 | El Canto Del Loco | Volvera | es
+2005 | El Canto Del Loco | Zapatillas | es
+2005 | El Sueño de Morfeo | Nunca volverá | es
+2005 | Estopa | Paseo | es
+2005 | Estopa | Vacaciones | es
+2005 | Joaquín Sabina | Números Rojos | es
+# 2005 | La Fuga & El Drogas | Baja por diversión (feat. El Drogas) | es
+1980 | Loquillo | Rock and Roll Star | es
+2005 | Pereza | Princesas | es
+1995 | Platero Y Tu | Juliette | es
+# 1982 | Barón Rojo | Son Como Hormigas | es
+2006 | Fito y Fitipaldis | Acabo de llegar | es
+2006 | Fito y Fitipaldis | Me equivocaría otra vez | es
+2006 | Fito y Fitipaldis | Por la boca vive el pez | es
+1993 | Heroes Del Silencio | Apuesta por el rock 'n' roll | es
+2007 | Los Ronaldos | No Puedo Vivir Sin Ti | es
+2008 | Amaral | Tarde de domingo rara | es
+2008 | Nena Daconte | Tenía Tanto Que Darte | es
+2009 | Fito y Fitipaldis | Antes de que cuente diez | es
+2009 | La Quinta Estacion | Que Te Quería | es
+# 2009 | Loquillo & Andrés Calamaro & Bunbury & Jaime Urrutia | El hombre de negro (feat. Jaime Urrutia, Andrés Calamaro y Bunbury) | es
+1983 | Loquillo | Cadillac solitario | es
+# 2009 | Los Lobos | La Bamba | es
+# 2009 | Manu Chao | Me Quedo Contigo (Si Me Das A Elegir) - Live Baïonarena | es
+2009 | Pereza | Lady Madrid | es
+2011 | Extremoduro | Si te vas... | es
+# 2013 | Ariel Rot & Loquillo & Leiva | Rock de Europa | es
+2013 | Los Zigarros | Hablar, Hablar, Hablar... | es
+2014 | Fito y Fitipaldis | Entre la espada y la pared | es
+1989 | Los Suaves | Dolores Se Llamaba Lola | es
+1990 | Platero Y Tu | Si tú te vas | es
+1987 | Joaquín Sabina | Pacto Entre Caballeros | es
+# 2018 | Loquillo | Rey del Glam | es
+1998 | Joaquín Sabina | Yo Me Bajo en Atocha | es
+# 2019 | Ladilla Rusa & Joan Colomo & Los Ganglios & Laura Santos & Lady Gipsy | KITT y los coches del pasado | es
+# 2020 | Medina Azahara | A Metro y Medio de Ti | es
+# 2021 | Fito y Fitipaldis | A quemarropa | es
+# 2021 | Fito y Fitipaldis | Cielo hermético | es
+2022 | Efecto Mariposa | Ley de la Gravedad | es
+2022 | Estopa & Fito y Fitipaldis | Camiseta de Rokanrol | es
+# 2023 | Topo & Rosendo & Ñu & Obus & Saratoga & Muro & Stafas & Boikot & Caskärrabias | Mis Amigos Donde Estarán | es
