@@ -2,6 +2,16 @@
 
 import { t } from './i18n.js';
 
+// " Artist ✔  Song ✘" for a player who tried to name the song (the naming bonus).
+export function namedHtml(named) {
+  if (!named) return '';
+  const part = (label, typed, ok) => (typed ? ` <span class="named ${ok ? 'ok' : 'no'}">${escapeHtml(label)} ${ok ? '✔' : '✘'}</span>` : '');
+  return part(t('player.artist'), named.artist, named.artistOk) + part(t('player.songTitle'), named.title, named.titleOk);
+}
+
+// The vinyl record earned for each correct name (the naming bonus).
+export const DISC_ICON = '<img class="disc-icon" src="img/record.svg" alt="">';
+
 export function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')

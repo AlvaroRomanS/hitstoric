@@ -105,8 +105,7 @@ small { color: var(--muted); font-weight: normal; }
 }
 .brand-disc {
   width: 26px; height: 26px; border-radius: 50%; flex: none;
-  background: radial-gradient(circle, #000 0 9%, var(--mustard) 10% 30%, #1c1614 31% 100%);
-  box-shadow: inset 0 0 0 5px #1c1614, inset 0 0 0 6px #3a302a;
+  background: url('../img/record.svg') center / contain no-repeat;
 }
 /* Version tag ("v3") next to the logo, so everyone can check they're on the same version */
 .app-version {
@@ -216,13 +215,9 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 }
 /* Wide screens: the poster sits on the left, the title and buttons on the right. */
 @media (min-aspect-ratio: 1/1) and (min-width: 820px) {
-  .home-backdrop {
-    background:
-      linear-gradient(to right, transparent 0, transparent calc(min(75vh, 50vw) - 180px), var(--bg) min(75vh, 50vw)),
-      url('../img/hero.jpg') left center / auto 100% no-repeat,
-      var(--bg);
-  }
-  body.home main { justify-content: center; padding-left: min(75vh, 50vw); padding-right: 2rem; max-width: none; }
+  /* The wide poster has the guitarist on the left and dark space on the right for the title and buttons. */
+  .home-backdrop { background: url('../img/hero-wide.jpg?v=2') left center / cover no-repeat, var(--bg); }
+  body.home main { justify-content: center; padding-left: 36vw; padding-right: 2rem; max-width: none; }
   .logo { font-size: clamp(3.5rem, 7.5vw, 8rem); }
 }
 
@@ -348,7 +343,7 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 .results .bad::before { content: '✘ '; }
 .results .muted { color: var(--muted); }
 .reveal.compact { margin-bottom: 1.2rem; }
-.reveal.compact .art { width: 84px; height: 84px; }
+.reveal.compact .art { width: min(140px, 34vw); height: min(140px, 34vw); }
 .reveal.compact .reveal-year { font-size: 2.9rem; }
 .reveal.compact .reveal-title { font-size: 1.1rem; }
 
@@ -376,7 +371,7 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 /* Another player's timeline: every card in the top bar's near-black, worn, so only your own cards wear decade colours */
 .timeline.others .card:not(.card-mystery) { background: var(--wear), #09070a; color: var(--text); box-shadow: inset 0 0 0 1px var(--edge), 0 3px 0 rgba(0, 0, 0, .55); }
 .timeline.others .card:not(.card-mystery) .card-year { color: var(--mustard); }
-.card-art { flex: none; width: 60px; height: 60px; border-radius: 4px; object-fit: cover; background: #161114; display: block; }
+.card-art { flex: none; width: 84px; height: 84px; border-radius: 4px; object-fit: cover; background: #161114; display: block; }
 .card-art-empty { background: radial-gradient(circle, #000 0 6%, var(--mustard) 7% 20%, #1c1614 21% 100%); border-radius: 50%; }
 .card-text { min-width: 0; }
 .card-year { font-family: var(--font-flames); font-size: 2rem; line-height: 1; color: var(--ink); letter-spacing: .02em; }
@@ -576,6 +571,61 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
 .guesses .tags { display: flex; align-items: center; gap: .45rem; }
 .guess-target { margin-top: .8rem; }
 .stepper #guess-target-value { font-family: var(--font-flames); font-size: 2.6rem; color: var(--mustard); min-width: 1.6em; text-align: center; }
+
+/* Section heading with All / None buttons beside it (genres) */
+.section-head { margin-top: 1.5em; display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.section-head h2 { margin-bottom: .7rem; }
+.select-all { display: flex; gap: .4rem; }
+.select-all .btn { padding: .2em .8em; font-size: .8rem; }
+
+/* ---------- Naming bonus ---------- */
+
+.name-bonus {
+  margin-top: 1.2rem; background: var(--wear), #c9c3ba; border: 1px solid #a39c92; border-radius: var(--radius);
+  padding: .8rem 1rem; color: var(--ink);
+}
+.name-bonus summary {
+  cursor: pointer; font-family: var(--font-label); color: var(--ink); letter-spacing: .02em;
+  display: flex; align-items: center; gap: .6rem; list-style: none;
+}
+.name-bonus summary::-webkit-details-marker { display: none; }
+.name-bonus summary::before { content: '▸'; display: inline-block; font-size: 1.1em; transition: transform .15s; }
+.name-bonus[open] summary::before { transform: rotate(90deg); }
+.name-bonus summary .disc-icon { margin-left: auto; width: 1.6em; height: 1.6em; }
+.name-bonus .suggest-field { color: #4a4039; }
+.name-bonus[open] summary { margin-bottom: .8rem; }
+.name-fields { display: grid; gap: .8rem; }
+.suggest-field { position: relative; display: grid; gap: .3rem; font-family: var(--font-label); font-size: .85rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.suggest-field input { text-transform: none; letter-spacing: 0; }
+.suggestions {
+  position: absolute; z-index: 20; top: 100%; left: 0; right: 0; margin: .25rem 0 0; padding: .25rem 0; list-style: none;
+  background: #120e13; border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .6);
+  text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 1rem; color: var(--text);
+}
+.suggestions li { padding: .5rem .8rem; cursor: pointer; }
+.suggestions li:hover, .suggestions li:active { background: var(--panel-2); }
+.suggestions small { color: var(--muted); margin-left: .3em; }
+.named { font-family: var(--font-label); font-size: .85rem; letter-spacing: .02em; white-space: nowrap; margin-left: .35rem; }
+.named.ok { color: var(--good); }
+.named.no { color: var(--bad); }
+.results .named { margin-left: .5rem; }
+
+/* Host: who got the song right, under the big reveal card */
+.round-summary {
+  margin-top: .8rem; padding: .8rem 1.1rem; background: var(--wear), var(--panel); border: 1px solid var(--edge);
+  border-radius: var(--radius); text-align: left;
+}
+.round-summary h3 {
+  margin: 0; font-family: var(--font-label); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--orange);
+}
+.round-summary .results { margin-top: .45rem; }
+.round-summary .results li + li { margin-top: .25rem; }
+.round-summary .named { font: inherit; letter-spacing: normal; margin-left: .6rem; }
+.round-summary .who { color: var(--text); }
+.named-line { margin-top: .35rem; }
+.named-line .named:first-child { margin-left: 0; }
+.stars { font-family: var(--font-label); color: var(--mustard); font-size: .9rem; white-space: nowrap; margin-left: .35rem; display: inline-flex; align-items: center; gap: .25em; }
+.disc-icon { width: 1.15em; height: 1.15em; vertical-align: -.2em; flex: none; }
 
 /* ---------- Misc ---------- */
 

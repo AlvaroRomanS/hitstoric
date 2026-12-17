@@ -2,8 +2,9 @@
 // The interface language follows the host (from the invite link first, then from the game state).
 
 import { connectToRoom, keepScreenAwake } from './net.js';
-import { makeId } from './game.js';
-import { $, escapeHtml, show, cardHtml, timelineHtml, slotLabel } from './ui.js';
+import { makeId, buildPools, normalizeName, cardsWon } from './game.js';
+import { loadLibrary } from './library.js';
+import { $, DISC_ICON, escapeHtml, namedHtml, show, cardHtml, timelineHtml, slotLabel } from './ui.js';
 import { setupDragTimeline } from './drag.js';
 import { APP_VERSION, checkForUpdate, updateAndReload, showVersion } from './version.js';
 import { t, getLang, setLang, applyTranslations, offText } from './i18n.js';
@@ -14,10 +15,37 @@ const SESSION_KEY = 'needledrop.session';
 const params = new URLSearchParams(location.search);
 let code = (params.get('room') || '').toUpperCase();
 let name = localStorage.getItem(NAME_KEY) || '';
-let token = sessionStorage.getItem('needledrop.token');
+const TOKEN_KEY = 'needledrop.token';
+let token = sessionStorage.getItem(TOKEN_KEY);
 if (!token) {
   token = makeId();
-  sessionStorage.setItem('needledrop.token', token);
+  sessionStorage.setItem(TOKEN_KEY, token);
+}
+
+// A duplicated browser tab inherits this tab's sessionStorage, so it would join as the same
+// player and the two tabs would keep kicking each other out. Ask the other open tabs whether
+// one already uses this identity; if so, this tab becomes a new player.
+const tabs = 'BroadcastChannel' in window ? new BroadcastChannel('needledrop.players') : null;
+tabs?.addEventListener('message', (e) => {
+  if (e.data?.t === 'whoHas' && e.data.token === token) tabs.postMessage({ t: 'mine', token });
+});
+function checkDuplicateTab() {
+  if (!tabs) return Promise.resolve();
+  return new Promise((resolve) => {
+    const onReply = (e) => {
+      if (e.data?.t !== 'mine' || e.data.token !== token) return;
+      token = makeId();
+      sessionStorage.setItem(TOKEN_KEY, token);
+      sessionStorage.removeItem(SESSION_KEY);
+      name = ''; // the other tab is using the remembered name
+    };
+    tabs.addEventListener('message', onReply);
+    tabs.postMessage({ t: 'whoHas', token });
+    setTimeout(() => {
+      tabs.removeEventListener('message', onReply);
+      resolve();
+    }, 200);
+  });
 }
 
 let conn = null;
@@ -35,6 +63,12 @@ let selectedRound = null;
 let guessYear = null; // the year picked in "Guess the year" mode this round
 let lockedGuess = null; // the year this player locked in, shown until the reveal
 
+// Naming bonus: the songs offered as suggestions, built from the same lists and filters as the host's.
+let librarySongs = null; // Promise of the song library, loaded once
+let suggestSongs = []; // [{ artist, title, a, t }] with normalized a/t for matching
+let suggestKey = null;
+let namesRound = null; // the round the name boxes were last cleared for
+
 // Audio on this phone, for Take turns games where the host chose "the player whose turn it is".
 const phoneAudio = $('#phone-audio');
 let phoneAudioRound = null; // the round whose clip is loaded
@@ -45,7 +79,8 @@ let lastRoundSeen = null;
 
 // ---------- Joining ----------
 
-function init() {
+async function init() {
+  await checkDuplicateTab();
   checkForUpdate();
   showVersion();
   applyTranslations();
@@ -65,6 +100,7 @@ function init() {
   $('#cancel-join').addEventListener('click', () => fail(''));
   $('#lock-in').addEventListener('click', lockIn);
   setupPhoneAudio();
+  setupNameBonus();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && wantConnected && !(conn && conn.open)) connect();
   });
@@ -202,10 +238,10 @@ function lockIn() {
   if (view.mode === 'guess') {
     if (guessYear === null) return;
     lockedGuess = guessYear;
-    conn.send({ t: 'guess', year: guessYear });
+    conn.send({ t: 'guess', year: guessYear, ...typedNames() });
   } else {
     if (selected === null) return;
-    conn.send({ t: 'place', index: selected });
+    conn.send({ t: 'place', index: selected, ...typedNames() });
   }
   $('#lock-in').disabled = true;
 }
@@ -214,10 +250,109 @@ function lockIn() {
 
 function render() {
   setConnectionBadge(true);
+  // Round numbers start again at 1 in every game: forget the last game's round state.
+  if (view.phase !== 'playing') {
+    selectedRound = null;
+    namesRound = null;
+  }
   renderPhoneAudio();
+  renderNameBonus();
   if (view.phase === 'lobby') return renderLobby();
   if (view.phase === 'ended') return renderEnded();
   renderGame();
+}
+
+// ---------- Naming bonus ----------
+
+function typedNames() {
+  if (!view?.nameBonus) return {};
+  return { artist: $('#name-artist').value.trim(), title: $('#name-title').value.trim() };
+}
+
+function setupNameBonus() {
+  const wire = (input, list, search) => {
+    input.addEventListener('input', () => showSuggestions(input, list, search(normalizeName(input.value))));
+    input.addEventListener('focus', () => showSuggestions(input, list, search(normalizeName(input.value))));
+    input.addEventListener('blur', () => setTimeout(() => (list.hidden = true), 150));
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        input.blur();
+      }
+    });
+  };
+  // Artists: each artist once. Titles: shown with their artist, but only the title is filled in.
+  wire($('#name-artist'), $('#artist-suggest'), (q) => {
+    const seen = new Set();
+    return rank(suggestSongs, (s) => s.a, q)
+      .filter((s) => !seen.has(s.a) && seen.add(s.a))
+      .map((s) => ({ value: s.artist, label: s.artist }));
+  });
+  wire($('#name-title'), $('#title-suggest'), (q) =>
+    rank(suggestSongs, (s) => s.t, q).map((s) => ({ value: s.title, label: s.title, sub: s.artist }))
+  );
+}
+
+// Songs whose name contains the typed text, those starting with it first.
+function rank(songs, field, q) {
+  if (q.length < 2) return [];
+  const starts = [];
+  const contains = [];
+  for (const s of songs) {
+    const value = field(s);
+    if (value.startsWith(q) || value.includes(` ${q}`)) starts.push(s);
+    else if (value.includes(q)) contains.push(s);
+  }
+  return [...starts, ...contains];
+}
+
+function showSuggestions(input, list, items) {
+  const top = items.slice(0, 6);
+  list.hidden = !top.length;
+  list.innerHTML = top
+    .map((item, i) => `<li data-i="${i}">${escapeHtml(item.label)}${item.sub ? ` <small>${escapeHtml(item.sub)}</small>` : ''}</li>`)
+    .join('');
+  // pointerdown, not click, so the choice lands before the box loses focus and hides the list.
+  list.onpointerdown = (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    e.preventDefault();
+    input.value = top[Number(li.dataset.i)].value;
+    list.hidden = true;
+  };
+}
+
+async function refreshSuggestions(filter) {
+  const key = JSON.stringify(filter);
+  if (key === suggestKey) return;
+  suggestKey = key;
+  try {
+    librarySongs ??= loadLibrary();
+    const pools = buildPools(await librarySongs, filter.genreIds, filter.languages, filter.years);
+    if (key !== suggestKey) return;
+    suggestSongs = Object.values(pools)
+      .flat()
+      .map((s) => ({ artist: s.artist, title: s.title, a: normalizeName(s.artist), t: normalizeName(s.title) }))
+      .sort((x, y) => x.a.localeCompare(y.a) || x.t.localeCompare(y.t));
+  } catch (err) {
+    console.warn('Could not load the song lists for suggestions', err);
+    suggestKey = null;
+  }
+}
+
+function renderNameBonus() {
+  const box = $('#name-bonus');
+  const r = view?.phase === 'playing' ? view.round : null;
+  const show = !!(view?.nameBonus && r && canPlace());
+  if (r && namesRound !== r.num) {
+    // A new round: empty the boxes and fold the section away again.
+    namesRound = r.num;
+    $('#name-artist').value = '';
+    $('#name-title').value = '';
+    box.open = false;
+  }
+  box.hidden = !show;
+  if (view?.songFilter) refreshSuggestions(view.songFilter);
 }
 
 // ---------- Song on this phone ----------
@@ -341,7 +476,7 @@ function renderGame() {
     banner.textContent = t('player.waitingReveal');
   }
 
-  renderRevealedSong(r);
+  renderRevealedSong(r, r?.results?.[watchingOther ? r.activeId : playerId]);
 
   // Timeline
   const boardKey = placing ? `${r.num}|${mine.timeline.length}|${getLang()}` : '';
@@ -360,7 +495,7 @@ function renderGame() {
     })}<h3 class="board-title">${escapeHtml(t('player.yourTimeline'))}</h3>${timelineHtml(mine.timeline)}`;
   } else {
     const res = r?.results?.[playerId];
-    board.innerHTML = `<h3 class="board-title">${escapeHtml(t('player.yourTimelineCount', { n: mine.timeline.length, target: view.target }))}</h3>${timelineHtml(mine.timeline, {
+    board.innerHTML = `<h3 class="board-title">${escapeHtml(t('player.yourTimelineCount', { n: cardsWon(mine.timeline), target: view.target }))}</h3>${timelineHtml(mine.timeline, {
       markIndex: r && !r.revealed && myPlacement !== undefined ? myPlacement : null,
       highlight: r?.revealed && res?.correct ? r.song : null,
     })}`;
@@ -373,15 +508,17 @@ function renderGame() {
   renderScores($('#scores'));
 }
 
-function renderRevealedSong(r) {
+function renderRevealedSong(r, res) {
   const revealEl = $('#reveal');
   if (r?.revealed && r.song) {
+    const named = res?.named ? `<div class="named-line">${namedHtml(res.named)}${res.stars ? ` <span class="stars">+${DISC_ICON}${res.stars}</span>` : ''}${res.bonus ? ` <span class="stars">+${res.bonus}</span>` : ''}</div>` : '';
     revealEl.innerHTML = `
       ${r.song.artworkUrl ? `<img class="art" src="${escapeHtml(r.song.artworkUrl)}" alt="">` : ''}
       <div>
         <div class="reveal-year">${r.song.year}</div>
         <div class="reveal-title">${escapeHtml(r.song.title)}</div>
         <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
+        ${named}
       </div>`;
     revealEl.hidden = false;
   } else {
@@ -415,7 +552,7 @@ function renderGuessRound() {
     banner.textContent = t('player.waitingReveal');
   }
 
-  renderRevealedSong(r);
+  renderRevealedSong(r, r?.results?.[playerId]);
 
   const boardKey = placing ? `guess|${r.num}|${getLang()}` : '';
   if (placing) {
@@ -531,7 +668,7 @@ function attachDrag(timeline) {
 function renderScores(listEl) {
   const r = view.round;
   const guessing = view.mode === 'guess';
-  const scoreOf = (p) => (guessing ? p.score ?? 0 : p.timeline.length);
+  const scoreOf = (p) => (guessing ? p.score ?? 0 : cardsWon(p.timeline));
   const goal = guessing ? (view.guessWin === 'points' ? view.pointsTarget : null) : view.target;
   listEl.innerHTML = view.players
     .slice()
@@ -541,7 +678,7 @@ function renderScores(listEl) {
       const locked = r && !r.revealed && r.placements[p.id] !== undefined;
       return `<li class="${p.connected ? '' : 'offline'}">
         <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</span>
-        <span class="tags">${locked ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
+        <span class="tags">${locked ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}${p.stars ? `<span class="stars" title="${escapeHtml(t('common.stars'))}">${DISC_ICON}${p.stars}</span>` : ''}</span>
         <span class="score">${scoreOf(p)}${goal ? `<small>/${goal}</small>` : ''}</span>
       </li>`;
     })

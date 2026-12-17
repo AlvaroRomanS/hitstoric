@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap">
   <link rel="preload" href="fonts/Flames.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
   <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -67,7 +68,13 @@
             <p id="mix-value" class="mix-value"></p>
           </div>
 
-          <h2 data-i18n="host.genres"></h2>
+          <div class="section-head">
+            <h2 data-i18n="host.genres"></h2>
+            <span class="select-all">
+              <button type="button" class="btn ghost small" id="genres-all" data-i18n="host.selectAll"></button>
+              <button type="button" class="btn ghost small" id="genres-none" data-i18n="host.selectNone"></button>
+            </span>
+          </div>
           <div id="genre-options" class="options genres"></div>
 
           <h2 data-i18n="host.years"></h2>
@@ -98,6 +105,12 @@
               <span class="muted" id="guess-target-unit"></span>
             </div>
           </div>
+
+          <h2 data-i18n="host.nameBonus"></h2>
+          <label class="option">
+            <input type="checkbox" id="name-bonus">
+            <span><strong data-i18n="host.nameBonusOn"></strong><small data-i18n="host.nameBonusBlurb"></small></span>
+          </label>
 
           <h2 data-i18n="host.autoNext"></h2>
           <label class="option">
@@ -133,6 +146,10 @@
           </div>
 
           <div id="reveal" class="reveal" hidden></div>
+          <div id="round-summary" class="round-summary" hidden>
+            <h3 data-i18n="host.roundSummary"></h3>
+            <ul class="results" id="round-results"></ul>
+          </div>
 
           <div class="row actions">
             <button id="reveal-now" class="btn" data-i18n="host.revealNow"></button>

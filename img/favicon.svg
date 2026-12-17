@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tab icon: the H from the Flames logo with its rainbow drop shadow -->
+  <defs><path id="h" d="M24 1615Q24 1584 24 171V91Q28 0 133 0H259Q358 0 360 156L359 583Q354 696 463 720H471Q483 720 495 698Q496 651 495 115V90Q496 -2 632 0H723Q840 1 841 70Q840 716 841 733V1197Q840 1218 840 1263Q841 1280 841 1288V1305V1346Q841 1355 840 1372Q841 1388 840 1393L841 1489L840 1616Q838 1716 737 1715H544Q489 1707 490 1663L491 1225Q492 1077 400 1039H383Q371 1039 359 1073L360 1641Q351 1699 269 1716H110Q40 1707 24 1615Z" transform="translate(13.70 49.20) scale(0.02751 -0.02751)"/></defs>
+  <use href="#h" transform="translate(12.8 12.8)" fill="#2f8984"/><use href="#h" transform="translate(9.6 9.6)" fill="#e2ab3f"/><use href="#h" transform="translate(6.4 6.4)" fill="#d97a2f"/><use href="#h" transform="translate(3.2 3.2)" fill="#c4462e"/>
+  <use href="#h" fill="#f7ead0"/>
+</svg>

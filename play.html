@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&family=Rubik:wght@400;500;700;800&display=swap">
   <link rel="preload" href="fonts/Flames.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://unpkg.com/mqtt@5.10.4/dist/mqtt.min.js"></script>
   <script type="module" src="js/player.js"></script>
@@ -66,6 +67,20 @@
       <audio id="phone-audio" preload="auto"></audio>
       <div id="reveal" class="reveal compact" hidden></div>
       <div id="board"></div>
+      <!-- Naming bonus (when the host turns it on): optional artist and song name, with suggestions from the song lists -->
+      <details class="name-bonus" id="name-bonus" hidden>
+        <summary><span data-i18n="player.nameIt"></span><img class="disc-icon" src="img/record.svg" alt=""></summary>
+        <div class="name-fields">
+          <label class="suggest-field"><span data-i18n="player.artist"></span>
+            <input id="name-artist" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80" data-i18n-placeholder="player.optional">
+            <ul class="suggestions" id="artist-suggest" hidden></ul>
+          </label>
+          <label class="suggest-field"><span data-i18n="player.songTitle"></span>
+            <input id="name-title" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="80" data-i18n-placeholder="player.optional">
+            <ul class="suggestions" id="title-suggest" hidden></ul>
+          </label>
+        </div>
+      </details>
       <div class="lock-bar" id="lock-bar" hidden>
         <button id="lock-in" class="btn primary big" disabled data-i18n="player.lockIn"></button>
       </div>

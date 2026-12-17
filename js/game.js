@@ -90,3 +90,65 @@ export function makeRoomCode() {
 export function makeId() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 }
+
+// ---------- Naming the artist and song (optional bonus) ----------
+
+export const NAME_BONUS_POINTS = 5; // per correct name, in Guess the year
+
+// Reduces a name to its core so small differences don't matter: capitals, accents,
+// punctuation, "the", "&"/"and", "feat. …", and version tags like "(Live)" or "- Remastered 2011".
+export function normalizeName(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // accents
+    .replace(/\s[-–—]\s.*$/, '') // " - Remastered", " - 2013 Version"
+    .replace(/[([{].*?[)\]}]/g, ' ') // "(feat. X)", "[Live]"
+    .replace(/\b(feat|ft|featuring)\b\.?.*$/, '') // "feat. X" without brackets
+    .replace(/&/g, ' and ')
+    .replace(/\by\b/g, ' and ') // Spanish "y" between names
+    .replace(/[^a-z0-9ñ ]+/g, ' ')
+    .replace(/^\s*the\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function editDistance(a, b) {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const temp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = temp;
+    }
+  }
+  return row[b.length];
+}
+
+// True when `guess` is close enough to `answer`: the same after normalizing,
+// allowing 1 typo in names up to 8 letters and 2 in longer ones (none in very short names).
+function closeEnough(guess, answer) {
+  const g = normalizeName(guess).replace(/ /g, '');
+  const a = normalizeName(answer).replace(/ /g, '');
+  if (!g || !a) return false;
+  const allowed = a.length <= 4 ? 0 : a.length <= 8 ? 1 : 2;
+  return editDistance(g, a) <= allowed;
+}
+
+export function titleMatches(guess, title) {
+  return closeEnough(guess, title);
+}
+
+// For songs by several artists ("Willie Colón & Rubén Blades"), naming any one of them counts.
+export function artistMatches(guess, artist) {
+  if (closeEnough(guess, artist)) return true;
+  const parts = String(artist).split(/\s*(?:&|,|;|\band\b|\by\b|\bfeat\.?|\bft\.?|\bwith\b|\bx\b)\s*/i);
+  return parts.length > 1 && parts.some((part) => part.trim() && closeEnough(guess, part));
+}
+
+// A player's score in the timeline modes: the cards they won. The free starting card doesn't count.
+export function cardsWon(timeline) {
+  return Math.max(0, (timeline?.length ?? 0) - 1);
+}

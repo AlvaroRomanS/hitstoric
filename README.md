@@ -4,9 +4,9 @@ The game is called **Hitstoric** in English and **Hitstorico** in Spanish (it fo
 
 A party game for players in the same room. The host screen plays a short clip of a hit song, and each player places the song in their timeline of earlier cards on their phone. A correct placement keeps the card, a wrong one discards it.
 
-**Play it at https://alvaroromans.github.io/needle-drop/**. Open **Host a game** on the device connected to your speaker, and players scan the QR code with their phones. Phones don't need to be on the same Wi-Fi.
+**Play it at https://alvaroromans.github.io/hitstoric/**. Open **Host a game** on the device connected to your speaker, and players scan the QR code with their phones. Phones don't need to be on the same Wi-Fi.
 
-- **Host screen** (`host.html`): plays the music, so open it on the device connected to your speaker. It shows the room code and QR code, the settings and the scoreboard.
+- **Host screen** (`host.html`): plays the music, so open it on the device connected to your speaker. It shows the room code and QR code, the settings and the scoreboard. After each song it shows the answer and a **Round summary**, one line per player, for example "Ana: Card ✔ Artist ✔ Song ✘".
 - **Player screen** (`play.html`): each player's phone. Join by scanning the QR code or typing the room code.
 
 Everything is free, with no accounts or keys:
@@ -22,7 +22,9 @@ Everything is free, with no accounts or keys:
   - **First to a score**: the first player to reach the target (10–500 points) wins. If several pass it on the same song, the highest score wins.
   - **Set number of songs**: after that many songs (3–50), the highest score wins.
 
-Everyone starts with one face-up card. The host sets the number of cards needed to win, which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
+**Name the song** (optional, any mode): when the host ticks **Bonus for naming the artist and song**, players can also type the artist and the song name before locking in. Suggestions from your song lists appear as they type (no internet lookups). Answers are checked forgivingly: capitals, accents, punctuation, "the", "feat. …" and version tags like "- Remastered" are ignored, and a typo or two is allowed in longer names. For songs by several artists, naming one of them counts. Each correct name is worth **+5 points** in Guess the year, or a **vinyl** (the little record icon) in the timeline modes, whether or not the card was placed right. Vinyls break ties at the end. A wrong name costs nothing.
+
+Everyone starts with one face-up card, which doesn't count towards the score: everyone starts on 0. The host sets the number of cards needed to win (not counting the starting card), which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
 
 ## Languages
 
@@ -38,7 +40,7 @@ The choice is remembered on the host's device. All interface text is in `js/i18n
 
 ## Updating the live site
 
-The site is served by GitHub Pages from the `main` branch of https://github.com/AlvaroRomanS/needle-drop. After changing anything (songs included), commit and push. The site updates about a minute later:
+The site is served by GitHub Pages from the `main` branch of https://github.com/AlvaroRomanS/hitstoric. (The repository used to be called `needle-drop`; the old site address no longer works.) After changing anything (songs included), commit and push. The site updates about a minute later:
 
 ```powershell
 git add -A
@@ -46,7 +48,7 @@ git commit -m "Describe the change"
 git push
 ```
 
-If a phone still shows the old version, reload the page.
+When you change the code, raise `APP_VERSION` in `js/version.js` by one before pushing. Pages show the version next to the logo ("v4"), and a page running an older copy fetches the new files and reloads by itself, so everyone ends up on the same version. Song list changes don't need a new version.
 
 ## Running it locally (for testing changes before pushing)
 
@@ -67,6 +69,8 @@ You need Python.
    To find the address, run `ipconfig` and look for "IPv4 Address" under your Wi-Fi adapter.
 
 3. Players scan the QR code on the host screen. Their phones must be on the same Wi-Fi.
+
+To test alone on one computer, open the host page and some player tabs. Duplicating a player tab works too: the copy notices the original tab and joins as a new player.
 
 The host page must stay open for the whole game, because it holds the game. If it's closed or reloaded, the room ends and players join again with the new code. A player who reloads or whose phone sleeps rejoins automatically.
 
@@ -97,7 +101,7 @@ songs/
 - A genre file can mix languages. The Latin list, for example, has Spanish songs and English hits by Latin artists.
 - Spanish songs are looked up in Apple's Spanish store first, which has many Spanish originals the US store doesn't. Live, acoustic and remix versions are avoided when the original is available, in English or Spanish ("En Directo", "Acústico"…).
 
-The library comes with 211 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & Disco, Latin, **Pop en español** and **Rock en español**. That's 96 songs in Spanish and 115 in English.
+The library comes with 346 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & Disco, Latin, **Pop en español** and **Rock en español**. That's 231 songs in Spanish and 115 in English.
 
 **Genres**: add a new `.txt` file in `songs/`, then add a line to `genres.txt`:
 
@@ -105,7 +109,7 @@ The library comes with 211 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & 
 80s Classics | eighties.txt
 ```
 
-The host picks which genres to use in the lobby, and the choice is remembered. A song listed in two selected genres only appears once.
+The host picks which genres to use in the lobby (the **All** and **None** buttons tick or clear them all at once), and the choice is remembered. A song listed in two selected genres only appears once. The order of songs in a file doesn't matter, because each game shuffles them.
 
 **Release years**: the two-handle slider in the lobby limits the game to songs released between two years (for example only 1980–1999). It spans the earliest to the latest year in the song lists, so it grows when you add older or newer songs. The genre and language counts follow it.
 
@@ -124,12 +128,15 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `js/ui.js` | Shared screen helpers: cards, timelines, decade colours |
 | `js/version.js` | Version number; pages running an older copy refresh themselves. Raise `APP_VERSION` with every update you publish |
 | `fonts/Flames.ttf` | The "Flames" logo and number font ([FontSpace](https://www.fontspace.com/flames-font-f25529), freeware) |
-| `img/hero.jpg` | Guitarist poster on the home page |
+| `img/hero-wide.jpg` | Guitarist poster on the home page on wide screens (laptops, TVs) |
+| `img/hero.jpg` | Portrait guitarist poster on the home page on phones |
+| `img/record.svg` | Vinyl record next to the logo, also used as the naming-bonus "vinyl" |
+| `img/favicon.svg` | Browser tab icon (the H from the logo) |
 | `img/swirl2.jpg` | Swirl painting behind the game screens |
 | `img/swirl3.jpg` | Blue-green swirl on the mystery song card |
 | `img/grain.svg`, `img/specks.svg`, `img/wear.svg` | Film grain and worn-print textures |
 | `tools/csv-to-songs.py` | Turns a Spotify playlist CSV into a song file |
-| `js/game.js` | Game rules: song piles per language, weighted draw, placement check, card insertion |
+| `js/game.js` | Game rules: song piles per language, weighted draw, placement check, card insertion, scores, artist/title matching for the naming bonus |
 | `js/library.js` | Reads the `songs/` folder, including each song's language |
 | `js/i18n.js` | Interface text in Spanish and English, and the flag language picker |
 | `js/preview.js` | Finds iTunes previews (cached in the browser) |

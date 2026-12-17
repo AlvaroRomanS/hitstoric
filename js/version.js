@@ -6,7 +6,7 @@
 // they're behind (at start-up, or when the host reports a newer version), fetch fresh
 // copies of their files and reload.
 
-export const APP_VERSION = 3;
+export const APP_VERSION = 4;
 
 const GUARD_KEY = 'needledrop.updatedTo';
 
