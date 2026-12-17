@@ -42,6 +42,33 @@ const STRINGS = {
     'mode.turns.blurb': 'Each player gets their own song, one at a time.',
     'mode.together': 'All at once',
     'mode.together.blurb': 'Everyone places the same song in their own timeline.',
+    'mode.guess': 'Guess the year',
+    'mode.guess.blurb': 'Everyone guesses the release year. 10 points for the exact year, 1 less for each year off.',
+    'host.howToWin': 'How to win',
+    'guessWin.points': 'First to a score',
+    'guessWin.points.blurb': 'The first player to reach the target score wins.',
+    'guessWin.songs': 'Set number of songs',
+    'guessWin.songs.blurb': 'After that many songs, the highest score wins.',
+    'host.pointsUnit': 'points',
+    'host.songsUnit': 'songs',
+    'host.songOf': 'Song {n} of {total}',
+    'host.guessResult': '{name}: {guess} · {off} · +{points}',
+    'host.nobodyGuessed': 'Nobody guessed this one.',
+    'common.spotOn': 'spot on',
+    'common.yearOff': '1 year off',
+    'common.yearsOff': '{n} years off',
+    'player.lobbyGuessPoints': 'Mode: {mode} · first to {n} points',
+    'player.lobbyGuessSongs': 'Mode: {mode} · {n} songs',
+    'player.guessListen': 'Listen, then pick the year it came out.',
+    'player.guessPrompt': 'What year is it from?',
+    'player.yourGuess': 'Your guess',
+    'player.spotOn': 'Spot on! +{points} points',
+    'player.offPoints': '{off} · +{points} points',
+    'player.noPoints': '{off} · no points',
+    'player.youDidntGuess': "You didn't guess this one.",
+    'player.guessesTitle': "Everyone's guesses",
+    'player.guessDown': 'Earlier',
+    'player.guessUp': 'Later',
     'songLang.en': 'English',
     'songLang.es': 'Spanish',
 
@@ -170,6 +197,33 @@ const STRINGS = {
     'mode.turns.blurb': 'Cada jugador recibe su propia canción, de uno en uno.',
     'mode.together': 'Todos a la vez',
     'mode.together.blurb': 'Todos colocan la misma canción en su propia línea temporal.',
+    'mode.guess': 'Adivina el año',
+    'mode.guess.blurb': 'Todos adivinan el año de lanzamiento. 10 puntos por el año exacto y 1 menos por cada año de diferencia.',
+    'host.howToWin': 'Cómo se gana',
+    'guessWin.points': 'Primero en llegar a una puntuación',
+    'guessWin.points.blurb': 'Gana el primero que alcance la puntuación.',
+    'guessWin.songs': 'Número fijo de canciones',
+    'guessWin.songs.blurb': 'Tras esas canciones, gana la puntuación más alta.',
+    'host.pointsUnit': 'puntos',
+    'host.songsUnit': 'canciones',
+    'host.songOf': 'Canción {n} de {total}',
+    'host.guessResult': '{name}: {guess} · {off} · +{points}',
+    'host.nobodyGuessed': 'Nadie ha respondido a esta.',
+    'common.spotOn': 'exacto',
+    'common.yearOff': '1 año de diferencia',
+    'common.yearsOff': '{n} años de diferencia',
+    'player.lobbyGuessPoints': 'Modo: {mode} · gana quien llegue a {n} puntos',
+    'player.lobbyGuessSongs': 'Modo: {mode} · {n} canciones',
+    'player.guessListen': 'Escucha y elige el año en que salió.',
+    'player.guessPrompt': '¿De qué año es?',
+    'player.yourGuess': 'Tu respuesta',
+    'player.spotOn': '¡Exacto! +{points} puntos',
+    'player.offPoints': '{off} · +{points} puntos',
+    'player.noPoints': '{off} · sin puntos',
+    'player.youDidntGuess': 'No has respondido a esta.',
+    'player.guessesTitle': 'Respuestas de todos',
+    'player.guessDown': 'Antes',
+    'player.guessUp': 'Después',
     'songLang.en': 'Inglés',
     'songLang.es': 'Español',
 
@@ -293,6 +347,12 @@ export function setLang(lang, { persist = true } = {}) {
 
 export function onLangChange(fn) {
   listeners.push(fn);
+}
+
+// "spot on" / "1 year off" / "3 years off", for Guess the year results.
+export function offText(diff) {
+  if (diff === 0) return t('common.spotOn');
+  return t(diff === 1 ? 'common.yearOff' : 'common.yearsOff', { n: diff });
 }
 
 // t('host.round', { n: 3 }) → "Round 3". Parameters are inserted as given (escape them if needed).

@@ -509,12 +509,49 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
   /* Yellow (Spanish) share on the left, blue (English) share on the right. --fill is the English share. */
   background: linear-gradient(to right, #d9ac1f 0, #d9ac1f calc(100% - var(--fill, 50%)), #3e64b5 calc(100% - var(--fill, 50%)), #3e64b5 100%);
 }
-#mix-slider:focus { outline: 2px solid var(--teal); outline-offset: 5px; }
+#mix-slider:focus { outline: none; }
+#mix-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--teal); outline-offset: 2px; }
 #mix-slider::-webkit-slider-thumb {
   -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; cursor: grab;
   background: var(--text); border: 3px solid var(--bg);
 }
 #mix-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; cursor: grab; background: var(--text); border: 3px solid var(--bg); }
+
+/* ---------- Guess the year ---------- */
+
+.guess-picker {
+  background: var(--wear), var(--panel); border: 1px solid var(--edge); border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.2rem; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+.guess-label { font-family: var(--font-label); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+.guess-year {
+  font-family: var(--font-flames); font-size: clamp(4.5rem, 25vw, 7rem); line-height: 1; letter-spacing: .04em;
+  color: #f7ead0; -webkit-text-stroke: 2px var(--line); paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--orange), 9px 9px 0 var(--mustard), 11px 11px 0 var(--line);
+  margin: .1em 0 .4em; font-variant-numeric: tabular-nums;
+}
+#guess-slider {
+  width: 100%; appearance: none; -webkit-appearance: none; height: 12px; border-radius: 999px; padding: 0; border: none; margin: 0;
+  background: linear-gradient(to right, var(--orange) var(--fill, 50%), #0c0a0d var(--fill, 50%));
+  box-shadow: inset 0 0 0 1px var(--edge); touch-action: pan-y;
+}
+#guess-slider:focus { outline: none; }
+#guess-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--teal); outline-offset: 2px; }
+#guess-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 32px; height: 32px; border-radius: 50%; cursor: grab;
+  background: var(--text); border: 4px solid var(--bg);
+}
+#guess-slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; cursor: grab; background: var(--text); border: 4px solid var(--bg); }
+.guess-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 1.1rem; }
+.guess-steps .btn { margin: 0; padding-left: 0; padding-right: 0; }
+.guess-picker.locked .guess-year { margin-bottom: 0; }
+.guesses .guess-chip {
+  font-family: var(--font-flames); font-size: 1.3rem; color: var(--ink); background: var(--specks), var(--text);
+  border-radius: 4px; padding: .05em .35em; letter-spacing: .03em;
+}
+.guesses .tags { display: flex; align-items: center; gap: .45rem; }
+.guess-target { margin-top: .8rem; }
+.stepper #guess-target-value { font-family: var(--font-flames); font-size: 2.6rem; color: var(--mustard); min-width: 1.6em; text-align: center; }
 
 /* ---------- Misc ---------- */
 

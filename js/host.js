@@ -3,10 +3,10 @@
 
 import { loadLibrary, SONG_LANGUAGES } from './library.js';
 import { findPreview } from './preview.js';
-import { MODES, buildPools, poolsSize, drawSong, isCorrectPlacement, insertCard, cardOf, makeRoomCode, makeId } from './game.js';
+import { MODES, buildPools, poolsSize, drawSong, isCorrectPlacement, insertCard, cardOf, guessPoints, makeRoomCode, makeId } from './game.js';
 import { openHostRoom, keepScreenAwake } from './net.js';
 import { $, decadeOf, escapeHtml, show, timelineHtml, toast } from './ui.js';
-import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagSvg } from './i18n.js';
+import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagSvg, offText } from './i18n.js';
 
 /* global qrcode */
 
@@ -34,6 +34,11 @@ const state = {
   years: Array.isArray(saved.years) ? saved.years : null, // [from, to]; null = every year in the library
   autoNext: saved.autoNext === true, // go to the next song on its own after a reveal everyone took part in
   autoNextSeconds: AUTO_NEXT_STEPS.includes(saved.autoNextSeconds) ? saved.autoNextSeconds : 10,
+  // "Guess the year" mode: win by reaching a score first, or by the best score after a number of songs.
+  guessWin: saved.guessWin === 'songs' ? 'songs' : 'points',
+  pointsTarget: Number.isInteger(saved.pointsTarget) ? saved.pointsTarget : 50,
+  songsTarget: Number.isInteger(saved.songsTarget) ? saved.songsTarget : 10,
+  songsPlayed: 0, // songs revealed so far in this game
   players: [], // { id, token, name, connected, timeline }
   pools: {}, // { es: [...songs], en: [...songs] } still to be drawn
   round: null, // { num, song, preview, activeId, placements, revealed, results }
@@ -102,6 +107,9 @@ function saveSettings() {
       years: state.years,
       autoNext: state.autoNext,
       autoNextSeconds: state.autoNextSeconds,
+      guessWin: state.guessWin,
+      pointsTarget: state.pointsTarget,
+      songsTarget: state.songsTarget,
     })
   );
 }
@@ -154,6 +162,7 @@ function handleMessage(conn, msg) {
   const playerId = [...conns].find(([, c]) => c === conn)?.[0];
   if (!playerId) return;
   if (msg.t === 'place') handlePlace(playerId, msg.index);
+  if (msg.t === 'guess') handleGuess(playerId, msg.year);
 }
 
 function handleJoin(conn, { name, token }) {
@@ -169,9 +178,9 @@ function handleJoin(conn, { name, token }) {
       conn.send({ t: 'rejected', reason: 'nameTaken', name, lang: getLang() });
       return;
     }
-    player = { id: makeId(), token, name, connected: true, timeline: [] };
+    player = { id: makeId(), token, name, connected: true, timeline: [], score: 0 };
     state.players.push(player);
-    if (state.phase === 'playing') dealStartingCard(player);
+    if (state.phase === 'playing' && state.mode !== 'guess') dealStartingCard(player);
   }
 
   const old = conns.get(player.id);
@@ -193,12 +202,18 @@ function viewFor(playerId) {
     phase: state.phase,
     mode: state.mode,
     target: state.target,
-    players: state.players.map(({ id, name, connected, timeline }) => ({ id, name, connected, timeline })),
+    guessWin: state.guessWin,
+    pointsTarget: state.pointsTarget,
+    songsTarget: state.songsTarget,
+    songsPlayed: state.songsPlayed,
+    guessYears: state.years, // the year picker's range in "Guess the year" mode
+    players: state.players.map(({ id, name, connected, timeline, score }) => ({ id, name, connected, timeline, score: score ?? 0 })),
     round: r && {
       num: r.num,
       activeId: r.activeId,
       revealed: r.revealed,
-      placements: r.placements,
+      // Guessed years stay secret until the reveal: before it, players only see who has locked in.
+      placements: state.mode === 'guess' && !r.revealed ? Object.fromEntries(Object.keys(r.placements).map((id) => [id, true])) : r.placements,
       song: r.revealed ? { ...cardOf(r.song), artworkUrl: r.preview?.artworkUrl } : null,
       results: r.revealed ? r.results : null,
     },
@@ -263,8 +278,11 @@ function startGame() {
   state.winners = [];
   state.skipped = [];
   state.round = null;
+  state.songsPlayed = 0;
   state.players = state.players.filter((p) => p.connected); // drop people who left in the lobby
-  state.players.forEach(dealStartingCard);
+  state.players.forEach((p) => (p.score = 0));
+  if (state.mode === 'guess') state.players.forEach((p) => (p.timeline = []));
+  else state.players.forEach(dealStartingCard);
 
   upcoming = prepareNext();
   nextRound();
@@ -360,6 +378,17 @@ function handlePlace(playerId, index) {
   broadcast();
 }
 
+function handleGuess(playerId, year) {
+  const r = state.round;
+  if (state.mode !== 'guess' || !r || r.revealed || r.placements[playerId] !== undefined) return;
+  if (!eligiblePlayers().some((p) => p.id === playerId)) return;
+  if (!Number.isInteger(year) || year < 1900 || year > 2100) return;
+
+  r.placements[playerId] = year;
+  checkAllLocked();
+  broadcast();
+}
+
 function checkAllLocked() {
   const r = state.round;
   if (!r || r.revealed) return;
@@ -375,18 +404,46 @@ function reveal() {
   clearTimeout(autoRevealTimer);
   r.revealed = true;
   const card = cardOf(r.song, r.preview?.artworkUrl);
-  for (const [playerId, index] of Object.entries(r.placements)) {
-    const player = findPlayer(playerId);
-    if (!player) continue;
-    const correct = isCorrectPlacement(player.timeline, index, card.year);
-    if (correct) player.timeline = insertCard(player.timeline, card);
-    r.results[playerId] = { correct, index };
+  if (state.mode === 'guess') {
+    for (const [playerId, guess] of Object.entries(r.placements)) {
+      const player = findPlayer(playerId);
+      if (!player) continue;
+      const points = guessPoints(guess, card.year);
+      player.score = (player.score ?? 0) + points;
+      r.results[playerId] = { guess, diff: Math.abs(guess - card.year), points, correct: guess === card.year };
+    }
+    state.songsPlayed += 1;
+    state.winners = guessWinners(false);
+  } else {
+    for (const [playerId, index] of Object.entries(r.placements)) {
+      const player = findPlayer(playerId);
+      if (!player) continue;
+      const correct = isCorrectPlacement(player.timeline, index, card.year);
+      if (correct) player.timeline = insertCard(player.timeline, card);
+      r.results[playerId] = { correct, index };
+    }
+    state.winners = state.players.filter((p) => p.timeline.length >= state.target).map((p) => p.id);
   }
-  state.winners = state.players.filter((p) => p.timeline.length >= state.target).map((p) => p.id);
   // Only move on by itself when everyone who could play actually placed the song.
   const everyonePlaced = eligiblePlayers().every((p) => r.placements[p.id] !== undefined);
   if (state.autoNext && everyonePlaced) startAutoNext();
   broadcast();
+}
+
+// Winners in "Guess the year" mode. `final` is true when the game is ending anyway
+// (host pressed End game, or the songs ran out): then the best score wins.
+function guessWinners(final) {
+  const topOf = (players) => {
+    const best = Math.max(0, ...players.map((p) => p.score ?? 0));
+    return best > 0 ? players.filter((p) => (p.score ?? 0) === best).map((p) => p.id) : [];
+  };
+  if (state.guessWin === 'points') {
+    // Several players can pass the target on the same song: the highest score among them wins.
+    const reached = state.players.filter((p) => (p.score ?? 0) >= state.pointsTarget);
+    if (reached.length) return topOf(reached);
+    return final ? topOf(state.players) : [];
+  }
+  return final || state.songsPlayed >= state.songsTarget ? topOf(state.players) : [];
 }
 
 function goToNext() {
@@ -427,7 +484,8 @@ function endGame() {
   audio.pause();
   state.phase = 'ended';
   const best = Math.max(0, ...state.players.map((p) => p.timeline.length));
-  if (!state.winners.length) state.winners = state.players.filter((p) => p.timeline.length === best && best > 0).map((p) => p.id);
+  if (!state.winners.length && state.mode === 'guess') state.winners = guessWinners(true);
+  else if (!state.winners.length) state.winners = state.players.filter((p) => p.timeline.length === best && best > 0).map((p) => p.id);
   broadcast();
 }
 
@@ -437,7 +495,11 @@ function backToLobby() {
   state.round = null;
   state.winners = [];
   state.players = state.players.filter((p) => p.connected);
-  state.players.forEach((p) => (p.timeline = []));
+  state.players.forEach((p) => {
+    p.timeline = [];
+    p.score = 0;
+  });
+  state.songsPlayed = 0;
   broadcast();
 }
 
@@ -501,6 +563,22 @@ function setupLobbyControls() {
   document.querySelectorAll('[data-target-step]').forEach((btn) =>
     btn.addEventListener('click', () => {
       state.target = Math.min(50, Math.max(2, state.target + Number(btn.dataset.targetStep)));
+      saveSettings();
+      broadcast();
+    })
+  );
+
+  $('#guess-win-options').addEventListener('change', (e) => {
+    if (e.target.name !== 'guess-win') return;
+    state.guessWin = e.target.value;
+    saveSettings();
+    broadcast();
+  });
+  document.querySelectorAll('[data-guess-step]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const step = Number(btn.dataset.guessStep);
+      if (state.guessWin === 'points') state.pointsTarget = Math.min(500, Math.max(10, state.pointsTarget + step * 10));
+      else state.songsTarget = Math.min(50, Math.max(3, state.songsTarget + step));
       saveSettings();
       broadcast();
     })
@@ -624,6 +702,19 @@ function renderLobby() {
       ? t('host.songsSelectedSplit', { n: total, es: pools.es.length, en: pools.en.length })
       : t('host.songsSelected', { n: total });
   $('#target-value').textContent = state.target;
+  const guessing = state.mode === 'guess';
+  $('#win-cards').hidden = guessing;
+  $('#win-guess').hidden = !guessing;
+  $('#guess-win-options').innerHTML = ['points', 'songs']
+    .map(
+      (id) => `<label class="option">
+        <input type="radio" name="guess-win" value="${id}" ${state.guessWin === id ? 'checked' : ''}>
+        <span><strong>${escapeHtml(t(`guessWin.${id}`))}</strong><small>${escapeHtml(t(`guessWin.${id}.blurb`))}</small></span>
+      </label>`
+    )
+    .join('');
+  $('#guess-target-value').textContent = state.guessWin === 'points' ? state.pointsTarget : state.songsTarget;
+  $('#guess-target-unit').textContent = t(state.guessWin === 'points' ? 'host.pointsUnit' : 'host.songsUnit');
   $('#auto-next').checked = state.autoNext;
   $('#auto-next-delay').hidden = !state.autoNext;
   $('#auto-next-value').textContent = state.autoNextSeconds;
@@ -679,6 +770,9 @@ function renderGame() {
 
   if (!r) {
     setStatus(escapeHtml(t('host.picking')));
+  } else if (state.mode === 'guess' && state.guessWin === 'songs') {
+    const n = state.songsPlayed + (r.revealed ? 0 : 1);
+    setStatus(escapeHtml(t('host.songOf', { n, total: state.songsTarget })));
   } else if (r.revealed) {
     setStatus(escapeHtml(t('host.round', { n: r.num })));
   } else if (state.mode === 'turns') {
@@ -694,8 +788,13 @@ function renderGame() {
   if (r?.revealed) {
     const lines = state.players
       .filter((p) => r.results[p.id])
+      .sort((a, b) => (r.results[b.id].points ?? 0) - (r.results[a.id].points ?? 0))
       .map((p) => {
         const res = r.results[p.id];
+        if (state.mode === 'guess') {
+          const text = t('host.guessResult', { name: p.name, guess: res.guess, off: offText(res.diff), points: res.points });
+          return `<li class="${res.points > 0 ? 'good' : 'bad'}">${escapeHtml(text)}</li>`;
+        }
         const text = t(res.correct ? 'host.resultCorrect' : 'host.resultWrong', { name: p.name });
         return `<li class="${res.correct ? 'good' : 'bad'}">${escapeHtml(text)}</li>`;
       });
@@ -705,7 +804,7 @@ function renderGame() {
         <div class="reveal-year">${r.song.year}</div>
         <div class="reveal-title">${escapeHtml(r.song.title)}</div>
         <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
-        <ul class="results">${lines.join('') || `<li class="muted">${escapeHtml(t('host.nobodyPlaced'))}</li>`}</ul>
+        <ul class="results">${lines.join('') || `<li class="muted">${escapeHtml(t(state.mode === 'guess' ? 'host.nobodyGuessed' : 'host.nobodyPlaced'))}</li>`}</ul>
       </div>`;
     revealEl.hidden = false;
   } else {
@@ -738,7 +837,10 @@ function renderGame() {
 
 function renderScoreboard(listEl) {
   const r = state.round;
-  const sorted = state.players.slice().sort((a, b) => b.timeline.length - a.timeline.length);
+  const guessing = state.mode === 'guess';
+  const scoreOf = (p) => (guessing ? p.score ?? 0 : p.timeline.length);
+  const goal = guessing ? (state.guessWin === 'points' ? state.pointsTarget : null) : state.target;
+  const sorted = state.players.slice().sort((a, b) => scoreOf(b) - scoreOf(a));
   listEl.innerHTML = sorted
     .map((p) => {
       const lockedIn = r && !r.revealed && r.placements[p.id] !== undefined;
@@ -747,7 +849,7 @@ function renderScoreboard(listEl) {
       return `<li class="${p.connected ? '' : 'offline'} ${isActive ? 'active' : ''}">
         <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.connected ? '' : ` <small>${escapeHtml(t('common.offline'))}</small>`}</span>
         <span class="tags">${lockedIn ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
-        <span class="score">${p.timeline.length}<small>/${state.target}</small></span>
+        <span class="score">${scoreOf(p)}${goal ? `<small>/${goal}</small>` : ''}</span>
         <span class="years">${p.timeline.map((c) => `<span data-decade="${decadeOf(c.year)}">${c.year}</span>`).join('')}</span>
       </li>`;
     })

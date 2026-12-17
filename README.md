@@ -18,6 +18,9 @@ Everything is free, with no accounts or keys:
 
 - **Take turns**: each round, one player places the song in their own timeline while everyone else watches.
 - **All at once**: everyone places the same song in their own timeline. The answer is revealed when everyone has locked in, or when the host presses **Reveal now**.
+- **Guess the year** (preliminary): everyone picks the year they think the song came out, on a year slider. The exact year scores 10 points, with 1 point less for each year off (0 points at 10 or more years off). The slider covers the lobby's **Release years** range. The host chooses how to win:
+  - **First to a score**: the first player to reach the target (10–500 points) wins. If several pass it on the same song, the highest score wins.
+  - **Set number of songs**: after that many songs (3–50), the highest score wins.
 
 Everyone starts with one face-up card. The host sets the number of cards needed to win, which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
 

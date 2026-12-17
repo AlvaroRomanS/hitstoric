@@ -5,7 +5,7 @@ import { connectToRoom, keepScreenAwake } from './net.js';
 import { makeId } from './game.js';
 import { $, escapeHtml, show, cardHtml, timelineHtml, slotLabel } from './ui.js';
 import { setupDragTimeline } from './drag.js';
-import { t, getLang, setLang, applyTranslations } from './i18n.js';
+import { t, getLang, setLang, applyTranslations, offText } from './i18n.js';
 
 const NAME_KEY = 'needledrop.name';
 const SESSION_KEY = 'needledrop.session';
@@ -31,6 +31,8 @@ let notFoundCount = 0;
 let selected = null; // where the mystery card sits in the player's timeline this round
 let moved = false; // has the player moved the mystery card yet this round?
 let selectedRound = null;
+let guessYear = null; // the year picked in "Guess the year" mode this round
+let lockedGuess = null; // the year this player locked in, shown until the reveal
 let lastRoundSeen = null;
 
 // ---------- Joining ----------
@@ -179,12 +181,19 @@ function me() {
 function canPlace() {
   const r = view?.round;
   if (!r || r.revealed || r.placements[playerId] !== undefined) return false;
-  return view.mode === 'together' || r.activeId === playerId;
+  return view.mode === 'together' || view.mode === 'guess' || r.activeId === playerId;
 }
 
 function lockIn() {
-  if (!canPlace() || selected === null || !conn?.open) return;
-  conn.send({ t: 'place', index: selected });
+  if (!canPlace() || !conn?.open) return;
+  if (view.mode === 'guess') {
+    if (guessYear === null) return;
+    lockedGuess = guessYear;
+    conn.send({ t: 'guess', year: guessYear });
+  } else {
+    if (selected === null) return;
+    conn.send({ t: 'place', index: selected });
+  }
   $('#lock-in').disabled = true;
 }
 
@@ -200,7 +209,13 @@ function render() {
 function renderLobby() {
   show('lobby');
   selected = null;
-  $('#lobby-mode').textContent = t('player.lobbyMode', { mode: t(`mode.${view.mode}`), n: view.target });
+  const mode = t(`mode.${view.mode}`);
+  $('#lobby-mode').textContent =
+    view.mode !== 'guess'
+      ? t('player.lobbyMode', { mode, n: view.target })
+      : view.guessWin === 'points'
+        ? t('player.lobbyGuessPoints', { mode, n: view.pointsTarget })
+        : t('player.lobbyGuessSongs', { mode, n: view.songsTarget });
   $('#lobby-players').innerHTML = view.players
     .filter((p) => p.connected)
     .map((p) => `<li>${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</li>`)
@@ -216,12 +231,15 @@ function renderGame() {
   if (r && selectedRound !== r.num) {
     selected = null;
     moved = false;
+    guessYear = null;
+    lockedGuess = null;
     selectedRound = r.num;
   }
   if (r && r.num !== lastRoundSeen) {
     lastRoundSeen = r.num;
     if (canPlace() && navigator.vibrate) navigator.vibrate(150);
   }
+  if (view.mode === 'guess') return renderGuessRound();
 
   const active = r && view.players.find((p) => p.id === r.activeId);
   const activeName = escapeHtml(active?.name ?? '?');
@@ -251,20 +269,7 @@ function renderGame() {
     banner.textContent = t('player.waitingReveal');
   }
 
-  // Revealed song
-  const revealEl = $('#reveal');
-  if (r?.revealed && r.song) {
-    revealEl.innerHTML = `
-      ${r.song.artworkUrl ? `<img class="art" src="${escapeHtml(r.song.artworkUrl)}" alt="">` : ''}
-      <div>
-        <div class="reveal-year">${r.song.year}</div>
-        <div class="reveal-title">${escapeHtml(r.song.title)}</div>
-        <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
-      </div>`;
-    revealEl.hidden = false;
-  } else {
-    revealEl.hidden = true;
-  }
+  renderRevealedSong(r);
 
   // Timeline
   const boardKey = placing ? `${r.num}|${mine.timeline.length}|${getLang()}` : '';
@@ -294,6 +299,119 @@ function renderGame() {
   $('#lock-in').disabled = selected === null;
 
   renderScores($('#scores'));
+}
+
+function renderRevealedSong(r) {
+  const revealEl = $('#reveal');
+  if (r?.revealed && r.song) {
+    revealEl.innerHTML = `
+      ${r.song.artworkUrl ? `<img class="art" src="${escapeHtml(r.song.artworkUrl)}" alt="">` : ''}
+      <div>
+        <div class="reveal-year">${r.song.year}</div>
+        <div class="reveal-title">${escapeHtml(r.song.title)}</div>
+        <div class="reveal-artist">${escapeHtml(r.song.artist)}</div>
+      </div>`;
+    revealEl.hidden = false;
+  } else {
+    revealEl.hidden = true;
+  }
+}
+
+// ---------- Guess the year ----------
+
+function renderGuessRound() {
+  const r = view.round;
+  const placing = canPlace();
+  const [minYear, maxYear] = view.guessYears;
+  if (placing && guessYear === null) guessYear = Math.round((minYear + maxYear) / 2);
+  const banner = $('#banner');
+  const board = $('#board');
+
+  banner.className = 'banner';
+  if (!r) {
+    banner.textContent = t('player.nextSong');
+  } else if (r.revealed) {
+    const res = r.results[playerId];
+    if (!res) banner.textContent = t('player.youDidntGuess');
+    else if (res.diff === 0) banner.textContent = t('player.spotOn', { points: res.points });
+    else banner.textContent = t(res.points > 0 ? 'player.offPoints' : 'player.noPoints', { off: offText(res.diff), points: res.points });
+    if (res) banner.classList.add(res.points > 0 ? 'good' : 'bad');
+  } else if (placing) {
+    banner.textContent = t(moved ? 'player.happy' : 'player.guessListen');
+    banner.classList.add('turn');
+  } else {
+    banner.textContent = t('player.waitingReveal');
+  }
+
+  renderRevealedSong(r);
+
+  const boardKey = placing ? `guess|${r.num}|${getLang()}` : '';
+  if (placing) {
+    // Rebuild only for a new round, so the slider isn't reset while it's being dragged.
+    if (board.dataset.key !== boardKey) {
+      board.innerHTML = yearPickerHtml(minYear, maxYear);
+      attachYearPicker(minYear, maxYear);
+    }
+  } else if (r && !r.revealed && r.placements[playerId] !== undefined) {
+    board.innerHTML = lockedGuess === null ? '' : `<div class="guess-picker locked">
+        <div class="guess-label">${escapeHtml(t('player.yourGuess'))}</div>
+        <div class="guess-year">${lockedGuess}</div>
+      </div>`;
+  } else if (r?.revealed) {
+    const rows = view.players
+      .filter((p) => r.results[p.id])
+      .sort((a, b) => r.results[b.id].points - r.results[a.id].points)
+      .map((p) => {
+        const res = r.results[p.id];
+        return `<li class="${p.id === playerId ? 'active' : ''}">
+          <span class="name">${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</span>
+          <span class="tags"><span class="guess-chip">${res.guess}</span> <small class="muted">${escapeHtml(offText(res.diff))}</small></span>
+          <span class="score">+${res.points}</span>
+        </li>`;
+      });
+    board.innerHTML = rows.length
+      ? `<h3 class="board-title">${escapeHtml(t('player.guessesTitle'))}</h3><ul class="scoreboard guesses">${rows.join('')}</ul>`
+      : '';
+  } else {
+    board.innerHTML = '';
+  }
+  board.dataset.key = boardKey;
+
+  $('#lock-bar').hidden = !placing;
+  $('#lock-in').disabled = !placing || guessYear === null;
+  renderScores($('#scores'));
+}
+
+function yearPickerHtml(minYear, maxYear) {
+  return `<h3 class="board-title">${escapeHtml(t('player.guessPrompt'))}</h3>
+    <div class="guess-picker">
+      <div class="guess-year" id="guess-year" aria-live="polite">${guessYear}</div>
+      <input type="range" id="guess-slider" min="${minYear}" max="${maxYear}" step="1" value="${guessYear}" aria-labelledby="guess-year">
+      <div class="year-ends"><span>${minYear}</span><span>${maxYear}</span></div>
+      <div class="guess-steps">
+        <button type="button" class="btn small" data-guess="-10" aria-label="${escapeHtml(t('player.guessDown'))} 10">−10</button>
+        <button type="button" class="btn small" data-guess="-1" aria-label="${escapeHtml(t('player.guessDown'))} 1">−1</button>
+        <button type="button" class="btn small" data-guess="1" aria-label="${escapeHtml(t('player.guessUp'))} 1">+1</button>
+        <button type="button" class="btn small" data-guess="10" aria-label="${escapeHtml(t('player.guessUp'))} 10">+10</button>
+      </div>
+    </div>`;
+}
+
+function attachYearPicker(minYear, maxYear) {
+  const slider = $('#guess-slider');
+  const set = (year) => {
+    guessYear = Math.min(maxYear, Math.max(minYear, year));
+    slider.value = guessYear;
+    $('#guess-year').textContent = guessYear;
+    slider.style.setProperty('--fill', `${((guessYear - minYear) / (maxYear - minYear || 1)) * 100}%`);
+    if (!moved) {
+      moved = true;
+      $('#banner').textContent = t('player.happy');
+    }
+  };
+  slider.addEventListener('input', () => set(Number(slider.value)));
+  document.querySelectorAll('[data-guess]').forEach((btn) => btn.addEventListener('click', () => set(guessYear + Number(btn.dataset.guess))));
+  slider.style.setProperty('--fill', `${((guessYear - minYear) / (maxYear - minYear || 1)) * 100}%`);
 }
 
 function interactiveTimelineHtml(timeline) {
@@ -340,16 +458,19 @@ function attachDrag(timeline) {
 
 function renderScores(listEl) {
   const r = view.round;
+  const guessing = view.mode === 'guess';
+  const scoreOf = (p) => (guessing ? p.score ?? 0 : p.timeline.length);
+  const goal = guessing ? (view.guessWin === 'points' ? view.pointsTarget : null) : view.target;
   listEl.innerHTML = view.players
     .slice()
-    .sort((a, b) => b.timeline.length - a.timeline.length)
+    .sort((a, b) => scoreOf(b) - scoreOf(a))
     .map((p) => {
       const winner = view.winners.includes(p.id);
       const locked = r && !r.revealed && r.placements[p.id] !== undefined;
       return `<li class="${p.connected ? '' : 'offline'}">
         <span class="name">${winner ? '🏆 ' : ''}${escapeHtml(p.name)}${p.id === playerId ? ` <small>${escapeHtml(t('common.you'))}</small>` : ''}</span>
         <span class="tags">${locked ? `<span class="tag">${escapeHtml(t('common.lockedIn'))}</span>` : ''}</span>
-        <span class="score">${p.timeline.length}<small>/${view.target}</small></span>
+        <span class="score">${scoreOf(p)}${goal ? `<small>/${goal}</small>` : ''}</span>
       </li>`;
     })
     .join('');

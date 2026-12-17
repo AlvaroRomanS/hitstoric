@@ -1,7 +1,13 @@
 // Pure game helpers, kept free of networking and DOM so the rules are easy to change later.
 
 // Mode names and descriptions live in i18n.js under mode.<id> and mode.<id>.blurb.
-export const MODES = ['turns', 'together'];
+export const MODES = ['turns', 'together', 'guess'];
+
+// "Guess the year" mode: points for how close a guess is to the release year.
+export const GUESS_MAX_POINTS = 10;
+export function guessPoints(guess, year) {
+  return Math.max(0, GUESS_MAX_POINTS - Math.abs(guess - year)); // 10 for the exact year, 1 less per year off
+}
 
 export function shuffle(list) {
   const copy = list.slice();

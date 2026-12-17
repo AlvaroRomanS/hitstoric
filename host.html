@@ -73,11 +73,24 @@
           <div class="year-ends"><span id="years-min"></span><span id="years-max"></span></div>
           <p id="genre-total" class="hint"></p>
 
-          <h2 data-i18n="host.cardsToWin"></h2>
-          <div class="stepper">
-            <button class="btn small" data-target-step="-1">−</button>
-            <span id="target-value"></span>
-            <button class="btn small" data-target-step="1">+</button>
+          <div id="win-cards">
+            <h2 data-i18n="host.cardsToWin"></h2>
+            <div class="stepper">
+              <button class="btn small" data-target-step="-1">−</button>
+              <span id="target-value"></span>
+              <button class="btn small" data-target-step="1">+</button>
+            </div>
+          </div>
+
+          <div id="win-guess" hidden>
+            <h2 data-i18n="host.howToWin"></h2>
+            <div id="guess-win-options" class="options"></div>
+            <div class="stepper guess-target">
+              <button class="btn small" data-guess-step="-1">−</button>
+              <span id="guess-target-value"></span>
+              <button class="btn small" data-guess-step="1">+</button>
+              <span class="muted" id="guess-target-unit"></span>
+            </div>
           </div>
 
           <h2 data-i18n="host.autoNext"></h2>
