@@ -13,8 +13,11 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="module">
     import { applyTranslations, mountLanguagePicker } from './js/i18n.js';
+    import { showVersion, checkForUpdate } from './js/version.js';
     mountLanguagePicker(document.getElementById('lang-picker'));
     applyTranslations();
+    showVersion();
+    checkForUpdate();
   </script>
 </head>
 <body class="home">
@@ -37,6 +40,7 @@
       </form>
     </div>
   </main>
+  <span class="app-version home-version" data-app-version></span>
   <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 </body>
 </html>

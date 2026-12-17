@@ -18,6 +18,7 @@
 <body class="host" data-i18n-title="host.title">
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-disc"></span><span data-i18n="app.name">Hitstoric</span></a>
+    <span class="app-version" data-app-version title="Version"></span>
     <div class="topbar-right">
       <div class="topbar-info" id="topbar-info"></div>
       <div id="lang-picker"></div>
@@ -47,6 +48,11 @@
 
           <h2 data-i18n="host.mode"></h2>
           <div id="mode-options" class="options"></div>
+
+          <div id="song-on" hidden>
+            <h2 data-i18n="host.songOn"></h2>
+            <div id="song-on-options" class="options"></div>
+          </div>
 
           <h2 data-i18n="host.songLanguages"></h2>
           <div id="song-lang-options" class="options song-langs"></div>
@@ -123,6 +129,7 @@
             <div class="row">
               <button id="replay" class="btn small" data-i18n="host.fromStart"></button>
             </div>
+            <p id="deck-note" class="deck-note" hidden></p>
           </div>
 
           <div id="reveal" class="reveal" hidden></div>

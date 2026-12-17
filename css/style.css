@@ -108,6 +108,20 @@ small { color: var(--muted); font-weight: normal; }
   background: radial-gradient(circle, #000 0 9%, var(--mustard) 10% 30%, #1c1614 31% 100%);
   box-shadow: inset 0 0 0 5px #1c1614, inset 0 0 0 6px #3a302a;
 }
+/* Version tag ("v3") next to the logo, so everyone can check they're on the same version */
+.app-version {
+  font-family: var(--font-label); font-size: .72rem; letter-spacing: .06em; color: var(--muted);
+  border: 1px solid var(--edge); border-radius: 999px; padding: .1em .55em; margin-right: auto; margin-left: .7rem;
+}
+@media (max-width: 440px) {
+  .topbar { gap: .5rem; padding-left: .8rem; padding-right: .8rem; }
+  .brand { font-size: 1.25rem; gap: .4em; }
+  .brand-disc { width: 22px; height: 22px; }
+  .app-version { margin-left: .2rem; font-size: .65rem; padding: .05em .45em; }
+  .topbar-info { font-size: .85rem; }
+}
+.topbar-info { white-space: nowrap; }
+.home-version { position: fixed; right: .8rem; bottom: 1.2rem; z-index: 5; margin: 0; background: rgba(12, 9, 13, .75); }
 .topbar-info { color: var(--muted); font-size: .95rem; font-weight: 500; }
 .topbar-info strong { color: var(--mustard); letter-spacing: .1em; font-family: var(--font-flames); font-weight: 400; font-size: 1.35em; margin-left: .3em; }
 .reconnecting { color: var(--mustard); font-weight: 700; }
@@ -296,8 +310,18 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 }
 .record.spinning .record-label span { display: inline-block; animation: spin 3.2s linear infinite reverse; }
 .progress { width: min(320px, 80%); height: 10px; border-radius: 999px; background: #0c0a0d; border: 1px solid var(--edge); overflow: hidden; }
-#progress-bar { height: 100%; width: 0; transition: width .25s linear; background: var(--specks), var(--orange); }
+#progress-bar, .progress-fill { height: 100%; width: 0; transition: width .25s linear; background: var(--specks), var(--orange); }
 .actions .btn { min-width: 9em; }
+.deck-note { font-family: var(--font-label); color: var(--mustard); text-align: center; margin: 0; letter-spacing: .02em; }
+.player-deck:has(.deck-note:not([hidden])) .progress,
+.player-deck:has(.deck-note:not([hidden])) .row { display: none; }
+.player-deck:has(.deck-note:not([hidden])) .record { cursor: default; opacity: .6; }
+/* The smaller record on a phone, when the song plays there */
+.phone-deck { margin-bottom: 1.2rem; gap: .7rem; }
+.phone-deck .record { width: min(150px, 40vw); }
+.phone-deck .record-label { font-size: 1.4rem; }
+.phone-deck::before { top: calc(min(150px, 40vw) / 2 + .4rem); width: min(400px, 105vw); }
+.phone-deck .hint { margin: 0; }
 #spotlight h3 { text-align: center; font-family: var(--font-label); color: var(--muted); letter-spacing: .03em; }
 #spotlight .timeline { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 #spotlight .card { width: 150px; flex-direction: column; align-items: stretch; }
@@ -478,7 +502,7 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
 .options.song-langs { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
 .options.song-langs .option { align-items: center; }
 
-.mix { margin-top: 1.5em; }
+.mix, #song-on, #win-cards, #win-guess { margin-top: 1.5em; }
 
 /* Year range: two range inputs stacked on one track, with the chosen span filled in */
 .years-value { font-family: var(--font-flames); font-size: 2rem; color: var(--mustard); text-align: center; margin: 0 0 .4rem; letter-spacing: .04em; }

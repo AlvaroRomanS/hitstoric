@@ -5,6 +5,7 @@ import { connectToRoom, keepScreenAwake } from './net.js';
 import { makeId } from './game.js';
 import { $, escapeHtml, show, cardHtml, timelineHtml, slotLabel } from './ui.js';
 import { setupDragTimeline } from './drag.js';
+import { APP_VERSION, checkForUpdate, updateAndReload, showVersion } from './version.js';
 import { t, getLang, setLang, applyTranslations, offText } from './i18n.js';
 
 const NAME_KEY = 'needledrop.name';
@@ -33,11 +34,20 @@ let moved = false; // has the player moved the mystery card yet this round?
 let selectedRound = null;
 let guessYear = null; // the year picked in "Guess the year" mode this round
 let lockedGuess = null; // the year this player locked in, shown until the reveal
+
+// Audio on this phone, for Take turns games where the host chose "the player whose turn it is".
+const phoneAudio = $('#phone-audio');
+let phoneAudioRound = null; // the round whose clip is loaded
+// A silent clip played on the first tap: phones only allow sound that started from a tap,
+// and this "unlocks" the audio player so later songs can start on their own.
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 let lastRoundSeen = null;
 
 // ---------- Joining ----------
 
 function init() {
+  checkForUpdate();
+  showVersion();
   applyTranslations();
   $('#room-input').value = code;
   $('#name-input').value = name;
@@ -54,6 +64,7 @@ function init() {
   });
   $('#cancel-join').addEventListener('click', () => fail(''));
   $('#lock-in').addEventListener('click', lockIn);
+  setupPhoneAudio();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && wantConnected && !(conn && conn.open)) connect();
   });
@@ -165,6 +176,8 @@ function onMessage(msg) {
     followHostLanguage(msg.lang);
     fail(msg.reason === 'nameTaken' ? t('player.nameTaken', { name: msg.name }) : String(msg.reason || ''));
   } else if (msg.t === 'state') {
+    // The host runs a newer version: refresh this page's files. The player rejoins on its own after the reload.
+    if (msg.version > APP_VERSION) return updateAndReload(msg.version);
     view = msg;
     playerId = msg.you;
     followHostLanguage(msg.lang);
@@ -201,9 +214,68 @@ function lockIn() {
 
 function render() {
   setConnectionBadge(true);
+  renderPhoneAudio();
   if (view.phase === 'lobby') return renderLobby();
   if (view.phase === 'ended') return renderEnded();
   renderGame();
+}
+
+// ---------- Song on this phone ----------
+
+function setupPhoneAudio() {
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      if (phoneAudioRound !== null) return;
+      phoneAudio.src = SILENT_WAV;
+      phoneAudio.play().catch(() => {});
+    },
+    { once: true }
+  );
+  $('#phone-play').addEventListener('click', () => {
+    if (phoneAudioRound === null) return;
+    if (phoneAudio.paused) phoneAudio.play().catch(() => {});
+    else phoneAudio.pause();
+  });
+  $('#phone-replay').addEventListener('click', () => {
+    if (phoneAudioRound === null) return;
+    phoneAudio.currentTime = 0;
+    phoneAudio.play().catch(() => {});
+  });
+  const icon = () => {
+    const playing = phoneAudioRound !== null && !phoneAudio.paused;
+    $('#phone-play-icon').textContent = playing ? '❚❚' : '▶';
+    $('#phone-play').classList.toggle('spinning', playing);
+    if (playing) $('#phone-hint').hidden = true;
+  };
+  phoneAudio.addEventListener('play', icon);
+  phoneAudio.addEventListener('pause', icon);
+  phoneAudio.addEventListener('ended', icon);
+  phoneAudio.addEventListener('timeupdate', () => {
+    const pct = phoneAudioRound !== null && phoneAudio.duration ? (phoneAudio.currentTime / phoneAudio.duration) * 100 : 0;
+    $('#phone-progress').style.width = `${pct}%`;
+  });
+}
+
+function renderPhoneAudio() {
+  const r = view?.phase === 'playing' ? view.round : null;
+  const url = r?.previewUrl;
+  $('#phone-deck').hidden = !url;
+  if (!url) {
+    if (phoneAudioRound !== null) {
+      phoneAudio.pause();
+      phoneAudioRound = null;
+    }
+    return;
+  }
+  if (phoneAudioRound === r.num) return;
+  // A new song for this phone: start it, or ask for a tap if the browser blocks sound.
+  phoneAudioRound = r.num;
+  phoneAudio.src = url;
+  phoneAudio.currentTime = 0;
+  $('#phone-progress').style.width = '0%';
+  $('#phone-hint').hidden = true;
+  phoneAudio.play().catch(() => ($('#phone-hint').hidden = false));
 }
 
 function renderLobby() {

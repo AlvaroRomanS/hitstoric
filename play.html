@@ -17,6 +17,7 @@
 <body class="player" data-i18n-title="player.title">
   <header class="topbar">
     <a class="brand" href="index.html"><span class="brand-disc"></span><span data-i18n="app.name">Hitstoric</span></a>
+    <span class="app-version" data-app-version title="Version"></span>
     <div class="topbar-info" id="topbar-info"></div>
   </header>
 
@@ -53,6 +54,16 @@
 
     <section data-view="game" hidden>
       <div class="banner" id="banner"></div>
+      <!-- Shown on your turn when the host chose to play the song on the active player's phone -->
+      <div class="player-deck phone-deck" id="phone-deck" hidden>
+        <button id="phone-play" class="record" aria-label="Play / pause">
+          <span class="record-label"><span id="phone-play-icon">▶</span></span>
+        </button>
+        <div class="progress"><div id="phone-progress" class="progress-fill"></div></div>
+        <button id="phone-replay" class="btn small" data-i18n="host.fromStart"></button>
+        <p id="phone-hint" class="hint" data-i18n="host.tapToPlay" hidden></p>
+      </div>
+      <audio id="phone-audio" preload="auto"></audio>
       <div id="reveal" class="reveal compact" hidden></div>
       <div id="board"></div>
       <div class="lock-bar" id="lock-bar" hidden>

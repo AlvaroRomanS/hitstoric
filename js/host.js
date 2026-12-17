@@ -5,6 +5,7 @@ import { loadLibrary, SONG_LANGUAGES } from './library.js';
 import { findPreview } from './preview.js';
 import { MODES, buildPools, poolsSize, drawSong, isCorrectPlacement, insertCard, cardOf, guessPoints, makeRoomCode, makeId } from './game.js';
 import { openHostRoom, keepScreenAwake } from './net.js';
+import { APP_VERSION, checkForUpdate, showVersion } from './version.js';
 import { $, decadeOf, escapeHtml, show, timelineHtml, toast } from './ui.js';
 import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagSvg, offText } from './i18n.js';
 
@@ -39,6 +40,8 @@ const state = {
   pointsTarget: Number.isInteger(saved.pointsTarget) ? saved.pointsTarget : 50,
   songsTarget: Number.isInteger(saved.songsTarget) ? saved.songsTarget : 10,
   songsPlayed: 0, // songs revealed so far in this game
+  // Take turns mode: play the song on the host screen, or on the phone of the player whose turn it is.
+  songOn: saved.songOn === 'player' ? 'player' : 'host',
   players: [], // { id, token, name, connected, timeline }
   pools: {}, // { es: [...songs], en: [...songs] } still to be drawn
   round: null, // { num, song, preview, activeId, placements, revealed, results }
@@ -61,6 +64,8 @@ const audio = $('#audio');
 // ---------- Setup ----------
 
 async function init() {
+  checkForUpdate();
+  showVersion();
   applyTranslations();
   mountLanguagePicker($('#lang-picker'));
   try {
@@ -110,6 +115,7 @@ function saveSettings() {
       guessWin: state.guessWin,
       pointsTarget: state.pointsTarget,
       songsTarget: state.songsTarget,
+      songOn: state.songOn,
     })
   );
 }
@@ -196,6 +202,7 @@ function viewFor(playerId) {
   const r = state.round;
   return {
     t: 'state',
+    version: APP_VERSION, // phones running older code update themselves (see version.js)
     you: playerId,
     code: state.code,
     lang: getLang(),
@@ -212,6 +219,8 @@ function viewFor(playerId) {
       num: r.num,
       activeId: r.activeId,
       revealed: r.revealed,
+      // The active player's phone gets the audio clip when the song plays there.
+      previewUrl: playsOnPhone() && r.activeId === playerId ? r.preview?.previewUrl ?? null : null,
       // Guessed years stay secret until the reveal: before it, players only see who has locked in.
       placements: state.mode === 'guess' && !r.revealed ? Object.fromEntries(Object.keys(r.placements).map((id) => [id, true])) : r.placements,
       song: r.revealed ? { ...cardOf(r.song), artworkUrl: r.preview?.artworkUrl } : null,
@@ -353,10 +362,20 @@ async function nextRound(keepActiveId = null) {
   };
   upcoming = prepareNext();
 
-  audio.src = next.preview.previewUrl;
-  audio.currentTime = 0;
-  audio.play().catch(() => toast(t('host.tapToPlay')));
+  if (playsOnPhone()) {
+    // The active player's phone plays it; the host screen stays quiet.
+    audio.removeAttribute('src');
+    audio.load();
+  } else {
+    audio.src = next.preview.previewUrl;
+    audio.currentTime = 0;
+    audio.play().catch(() => toast(t('host.tapToPlay')));
+  }
   broadcast();
+}
+
+function playsOnPhone() {
+  return state.mode === 'turns' && state.songOn === 'player';
 }
 
 function eligiblePlayers() {
@@ -568,6 +587,13 @@ function setupLobbyControls() {
     })
   );
 
+  $('#song-on-options').addEventListener('change', (e) => {
+    if (e.target.name !== 'song-on') return;
+    state.songOn = e.target.value;
+    saveSettings();
+    broadcast();
+  });
+
   $('#guess-win-options').addEventListener('change', (e) => {
     if (e.target.name !== 'guess-win') return;
     state.guessWin = e.target.value;
@@ -604,7 +630,7 @@ function setupLobbyControls() {
 
 function setupGameControls() {
   $('#play-toggle').addEventListener('click', () => {
-    if (!audio.src) return;
+    if (!audio.getAttribute('src')) return;
     if (audio.paused) audio.play().catch(() => {});
     else audio.pause();
   });
@@ -702,6 +728,16 @@ function renderLobby() {
       ? t('host.songsSelectedSplit', { n: total, es: pools.es.length, en: pools.en.length })
       : t('host.songsSelected', { n: total });
   $('#target-value').textContent = state.target;
+  $('#song-on').hidden = state.mode !== 'turns';
+  $('#song-on-options').innerHTML = ['host', 'player']
+    .map(
+      (id) => `<label class="option">
+        <input type="radio" name="song-on" value="${id}" ${state.songOn === id ? 'checked' : ''}>
+        <span><strong>${escapeHtml(t(`songOn.${id}`))}</strong><small>${escapeHtml(t(`songOn.${id}.blurb`))}</small></span>
+      </label>`
+    )
+    .join('');
+
   const guessing = state.mode === 'guess';
   $('#win-cards').hidden = guessing;
   $('#win-guess').hidden = !guessing;
@@ -810,6 +846,12 @@ function renderGame() {
   } else {
     revealEl.hidden = true;
   }
+
+  // When the song plays on the active player's phone, the host's record just says where it's playing.
+  const note = $('#deck-note');
+  note.hidden = !(r && playsOnPhone() && active);
+  if (!note.hidden) note.textContent = t('host.playingOnPhone', { name: active.name });
+  $('#play-toggle').disabled = !note.hidden;
 
   $('#reveal-now').hidden = !r || r.revealed;
   $('#skip-song').hidden = !r || r.revealed;

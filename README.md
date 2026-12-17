@@ -16,7 +16,7 @@ Everything is free, with no accounts or keys:
 
 ## Game modes
 
-- **Take turns**: each round, one player places the song in their own timeline while everyone else watches.
+- **Take turns**: each round, one player places the song in their own timeline while everyone else watches. The host chooses where the song plays: on the **host screen** for everyone, or only on the **phone of the player whose turn it is**. On some phones (iPhones especially) that player may need to tap the record to start the music.
 - **All at once**: everyone places the same song in their own timeline. The answer is revealed when everyone has locked in, or when the host presses **Reveal now**.
 - **Guess the year** (preliminary): everyone picks the year they think the song came out, on a year slider. The exact year scores 10 points, with 1 point less for each year off (0 points at 10 or more years off). The slider covers the lobby's **Release years** range. The host chooses how to win:
   - **First to a score**: the first player to reach the target (10–500 points) wins. If several pass it on the same song, the highest score wins.
@@ -122,6 +122,7 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `play.html`, `js/player.js` | Player screen: join, timeline, placing a card |
 | `js/drag.js` | Dragging the mystery card along the timeline (cards slide out of the way) |
 | `js/ui.js` | Shared screen helpers: cards, timelines, decade colours |
+| `js/version.js` | Version number; pages running an older copy refresh themselves. Raise `APP_VERSION` with every update you publish |
 | `fonts/Flames.ttf` | The "Flames" logo and number font ([FontSpace](https://www.fontspace.com/flames-font-f25529), freeware) |
 | `img/hero.jpg` | Guitarist poster on the home page |
 | `img/swirl2.jpg` | Swirl painting behind the game screens |
