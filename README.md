@@ -106,6 +106,8 @@ The host picks which genres to use in the lobby, and the choice is remembered. A
 
 **Release years**: the two-handle slider in the lobby limits the game to songs released between two years (for example only 1980–1999). It spans the earliest to the latest year in the song lists, so it grows when you add older or newer songs. The genre and language counts follow it.
 
+**From a Spotify playlist**: export the playlist as a CSV (for example with Exportify), then run `python tools/csv-to-songs.py playlist.csv songs/new-genre.txt`. It writes a new song file in the format above (add `--lang en` for English songs). Check the years by hand: Spotify gives the date of the exact recording, so remasters and compilations show later years.
+
 If a song has no preview on iTunes, it's skipped automatically. Skipped songs are listed under **Songs with no preview found** on the host screen so you can fix or remove them.
 
 ## Files
@@ -122,6 +124,7 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `img/swirl2.jpg` | Swirl painting behind the game screens |
 | `img/swirl3.jpg` | Blue-green swirl on the mystery song card |
 | `img/grain.svg`, `img/specks.svg`, `img/wear.svg` | Film grain and worn-print textures |
+| `tools/csv-to-songs.py` | Turns a Spotify playlist CSV into a song file |
 | `js/game.js` | Game rules: song piles per language, weighted draw, placement check, card insertion |
 | `js/library.js` | Reads the `songs/` folder, including each song's language |
 | `js/i18n.js` | Interface text in Spanish and English, and the flag language picker |

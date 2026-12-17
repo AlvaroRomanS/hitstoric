@@ -79,6 +79,18 @@
             <button class="btn small" data-target-step="1">+</button>
           </div>
 
+          <h2 data-i18n="host.autoNext"></h2>
+          <label class="option">
+            <input type="checkbox" id="auto-next">
+            <span><strong data-i18n="host.autoNextOn"></strong><small data-i18n="host.autoNextBlurb"></small></span>
+          </label>
+          <div class="stepper auto-next-delay" id="auto-next-delay">
+            <button class="btn small" data-auto-next-step="-1" data-i18n-aria="host.autoNextLess">−</button>
+            <span id="auto-next-value"></span>
+            <button class="btn small" data-auto-next-step="1" data-i18n-aria="host.autoNextMore">+</button>
+            <span class="muted" data-i18n="host.seconds"></span>
+          </div>
+
           <button id="start-game" class="btn primary big" data-i18n="host.start"></button>
         </div>
       </div>

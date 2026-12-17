@@ -279,6 +279,7 @@ function renderGame() {
     board.innerHTML = `<h3 class="board-title">${escapeHtml(t('common.timelineOf', { name: active.name }))}</h3>${timelineHtml(active.timeline, {
       markIndex: r.revealed ? null : r.placements[active.id] ?? null,
       highlight: r.revealed && res?.correct ? r.song : null,
+      others: true,
     })}<h3 class="board-title">${escapeHtml(t('player.yourTimeline'))}</h3>${timelineHtml(mine.timeline)}`;
   } else {
     const res = r?.results?.[playerId];

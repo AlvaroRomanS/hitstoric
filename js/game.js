@@ -76,12 +76,9 @@ export function cardOf(song, art = null) {
   return { year: song.year, artist: song.artist, title: song.title, art };
 }
 
-// No I/O (look like 1/0) and no J/L/U/V (look alike in the Flames font the code is shown in).
-const CODE_LETTERS = 'ABCDEFGHKMNPQRSTWXYZ';
+// Room codes are 5 digits, easy to type on a phone's number pad.
 export function makeRoomCode() {
-  let code = '';
-  for (let i = 0; i < 4; i++) code += CODE_LETTERS[Math.floor(Math.random() * CODE_LETTERS.length)];
-  return code;
+  return String(Math.floor(Math.random() * 100000)).padStart(5, '0');
 }
 
 export function makeId() {

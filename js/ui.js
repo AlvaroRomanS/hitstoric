@@ -52,7 +52,8 @@ export function mysteryCardHtml(extraClass = '') {
 }
 
 // Read-only timeline. Optionally shows a mystery card at slot `markIndex`.
-export function timelineHtml(timeline, { markIndex = null, markHtml = null, highlight = null } = {}) {
+// `others: true` draws another player's timeline, in one plain colour so it isn't mistaken for your own.
+export function timelineHtml(timeline, { markIndex = null, markHtml = null, highlight = null, others = false } = {}) {
   markHtml ??= mysteryCardHtml('card-placed');
   const parts = [];
   for (let i = 0; i <= timeline.length; i++) {
@@ -63,7 +64,7 @@ export function timelineHtml(timeline, { markIndex = null, markHtml = null, high
       parts.push(cardHtml(card, isNew ? 'card-new' : ''));
     }
   }
-  return `<div class="timeline">${parts.join('')}</div>`;
+  return `<div class="timeline${others ? ' others' : ''}">${parts.join('')}</div>`;
 }
 
 export function slotLabel(timeline, index) {

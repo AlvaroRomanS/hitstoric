@@ -24,7 +24,7 @@
       <form id="join-form" class="panel join-form">
         <h1 data-i18n="player.joinTitle"></h1>
         <label><span data-i18n="player.roomCode"></span>
-          <input id="room-input" name="room" autocomplete="off" autocapitalize="characters" maxlength="4" required placeholder="ABCD">
+          <input id="room-input" name="room" autocomplete="off" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required placeholder="12345">
         </label>
         <label><span data-i18n="player.yourName"></span>
           <input id="name-input" name="name" autocomplete="nickname" maxlength="20" required data-i18n-placeholder="player.namePlaceholder">

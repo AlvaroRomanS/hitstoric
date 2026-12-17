@@ -12,6 +12,8 @@ import { t, getLang, onLangChange, applyTranslations, mountLanguagePicker, flagS
 
 const SETTINGS_KEY = 'needledrop.hostSettings.v1';
 const AUTO_REVEAL_DELAY_MS = 1200;
+// Choices for the wait before the next song starts on its own, in seconds.
+const AUTO_NEXT_STEPS = [3, 5, 8, 10, 15, 20, 30, 45, 60];
 
 const saved = (() => {
   try {
@@ -30,6 +32,8 @@ const state = {
   songLanguages: (saved.songLanguages || SONG_LANGUAGES).filter((l) => SONG_LANGUAGES.includes(l)),
   spanishShare: Number.isFinite(saved.spanishShare) ? saved.spanishShare : 50, // % of Spanish songs when both are on
   years: Array.isArray(saved.years) ? saved.years : null, // [from, to]; null = every year in the library
+  autoNext: saved.autoNext === true, // go to the next song on its own after a reveal everyone took part in
+  autoNextSeconds: AUTO_NEXT_STEPS.includes(saved.autoNextSeconds) ? saved.autoNextSeconds : 10,
   players: [], // { id, token, name, connected, timeline }
   pools: {}, // { es: [...songs], en: [...songs] } still to be drawn
   round: null, // { num, song, preview, activeId, placements, revealed, results }
@@ -44,6 +48,8 @@ let libraryYears = [1950, 2025]; // earliest and latest year in the song lists, 
 const conns = new Map(); // playerId -> connection
 let upcoming = null; // Promise<{ song, preview } | null> for the next round
 let autoRevealTimer = null;
+let autoNextTimer = null; // counts down to the next song after a reveal
+let autoNextAt = 0; // when it fires (ms), for the countdown on the button
 
 const audio = $('#audio');
 
@@ -94,6 +100,8 @@ function saveSettings() {
       songLanguages: state.songLanguages,
       spanishShare: state.spanishShare,
       years: state.years,
+      autoNext: state.autoNext,
+      autoNextSeconds: state.autoNextSeconds,
     })
   );
 }
@@ -302,6 +310,7 @@ async function nextRound(keepActiveId = null) {
   if (pickingRound) return;
   pickingRound = true;
   clearTimeout(autoRevealTimer);
+  stopAutoNext();
   audio.pause();
   state.round = null;
   broadcast();
@@ -374,7 +383,36 @@ function reveal() {
     r.results[playerId] = { correct, index };
   }
   state.winners = state.players.filter((p) => p.timeline.length >= state.target).map((p) => p.id);
+  // Only move on by itself when everyone who could play actually placed the song.
+  const everyonePlaced = eligiblePlayers().every((p) => r.placements[p.id] !== undefined);
+  if (state.autoNext && everyonePlaced) startAutoNext();
   broadcast();
+}
+
+function goToNext() {
+  stopAutoNext();
+  if (state.winners.length) endGame();
+  else nextRound();
+}
+
+function startAutoNext() {
+  stopAutoNext();
+  autoNextAt = Date.now() + state.autoNextSeconds * 1000;
+  autoNextTimer = setInterval(() => {
+    if (Date.now() >= autoNextAt) goToNext();
+    else renderNextButton();
+  }, 250);
+}
+
+function stopAutoNext() {
+  clearInterval(autoNextTimer);
+  autoNextTimer = null;
+}
+
+function renderNextButton() {
+  const label = t(state.winners.length ? 'host.showWinner' : 'host.next');
+  const left = Math.ceil((autoNextAt - Date.now()) / 1000);
+  $('#next-song').textContent = autoNextTimer && left > 0 ? `${label} (${left})` : label;
 }
 
 function skipSong() {
@@ -385,6 +423,7 @@ function skipSong() {
 
 function endGame() {
   clearTimeout(autoRevealTimer);
+  stopAutoNext();
   audio.pause();
   state.phase = 'ended';
   const best = Math.max(0, ...state.players.map((p) => p.timeline.length));
@@ -393,6 +432,7 @@ function endGame() {
 }
 
 function backToLobby() {
+  stopAutoNext();
   state.phase = 'lobby';
   state.round = null;
   state.winners = [];
@@ -466,6 +506,20 @@ function setupLobbyControls() {
     })
   );
 
+  $('#auto-next').addEventListener('change', (e) => {
+    state.autoNext = e.target.checked;
+    saveSettings();
+    renderLobby();
+  });
+  document.querySelectorAll('[data-auto-next-step]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const i = AUTO_NEXT_STEPS.indexOf(state.autoNextSeconds) + Number(btn.dataset.autoNextStep);
+      state.autoNextSeconds = AUTO_NEXT_STEPS[Math.min(AUTO_NEXT_STEPS.length - 1, Math.max(0, i))];
+      saveSettings();
+      renderLobby();
+    })
+  );
+
   $('#start-game').addEventListener('click', startGame);
   $('#back-to-lobby').addEventListener('click', backToLobby);
 }
@@ -490,7 +544,7 @@ function setupGameControls() {
 
   $('#reveal-now').addEventListener('click', reveal);
   $('#skip-song').addEventListener('click', skipSong);
-  $('#next-song').addEventListener('click', () => (state.winners.length ? endGame() : nextRound()));
+  $('#next-song').addEventListener('click', goToNext);
   // Two clicks to end, so a stray tap doesn't stop the game.
   let endArmedTimer = null;
   $('#end-game').addEventListener('click', (e) => {
@@ -570,6 +624,11 @@ function renderLobby() {
       ? t('host.songsSelectedSplit', { n: total, es: pools.es.length, en: pools.en.length })
       : t('host.songsSelected', { n: total });
   $('#target-value').textContent = state.target;
+  $('#auto-next').checked = state.autoNext;
+  $('#auto-next-delay').hidden = !state.autoNext;
+  $('#auto-next-value').textContent = state.autoNextSeconds;
+  document.querySelector('[data-auto-next-step="-1"]').disabled = state.autoNextSeconds === AUTO_NEXT_STEPS[0];
+  document.querySelector('[data-auto-next-step="1"]').disabled = state.autoNextSeconds === AUTO_NEXT_STEPS.at(-1);
   $('#start-game').disabled = !players.length || total < 2;
 }
 
@@ -656,7 +715,7 @@ function renderGame() {
   $('#reveal-now').hidden = !r || r.revealed;
   $('#skip-song').hidden = !r || r.revealed;
   $('#next-song').hidden = !r?.revealed;
-  $('#next-song').textContent = t(state.winners.length ? 'host.showWinner' : 'host.next');
+  renderNextButton();
   if (!$('#end-game').dataset.armed) $('#end-game').textContent = t('host.endGame');
 
   // In turn mode, show the active player's timeline so the whole room can follow along.
