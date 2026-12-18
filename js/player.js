@@ -281,16 +281,20 @@ function setupNameBonus() {
       }
     });
   };
-  // Artists: each artist once. Titles: shown with their artist, but only the title is filled in.
+  // Each artist and each song name is offered once. Song names are shown without their artist,
+  // which would be a clue; two songs with the same name show as one suggestion.
   wire($('#name-artist'), $('#artist-suggest'), (q) => {
     const seen = new Set();
     return rank(suggestSongs, (s) => s.a, q)
       .filter((s) => !seen.has(s.a) && seen.add(s.a))
       .map((s) => ({ value: s.artist, label: s.artist }));
   });
-  wire($('#name-title'), $('#title-suggest'), (q) =>
-    rank(suggestSongs, (s) => s.t, q).map((s) => ({ value: s.title, label: s.title, sub: s.artist }))
-  );
+  wire($('#name-title'), $('#title-suggest'), (q) => {
+    const seen = new Set();
+    return rank(suggestSongs, (s) => s.t, q)
+      .filter((s) => !seen.has(s.t) && seen.add(s.t))
+      .map((s) => ({ value: s.title, label: s.title }));
+  });
 }
 
 // Songs whose name contains the typed text, those starting with it first.

@@ -3,27 +3,141 @@
 # Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
 # Lines starting with # are ignored.
 
+1950 | Pérez Prado | Mambo No. 5 | es
+1952 | Bobby Capó | Piel Canela | es
+1955 | Pérez Prado | Cherry Pink and Apple Blossom White | en
+1957 | Lucho Gatica | El Reloj | es
 1958 | Ritchie Valens | La Bamba | es
+1958 | Nat King Cole | Quizás, Quizás, Quizás | es
+1958 | The Champs | Tequila | en
+1959 | Trío Los Panchos | Sabor a Mí | es
+1960 | La Sonora Santanera | La Boa | es
+1962 | Tito Puente | Oye Como Va | es
+1962 | Wilson Choperena | La Pollera Colorá | es
+1963 | Ray Barretto | El Watusi | es
+1965 | Herb Alpert & The Tijuana Brass | Spanish Flea | en
+1966 | The Sandpipers | Guantanamera | es
+1966 | Los Bravos | Black Is Black | en
+1967 | Armando Manzanero | Contigo Aprendí | es
+1968 | José Feliciano | Light My Fire | en
+1969 | Julio Iglesias | La Vida Sigue Igual | es
 1970 | Santana | Oye Como Va | es
+1970 | Santana | Black Magic Woman | en
+1970 | José José | El Triste | es
+1970 | José Feliciano | Feliz Navidad | es
+1972 | Willie Colón & Héctor Lavoe | Aguanilé | es
+1973 | Vicente Fernández | El Rey | es
+1973 | Mocedades | Eres Tú | es
+1973 | Willie Colón & Héctor Lavoe | El Día de Mi Suerte | es
+1974 | Jeanette | Porque Te Vas | es
+1978 | Héctor Lavoe | El Cantante | es
+1978 | Willie Colón & Rubén Blades | Pedro Navaja | es
+1978 | Camilo Sesto | Vivir Así Es Morir de Amor | es
+1981 | Menudo | Súbete a Mi Moto | es
+1984 | Juan Gabriel | Querida | es
 1985 | Miami Sound Machine | Conga | en
+1986 | Joe Arroyo | La Rebelión | es
+1986 | Juan Gabriel | Hasta Que Te Conocí | es
 1987 | Gipsy Kings | Bamboléo | es
+1987 | Los Lobos | La Bamba | es
+1987 | Gloria Estefan & Miami Sound Machine | Rhythm Is Gonna Get You | en
+1987 | Luis Miguel | Ahora Te Puedes Marchar | es
+1988 | Lalo Rodríguez | Devórame Otra Vez | es
+1988 | Caifanes | La Negra Tomasa | es
+1989 | Juan Luis Guerra 4.40 | Ojalá Que Llueva Café | es
+1990 | Juan Luis Guerra 4.40 | Burbujas de Amor | es
+1990 | Soda Stereo | De Música Ligera | es
+1990 | Maná | Rayando el Sol | es
+1992 | Selena | Como la Flor | es
+1993 | Los Fabulosos Cadillacs | Matador | es
+1993 | Carlos Vives | La Gota Fría | es
+1993 | Gloria Estefan | Mi Tierra | es
 1994 | Selena | Bidi Bidi Bom Bom | es
+1994 | Selena | Amor Prohibido | es
+1995 | Selena | Dreaming of You | en
+1995 | Ricky Martin | María | es
+1995 | Shakira | Estoy Aquí | es
+1997 | Alejandro Sanz | Corazón Partío | es
 1998 | Ricky Martin | La Copa de la Vida | es
+1998 | Celia Cruz | La Vida Es Un Carnaval | es
+1998 | Elvis Crespo | Suavemente | es
+1998 | Shakira | Ciega, Sordomuda | es
 1999 | Ricky Martin | Livin' la Vida Loca | en
 1999 | Enrique Iglesias | Bailamos | en
+1999 | Jennifer Lopez | If You Had My Love | en
+1999 | Marc Anthony | I Need to Know | en
+1999 | Santana feat. Maná | Corazón Espinado | es
+2000 | Ricky Martin | She Bangs | en
 2001 | Shakira | Whenever, Wherever | en
+2001 | Enrique Iglesias | Hero | en
+2001 | Celia Cruz | La Negra Tiene Tumbao | es
 2002 | Las Ketchup | Aserejé | es
+2002 | Juanes | A Dios Le Pido | es
+2002 | Aventura | Obsesión | es
+2002 | Chayanne | Torero | es
+2003 | Don Omar | Dile | es
 2004 | Daddy Yankee | Gasolina | es
+2004 | RBD | Rebelde | es
+2005 | Shakira feat. Alejandro Sanz | La Tortura | es
+2005 | Wisin & Yandel | Rakata | es
+2005 | Calle 13 | Atrévete-Te-Te | es
 2006 | Shakira | Hips Don't Lie | en
+2006 | Julieta Venegas | Limón y Sal | es
+2007 | Juanes | Me Enamora | es
+2008 | Carlos Baute feat. Marta Sánchez | Colgando en tus manos | es
+2008 | Daddy Yankee | Llamado de Emergencia | es
+2009 | Pitbull | I Know You Want Me (Calle Ocho) | en
 2010 | Shakira | Waka Waka (This Time for Africa) | en
 2010 | Don Omar | Danza Kuduro | es
+2011 | Jennifer Lopez feat. Pitbull | On the Floor | en
+2011 | Pitbull feat. Ne-Yo, Afrojack & Nayer | Give Me Everything | en
+2011 | Jesse & Joy | ¡Corre! | es
+2012 | Carlos Vives | Volví a Nacer | es
 2013 | Romeo Santos | Propuesta Indecente | es
+2013 | Marc Anthony | Vivir Mi Vida | es
+2013 | Prince Royce | Darte un Beso | es
+2013 | Pitbull feat. Kesha | Timber | en
 2014 | Enrique Iglesias | Bailando | es
+2014 | J Balvin | Ay Vamos | es
 2015 | Nicky Jam | El Perdón | es
+2015 | J Balvin | Ginza | es
+2015 | Gente de Zona feat. Marc Anthony | La Gozadera | es
+2016 | Nicky Jam | Hasta el Amanecer | es
+2016 | Carlos Vives & Shakira | La Bicicleta | es
+2016 | Shakira feat. Maluma | Chantaje | es
 2017 | Luis Fonsi | Despacito | es
+2017 | J Balvin & Willy William | Mi Gente | es
+2017 | Maluma | Felices los 4 | es
+2017 | Camila Cabello feat. Young Thug | Havana | en
 2018 | ROSALÍA | MALAMENTE | es
 2018 | Cardi B | I Like It | en
+2018 | Nicky Jam & J Balvin | X | es
+2018 | Becky G & Natti Natasha | Sin Pijama | es
 2019 | Daddy Yankee | Con Calma | es
+2019 | ROSALÍA & J Balvin feat. El Guincho | Con Altura | es
+2019 | Bad Bunny | Callaíta | es
+2019 | J Balvin & Bad Bunny | La Canción | es
+2019 | KAROL G & Nicki Minaj | Tusa | es
+2019 | Shawn Mendes & Camila Cabello | Señorita | en
+2020 | Maluma | Hawái | es
+2020 | Bad Bunny & Jhay Cortez | Dákiti | es
+2020 | KAROL G | BICHOTA | es
+2021 | Rauw Alejandro | Todo de Ti | es
+2021 | Bad Bunny | Yonaguni | es
+2021 | Farruko | Pepas | es
+2021 | Sebastián Yatra | Tacones Rojos | es
 2022 | Bad Bunny | Ojitos Lindos | es
 2022 | KAROL G | PROVENZA | es
+2022 | Bad Bunny | Tití Me Preguntó | es
+2022 | Manuel Turizo | La Bachata | es
+2022 | ROSALÍA | DESPECHÁ | es
 2023 | Bizarrap | Shakira: Bzrp Music Sessions, Vol. 53 | es
+2023 | KAROL G & Shakira | TQG | es
+2023 | Eslabon Armado & Peso Pluma | Ella Baila Sola | es
+2023 | Grupo Frontera & Bad Bunny | un x100to | es
+2023 | Myke Towers | LALA | es
+2024 | FloyyMenor & Cris Mj | Gata Only | es
+2024 | KAROL G | Si Antes Te Hubiera Conocido | es
+2024 | Shakira | Soltera | es
+2025 | Bad Bunny | DtMF | es
+2025 | Bad Bunny | BAILE INoLVIDABLE | es

@@ -10,7 +10,7 @@ export function namedHtml(named) {
 }
 
 // The vinyl record earned for each correct name (the naming bonus).
-export const DISC_ICON = '<img class="disc-icon" src="img/record.svg" alt="">';
+export const DISC_ICON = '<img class="disc-icon" src="img/vinyl-icon.svg" alt="">';
 
 export function escapeHtml(value) {
   return String(value ?? '')

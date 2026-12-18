@@ -29,7 +29,7 @@ export function buildPools(library, genreIds, languages, years = null) {
     for (const song of genre.songs) {
       if (!pools[song.language]) continue;
       if (years && (song.year < years[0] || song.year > years[1])) continue;
-      const key = `${song.artist}|${song.title}`.toLowerCase();
+      const key = `${sameSongKey(song.artist)}|${sameSongKey(song.title)}`;
       if (seen.has(key)) continue;
       seen.add(key);
       pools[song.language].push(song);
@@ -151,4 +151,17 @@ export function artistMatches(guess, artist) {
 // A player's score in the timeline modes: the cards they won. The free starting card doesn't count.
 export function cardsWon(timeline) {
   return Math.max(0, (timeline?.length ?? 0) - 1);
+}
+
+// For spotting the same song listed twice: ignores capitals, accents, punctuation and
+// "&" / "and" / "y", so "Fito & Fitipaldis" and "Fito y Fitipaldis" count as one artist.
+function sameSongKey(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/\b(y|and)\b/g, ' and ')
+    .replace(/[^a-z0-9ñ]+/g, ' ')
+    .trim();
 }

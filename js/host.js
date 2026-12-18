@@ -18,7 +18,7 @@ const AUTO_NEXT_STEPS = [3, 5, 8, 10, 15, 20, 30, 45, 60];
 
 const saved = (() => {
   try {
-    return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {};
   } catch {
     return {};
   }
@@ -264,7 +264,15 @@ function nextSong() {
   return drawSong(state.pools, languageWeights());
 }
 
+// In "All at once" everyone places the same songs, so everyone also starts from the same card
+// (late joiners included). In "Take turns" each player gets their own.
+let sharedStartCard = null;
+
 function dealStartingCard(player) {
+  if (state.mode === 'together' && sharedStartCard) {
+    player.timeline = [sharedStartCard];
+    return;
+  }
   const song = nextSong();
   if (!song) {
     player.timeline = [];
@@ -272,6 +280,7 @@ function dealStartingCard(player) {
   }
   const card = cardOf(song);
   player.timeline = [card];
+  if (state.mode === 'together') sharedStartCard = card;
   // Fetch the album cover in the background; the card updates when it arrives.
   findPreview(song)
     .then((preview) => {
@@ -305,6 +314,7 @@ function startGame() {
     p.score = 0;
     p.stars = 0;
   });
+  sharedStartCard = null;
   if (state.mode === 'guess') state.players.forEach((p) => (p.timeline = []));
   else state.players.forEach(dealStartingCard);
 
@@ -849,6 +859,31 @@ function renderYears() {
   $('#years-to').textContent = state.years[1];
   $('#years-min').textContent = min;
   $('#years-max').textContent = max;
+  renderHistogram(min, max);
+}
+
+// One bar per year, lined up with the slider handles above it. Heights count the songs in the
+// ticked genres and languages (all years); bars outside the chosen range are dimmed.
+function renderHistogram(min, max) {
+  const counts = new Map();
+  for (const song of Object.values(buildPools(library, state.genreIds, state.songLanguages)).flat()) {
+    counts.set(song.year, (counts.get(song.year) ?? 0) + 1);
+  }
+  const most = Math.max(1, ...counts.values());
+  const span = Math.max(1, max - min);
+  const bars = [];
+  for (let year = min; year <= max; year++) {
+    const n = counts.get(year) ?? 0;
+    if (!n) continue;
+    const out = year < state.years[0] || year > state.years[1];
+    bars.push(
+      `<span class="${out ? 'out' : ''}" title="${year}: ${escapeHtml(t('common.songsCount', { n }))}" ` +
+        `style="--at:${(year - min) / span};--h:${n / most}"></span>`
+    );
+  }
+  const el = $('#year-histogram');
+  el.style.setProperty('--slots', span + 1);
+  el.innerHTML = bars.join('');
 }
 
 function renderMix() {

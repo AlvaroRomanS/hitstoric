@@ -2,10 +2,12 @@
 # To add a genre: create a new .txt file in this folder and add a line here.
 # Lines starting with # are ignored.
 
-Pop | pop.txt
-Rock | rock.txt
+Pop (English) | pop.txt
+Rock (English) | rock.txt
 Hip-Hop & R&B | hiphop.txt
 Dance & Disco | dance.txt
 Latin | latin.txt
-Pop en español | espanol-pop.txt
-Rock en español | espanol-rock.txt
+Pop (Español) | espanol-pop.txt
+Rock (Español) | espanol-rock.txt
+Reggaeton | reggaeton.txt
+Metal (English) | metal.txt

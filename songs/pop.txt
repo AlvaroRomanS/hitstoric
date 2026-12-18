@@ -3,32 +3,261 @@
 # Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
 # Lines starting with # are ignored.
 
+1950 | Nat King Cole | Mona Lisa | en
+1951 | Nat King Cole | Unforgettable | en
+1952 | Jo Stafford | You Belong to Me | en
+1953 | Dean Martin | That's Amore | en
+1954 | The Chordettes | Mr. Sandman | en
+1955 | The Platters | Only You (And You Alone) | en
+1956 | Doris Day | Que Sera, Sera (Whatever Will Be, Will Be) | en
+1956 | Elvis Presley | Love Me Tender | en
+1957 | Paul Anka | Diana | en
+1957 | Sam Cooke | You Send Me | en
+1958 | Connie Francis | Who's Sorry Now? | en
+1958 | The Everly Brothers | All I Have to Do Is Dream | en
+1959 | Paul Anka | Put Your Head on My Shoulder | en
+1959 | Bobby Darin | Mack the Knife | en
+1960 | Roy Orbison | Only the Lonely | en
+1960 | Brenda Lee | I'm Sorry | en
+1961 | Ben E. King | Stand by Me | en
+1961 | Elvis Presley | Can't Help Falling in Love | en
+1962 | The Four Seasons | Sherry | en
+1962 | Neil Sedaka | Breaking Up Is Hard to Do | en
 1963 | The Beatles | I Want to Hold Your Hand | en
+1963 | The Ronettes | Be My Baby | en
+1963 | Lesley Gore | It's My Party | en
+1964 | Mary Wells | My Guy | en
+1964 | The Supremes | Where Did Our Love Go | en
+1964 | The Supremes | Baby Love | en
+1964 | Petula Clark | Downtown | en
+1965 | The Supremes | Stop! In the Name of Love | en
+1965 | Sonny & Cher | I Got You Babe | en
+1965 | The Beatles | Yesterday | en
 1966 | The Beach Boys | Good Vibrations | en
+1966 | Nancy Sinatra | These Boots Are Made for Walkin' | en
+1966 | The Mamas & the Papas | Monday, Monday | en
+1966 | The Supremes | You Can't Hurry Love | en
+1966 | Four Tops | Reach Out I'll Be There | en
+1967 | The Turtles | Happy Together | en
+1967 | Aretha Franklin | Respect | en
+1967 | Frankie Valli | Can't Take My Eyes Off You | en
+1968 | Otis Redding | (Sittin' On) The Dock of the Bay | en
+1968 | Aretha Franklin | I Say a Little Prayer | en
+1968 | Marvin Gaye | I Heard It Through the Grapevine | en
+1969 | Neil Diamond | Sweet Caroline | en
+1969 | The Archies | Sugar, Sugar | en
+1969 | Elvis Presley | Suspicious Minds | en
+1970 | Simon & Garfunkel | Bridge over Troubled Water | en
+1970 | The Jackson 5 | ABC | en
+1970 | Carpenters | (They Long to Be) Close to You | en
+1971 | Carole King | It's Too Late | en
+1971 | Bee Gees | How Can You Mend a Broken Heart | en
+1971 | Rod Stewart | Maggie May | en
+1972 | Bill Withers | Lean on Me | en
+1972 | Stevie Wonder | Superstition | en
+1972 | Carly Simon | You're So Vain | en
+1973 | Roberta Flack | Killing Me Softly with His Song | en
+1973 | Marvin Gaye | Let's Get It On | en
+1974 | ABBA | Waterloo | en
+1974 | Barry White | Can't Get Enough of Your Love, Babe | en
+1974 | Carl Douglas | Kung Fu Fighting | en
+1975 | Elton John | Philadelphia Freedom | en
+1975 | Captain & Tennille | Love Will Keep Us Together | en
+1975 | ABBA | Mamma Mia | en
 1976 | ABBA | Dancing Queen | en
+1976 | Wild Cherry | Play That Funky Music | en
+1976 | Elton John & Kiki Dee | Don't Go Breaking My Heart | en
+1977 | Billy Joel | Just the Way You Are | en
+1977 | Bee Gees | How Deep Is Your Love | en
+1977 | Bee Gees | Stayin' Alive | en
+1978 | John Travolta & Olivia Newton-John | You're the One That I Want | en
+1978 | Gloria Gaynor | I Will Survive | en
+1978 | Village People | Y.M.C.A. | en
+1978 | Earth, Wind & Fire | September | en
 1979 | Michael Jackson | Don't Stop 'Til You Get Enough | en
+1979 | Donna Summer | Hot Stuff | en
+1979 | The Buggles | Video Killed the Radio Star | en
+1979 | ABBA | Gimme! Gimme! Gimme! (A Man After Midnight) | en
+1980 | Lipps Inc. | Funkytown | en
+1980 | Diana Ross | Upside Down | en
+1980 | Kool & the Gang | Celebration | en
+1981 | Kim Carnes | Bette Davis Eyes | en
+1981 | Soft Cell | Tainted Love | en
+1981 | Earth, Wind & Fire | Let's Groove | en
+1981 | Olivia Newton-John | Physical | en
+1982 | Dexys Midnight Runners | Come On Eileen | en
+1982 | Culture Club | Do You Really Want to Hurt Me | en
+1982 | Daryl Hall & John Oates | Maneater | en
 1983 | Eurythmics | Sweet Dreams (Are Made of This) | en
+1983 | Bonnie Tyler | Total Eclipse of the Heart | en
+1983 | Lionel Richie | All Night Long (All Night) | en
+1983 | Cyndi Lauper | Girls Just Want to Have Fun | en
+1983 | Culture Club | Karma Chameleon | en
 1984 | Wham! | Wake Me Up Before You Go-Go | en
 1984 | Madonna | Like a Virgin | en
+1984 | Prince | When Doves Cry | en
+1984 | George Michael | Careless Whisper | en
+1984 | Stevie Wonder | I Just Called to Say I Love You | en
+1985 | Phil Collins | Sussudio | en
+1985 | USA for Africa | We Are the World | en
+1985 | Huey Lewis and the News | The Power of Love | en
+1985 | Whitney Houston | How Will I Know | en
+1986 | Janet Jackson | What Have You Done for Me Lately | en
+1986 | Peter Gabriel | Sledgehammer | en
+1986 | Madonna | Papa Don't Preach | en
+1986 | Berlin | Take My Breath Away | en
 1987 | Whitney Houston | I Wanna Dance with Somebody (Who Loves Me) | en
 1987 | Rick Astley | Never Gonna Give You Up | en
+1987 | Michael Jackson | Bad | en
+1987 | Belinda Carlisle | Heaven Is a Place on Earth | en
+1987 | George Michael | Faith | en
+1988 | Phil Collins | A Groovy Kind of Love | en
+1988 | Bobby McFerrin | Don't Worry, Be Happy | en
+1988 | Paula Abdul | Straight Up | en
+1988 | New Kids on the Block | You Got It (The Right Stuff) | en
+1989 | Madonna | Like a Prayer | en
+1989 | The B-52's | Love Shack | en
+1989 | Cher | If I Could Turn Back Time | en
+1989 | Janet Jackson | Rhythm Nation | en
 1990 | Madonna | Vogue | en
+1990 | Sinéad O'Connor | Nothing Compares 2 U | en
+1990 | Wilson Phillips | Hold On | en
+1990 | Mariah Carey | Vision of Love | en
+1991 | Bryan Adams | (Everything I Do) I Do It for You | en
+1991 | Mariah Carey | Emotions | en
+1991 | Michael Jackson | Black or White | en
+1992 | Snap! | Rhythm Is a Dancer | en
+1992 | Annie Lennox | Walking on Broken Glass | en
+1992 | Whitney Houston | I Will Always Love You | en
+1993 | Janet Jackson | That's the Way Love Goes | en
+1993 | Haddaway | What Is Love | en
+1993 | Mariah Carey | Hero | en
+1993 | Ace of Base | The Sign | en
+1994 | Elton John | Can You Feel the Love Tonight | en
+1994 | Mariah Carey | All I Want for Christmas Is You | en
+1994 | Madonna | Take a Bow | en
+1995 | Take That | Back for Good | en
+1995 | Michael Jackson | You Are Not Alone | en
+1995 | Mariah Carey | Fantasy | en
 1996 | Spice Girls | Wannabe | en
+1996 | Celine Dion | Because You Loved Me | en
+1996 | Donna Lewis | I Love You Always Forever | en
+1996 | Toni Braxton | Un-Break My Heart | en
+1997 | Hanson | MMMBop | en
+1997 | Aqua | Barbie Girl | en
+1997 | Backstreet Boys | Everybody (Backstreet's Back) | en
+1997 | Celine Dion | My Heart Will Go On | en
 1998 | Britney Spears | ...Baby One More Time | en
+1998 | Madonna | Frozen | en
+1998 | Jennifer Paige | Crush | en
+1998 | Cher | Believe | en
 1999 | Backstreet Boys | I Want It That Way | en
+1999 | TLC | No Scrubs | en
+1999 | Lou Bega | Mambo No. 5 (A Little Bit of...) | en
+1999 | Christina Aguilera | Genie in a Bottle | en
+2000 | NSYNC | Bye Bye Bye | en
+2000 | Britney Spears | Oops!... I Did It Again | en
+2000 | Madonna | Music | en
+2000 | Destiny's Child | Independent Women Part I | en
 2001 | Kylie Minogue | Can't Get You Out of My Head | en
+2001 | Alicia Keys | Fallin' | en
+2001 | Britney Spears | I'm a Slave 4 U | en
+2001 | P!nk | Get the Party Started | en
+2002 | Vanessa Carlton | A Thousand Miles | en
+2002 | Kelly Clarkson | A Moment Like This | en
+2002 | Christina Aguilera | Beautiful | en
+2002 | Justin Timberlake | Cry Me a River | en
 2003 | Beyoncé | Crazy in Love | en
+2003 | Black Eyed Peas | Where Is the Love? | en
+2003 | OutKast | Hey Ya! | en
+2004 | Usher feat. Lil Jon & Ludacris | Yeah! | en
+2004 | Gwen Stefani | What You Waiting For? | en
+2004 | Kelly Clarkson | Since U Been Gone | en
+2004 | Natasha Bedingfield | Unwritten | en
+2005 | Mariah Carey | We Belong Together | en
+2005 | The Pussycat Dolls feat. Busta Rhymes | Don't Cha | en
+2005 | Rihanna | Pon de Replay | en
+2005 | Madonna | Hung Up | en
 2006 | Nelly Furtado | Maneater | en
+2006 | Shakira feat. Wyclef Jean | Hips Don't Lie | en
+2006 | Justin Timberlake | SexyBack | en
+2006 | Amy Winehouse | Rehab | en
+2007 | Mika | Grace Kelly | en
+2007 | Rihanna feat. Jay-Z | Umbrella | en
+2007 | Britney Spears | Gimme More | en
+2007 | Timbaland feat. OneRepublic | Apologize | en
 2008 | Lady Gaga | Poker Face | en
+2008 | Katy Perry | I Kissed a Girl | en
+2008 | Taylor Swift | Love Story | en
+2008 | Beyoncé | Single Ladies (Put a Ring on It) | en
+2009 | Black Eyed Peas | I Gotta Feeling | en
+2009 | Owl City | Fireflies | en
+2009 | Miley Cyrus | Party in the U.S.A. | en
+2009 | Lady Gaga | Bad Romance | en
 2010 | Katy Perry | Firework | en
+2010 | Robyn | Dancing On My Own | en
+2010 | Bruno Mars | Just the Way You Are | en
+2010 | Rihanna | Only Girl (In the World) | en
 2011 | Adele | Someone Like You | en
+2011 | Lady Gaga | Born This Way | en
+2011 | Maroon 5 feat. Christina Aguilera | Moves Like Jagger | en
+2011 | One Direction | What Makes You Beautiful | en
+2011 | Rihanna feat. Calvin Harris | We Found Love | en
+2012 | Maroon 5 | Payphone | en
+2012 | Taylor Swift | We Are Never Ever Getting Back Together | en
+2012 | Rihanna | Diamonds | en
+2012 | Bruno Mars | Locked Out of Heaven | en
+2013 | Lorde | Royals | en
+2013 | Pharrell Williams | Happy | en
+2013 | Katy Perry | Roar | en
+2013 | Miley Cyrus | Wrecking Ball | en
 2014 | Taylor Swift | Shake It Off | en
 2014 | Mark Ronson | Uptown Funk | en
+2014 | Sia | Chandelier | en
+2014 | Meghan Trainor | All About That Bass | en
+2015 | The Weeknd | Can't Feel My Face | en
+2015 | Carly Rae Jepsen | Run Away with Me | en
+2015 | Adele | Hello | en
+2015 | Justin Bieber | Sorry | en
+2016 | Sia | Cheap Thrills | en
+2016 | Justin Timberlake | Can't Stop the Feeling! | en
+2016 | Ariana Grande | Into You | en
+2016 | Bruno Mars | 24K Magic | en
 2017 | Ed Sheeran | Shape of You | en
+2017 | Harry Styles | Sign of the Times | en
+2017 | Dua Lipa | New Rules | en
+2017 | Camila Cabello feat. Young Thug | Havana | en
+2018 | Calvin Harris & Dua Lipa | One Kiss | en
+2018 | Ariana Grande | no tears left to cry | en
+2018 | Lady Gaga & Bradley Cooper | Shallow | en
+2018 | Ariana Grande | thank u, next | en
 2019 | Billie Eilish | bad guy | en
 2019 | The Weeknd | Blinding Lights | en
+2019 | Ariana Grande | 7 rings | en
+2019 | Jonas Brothers | Sucker | en
+2019 | Dua Lipa | Don't Start Now | en
 2020 | Dua Lipa | Levitating | en
+2020 | Lady Gaga & Ariana Grande | Rain On Me | en
+2020 | BTS | Dynamite | en
+2020 | Miley Cyrus | Midnight Sky | en
 2021 | Olivia Rodrigo | drivers license | en
+2021 | Ed Sheeran | Bad Habits | en
+2021 | Elton John & Dua Lipa | Cold Heart (PNAU Remix) | en
+2021 | Adele | Easy On Me | en
 2022 | Harry Styles | As It Was | en
+2022 | Lizzo | About Damn Time | en
+2022 | Beyoncé | BREAK MY SOUL | en
+2022 | Taylor Swift | Anti-Hero | en
 2023 | Miley Cyrus | Flowers | en
+2023 | Dua Lipa | Dance the Night | en
+2023 | Olivia Rodrigo | vampire | en
+2023 | Billie Eilish | What Was I Made For? | en
 2024 | Sabrina Carpenter | Espresso | en
+2024 | Ariana Grande | we can't be friends (wait for your love) | en
+2024 | Chappell Roan | Good Luck, Babe! | en
+2024 | Billie Eilish | BIRDS OF A FEATHER | en
+2024 | Lady Gaga & Bruno Mars | Die With A Smile | en
+2025 | Lady Gaga | Abracadabra | en
+2025 | Alex Warren | Ordinary | en
+2025 | Ed Sheeran | Azizam | en
+2025 | Sabrina Carpenter | Manchild | en

@@ -79,6 +79,8 @@
 
           <h2 data-i18n="host.years"></h2>
           <p class="years-value"><span id="years-from"></span><span class="dash">–</span><span id="years-to"></span></p>
+          <!-- Songs per year in the ticked genres and languages; bars outside the chosen range are dimmed -->
+          <div class="year-histogram" id="year-histogram" aria-hidden="true"></div>
           <div class="year-range" id="year-range">
             <input type="range" id="year-from" step="1" data-i18n-aria="host.yearsFrom">
             <input type="range" id="year-to" step="1" data-i18n-aria="host.yearsTo">

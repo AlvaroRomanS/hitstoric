@@ -1,0 +1,137 @@
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+
+1970 | Black Sabbath | Paranoid | en
+1970 | Black Sabbath | Iron Man | en
+1970 | Black Sabbath | War Pigs | en
+1980 | Black Sabbath | Heaven and Hell | en
+1980 | Judas Priest | Breaking the Law | en
+1980 | Judas Priest | Living After Midnight | en
+1980 | Motörhead | Ace of Spades | en
+1980 | Ozzy Osbourne | Crazy Train | en
+1982 | Iron Maiden | Run to the Hills | en
+1982 | Iron Maiden | The Number of the Beast | en
+1982 | Iron Maiden | Hallowed Be Thy Name | en
+1983 | Iron Maiden | The Trooper | en
+1983 | Dio | Holy Diver | en
+1983 | Dio | Rainbow in the Dark | en
+1983 | Metallica | Seek & Destroy | en
+1984 | Metallica | For Whom the Bell Tolls | en
+1984 | Metallica | Fade to Black | en
+1984 | Metallica | Creeping Death | en
+1984 | Iron Maiden | 2 Minutes to Midnight | en
+1985 | Anthrax | Madhouse | en
+1986 | Metallica | Master of Puppets | en
+1986 | Metallica | Battery | en
+1986 | Megadeth | Peace Sells | en
+1986 | Slayer | Raining Blood | en
+1986 | Slayer | Angel of Death | en
+1986 | Iron Maiden | Wasted Years | en
+1988 | Metallica | Blackened | en
+1988 | Slayer | South of Heaven | en
+1990 | Megadeth | Holy Wars... The Punishment Due | en
+1990 | Megadeth | Hangar 18 | en
+1990 | Megadeth | Tornado of Souls | en
+1990 | Judas Priest | Painkiller | en
+1990 | Pantera | Cowboys from Hell | en
+1990 | Pantera | Cemetery Gates | en
+1990 | Slayer | Seasons in the Abyss | en
+1991 | Metallica | Enter Sandman | en
+1991 | Metallica | Sad but True | en
+1991 | Ozzy Osbourne | No More Tears | en
+1992 | Megadeth | Symphony of Destruction | en
+1992 | Pantera | Walk | en
+1992 | Pantera | Mouth for War | en
+1992 | Iron Maiden | Fear of the Dark | en
+1992 | Dream Theater | Pull Me Under | en
+1993 | Sepultura | Refuse/Resist | en
+1993 | Tool | Sober | en
+1994 | Korn | Blind | en
+1994 | Pantera | I'm Broken | en
+1995 | White Zombie | More Human Than Human | en
+1996 | Sepultura | Roots Bloody Roots | en
+1996 | Tool | Forty Six & 2 | en
+1997 | Deftones | My Own Summer (Shove It) | en
+1997 | Deftones | Be Quiet and Drive (Far Away) | en
+1998 | Korn | Got the Life | en
+1998 | Rob Zombie | Dragula | en
+1999 | Slipknot | Wait and Bleed | en
+1999 | Korn | Falling Away from Me | en
+1999 | Limp Bizkit | Break Stuff | en
+1999 | Limp Bizkit | Nookie | en
+2000 | Deftones | Change (In the House of Flies) | en
+2000 | Disturbed | Down with the Sickness | en
+2000 | Linkin Park | One Step Closer | en
+2000 | Papa Roach | Last Resort | en
+2000 | Limp Bizkit | Rollin' (Air Raid Vehicle) | en
+2000 | Mudvayne | Dig | en
+2001 | System of a Down | Chop Suey! | en
+2001 | Tool | Schism | en
+2001 | Drowning Pool | Bodies | en
+2003 | Linkin Park | Numb | en
+2003 | Linkin Park | Faint | en
+2003 | Avenged Sevenfold | Unholy Confessions | en
+2004 | Slipknot | Duality | en
+2004 | Lamb of God | Laid to Rest | en
+2004 | Mastodon | Blood and Thunder | en
+2004 | Killswitch Engage | The End of Heartache | en
+2004 | Nightwish | Nemo | en
+2005 | System of a Down | B.Y.O.B. | en
+2005 | Avenged Sevenfold | Bat Country | en
+2005 | Disturbed | Stricken | en
+2005 | Gojira | Flying Whales | en
+2005 | Sabaton | Primo Victoria | en
+2006 | Killswitch Engage | My Curse | en
+2006 | Lamb of God | Redneck | en
+2006 | Tool | The Pot | en
+2007 | Avenged Sevenfold | Almost Easy | en
+2008 | Slipknot | Psychosocial | en
+2008 | Meshuggah | Bleed | en
+2008 | Disturbed | Indestructible | en
+2010 | Avenged Sevenfold | Nightmare | en
+2010 | Bullet for My Valentine | Your Betrayal | en
+2011 | Trivium | In Waves | en
+2012 | Pierce the Veil feat. Kellin Quinn | King for a Day | en
+2013 | Bring Me the Horizon | Can You Feel My Heart | en
+2013 | Bring Me the Horizon | Shadow Moses | en
+2013 | Avenged Sevenfold | Hail to the King | en
+2014 | Slipknot | The Devil in I | en
+2014 | Sabaton | To Hell and Back | en
+2015 | Bring Me the Horizon | Throne | en
+2015 | Disturbed | The Sound of Silence | en
+2015 | Ghost | Cirice | en
+2016 | Ghost | Square Hammer | en
+2016 | Gojira | Stranded | en
+2016 | Gojira | Silvera | en
+2018 | Ghost | Rats | en
+2018 | Bring Me the Horizon | Mantra | en
+2019 | Ghost | Mary on a Cross | en
+2019 | Slipknot | Unsainted | en
+2019 | Falling in Reverse | Popular Monster | en
+2019 | Tool | Fear Inoculum | en
+2020 | Bring Me the Horizon feat. BABYMETAL | Kingslayer | en
+2021 | Spiritbox | Circle With Me | en
+2021 | Iron Maiden | The Writing on the Wall | en
+2022 | Bad Omens | Just Pretend | en
+2022 | Ghost | Call Me Little Sunshine | en
+2023 | Sleep Token | The Summoning | en
+2023 | Metallica | Screaming Suicide | en
+2024 | Bring Me the Horizon | Kool-Aid | en
+2024 | Knocked Loose feat. Poppy | Suffocate | en
+2024 | Bad Omens & Poppy | V.A.N | en
+2024 | Spiritbox | Soft Spine | en
+2024 | Falling in Reverse feat. Tech N9ne & Alex Terrible | Ronald | en
+2024 | Linkin Park | Two Faced | en
+2024 | Judas Priest | Crown of Horns | en
+2025 | Sleep Token | Emergence | en
+2025 | Sleep Token | Caramel | en
+2025 | Spiritbox | No Loss, No Love | en
+2025 | Architects | Blackhole | en
+2025 | Ghost | Satanized | en
+2025 | Megadeth | Tipping Point | en
+2025 | Bad Omens | Specter | en
+2026 | Megadeth | Puppet Parade | en
+2026 | Spiritbox | Mourning | en
+2026 | Architects | Machine | en

@@ -104,8 +104,9 @@ small { color: var(--muted); font-weight: normal; }
   text-shadow: 2px 2px 0 var(--red), 4px 4px 0 var(--orange);
 }
 .brand-disc {
-  width: 26px; height: 26px; border-radius: 50%; flex: none;
-  background: url('../img/record.svg') center / contain no-repeat;
+  /* Negative margins let the record grow past the text without making the top bar taller. */
+  width: 34px; height: 34px; margin: -4px 0; border-radius: 50%; flex: none;
+  background: url('../img/vinyl-icon.svg') center / contain no-repeat;
 }
 /* Version tag ("v3") next to the logo, so everyone can check they're on the same version */
 .app-version {
@@ -115,7 +116,7 @@ small { color: var(--muted); font-weight: normal; }
 @media (max-width: 440px) {
   .topbar { gap: .5rem; padding-left: .8rem; padding-right: .8rem; }
   .brand { font-size: 1.25rem; gap: .4em; }
-  .brand-disc { width: 22px; height: 22px; }
+  .brand-disc { width: 28px; height: 28px; margin: -3px 0; }
   .app-version { margin-left: .2rem; font-size: .65rem; padding: .05em .45em; }
   .topbar-info { font-size: .85rem; }
 }
@@ -313,7 +314,7 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 .player-deck:has(.deck-note:not([hidden])) .record { cursor: default; opacity: .6; }
 /* The smaller record on a phone, when the song plays there */
 .phone-deck { margin-bottom: 1.2rem; gap: .7rem; }
-.phone-deck .record { width: min(150px, 40vw); }
+.phone-deck .record { width: min(150px, 40vw); box-shadow: 0 0 0 3px #f7f2ea, 0 14px 40px rgba(0, 0, 0, .6); }
 .phone-deck .record-label { font-size: 1.4rem; }
 .phone-deck::before { top: calc(min(150px, 40vw) / 2 + .4rem); width: min(400px, 105vw); }
 .phone-deck .hint { margin: 0; }
@@ -372,7 +373,7 @@ body.home main { padding-top: 3.2rem; padding-bottom: 2rem; flex: 1; width: 100%
 .timeline.others .card:not(.card-mystery) { background: var(--wear), #09070a; color: var(--text); box-shadow: inset 0 0 0 1px var(--edge), 0 3px 0 rgba(0, 0, 0, .55); }
 .timeline.others .card:not(.card-mystery) .card-year { color: var(--mustard); }
 .card-art { flex: none; width: 84px; height: 84px; border-radius: 4px; object-fit: cover; background: #161114; display: block; }
-.card-art-empty { background: radial-gradient(circle, #000 0 6%, var(--mustard) 7% 20%, #1c1614 21% 100%); border-radius: 50%; }
+.card-art-empty { background: radial-gradient(circle, #000 0 6%, var(--mustard) 7% 20%, #1c1614 21% 100%); border-radius: 50%; box-shadow: 0 0 0 2px #f7f2ea; }
 .card-text { min-width: 0; }
 .card-year { font-family: var(--font-flames); font-size: 2rem; line-height: 1; color: var(--ink); letter-spacing: .02em; }
 .card-title { font-weight: 800; margin-top: .1em; line-height: 1.2; }
@@ -502,6 +503,15 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
 /* Year range: two range inputs stacked on one track, with the chosen span filled in */
 .years-value { font-family: var(--font-flames); font-size: 2rem; color: var(--mustard); text-align: center; margin: 0 0 .4rem; letter-spacing: .04em; }
 .years-value .dash { font-family: var(--font-label); font-size: 1.4rem; color: var(--muted); margin: 0 .35em; }
+/* Songs-per-year bars above the year slider. The 12px insets match the slider handle's half-width,
+   so each bar sits right above the handle position for its year. */
+.year-histogram { position: relative; height: 56px; margin: .2rem 12px .3rem; }
+.year-histogram span {
+  position: absolute; bottom: 0; left: calc(var(--at) * 100%); transform: translateX(-50%);
+  width: max(2px, calc(100% / var(--slots) - 1px)); height: calc(var(--h) * 100%); min-height: 3px;
+  background: var(--orange); border-radius: 2px 2px 0 0;
+}
+.year-histogram span.out { background: #4a3a35; }
 .year-range { position: relative; height: 28px; }
 .year-range::before {
   content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); border-radius: 999px;
@@ -634,6 +644,7 @@ body.player main { max-width: 560px; padding-bottom: 7rem; }
   width: 60px; height: 60px; border-radius: 50%; animation: spin 1.1s linear infinite;
   background: radial-gradient(circle, #000 0 5%, var(--mustard) 6% 18%, var(--red) 19% 30%, transparent 31%),
               repeating-radial-gradient(circle, #0e0a0c 0 2px, #221c20 2px 4px);
+  box-shadow: 0 0 0 2px #f7f2ea;
 }
 #toast {
   position: fixed; left: 50%; bottom: 2rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;

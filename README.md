@@ -24,7 +24,7 @@ Everything is free, with no accounts or keys:
 
 **Name the song** (optional, any mode): when the host ticks **Bonus for naming the artist and song**, players can also type the artist and the song name before locking in. Suggestions from your song lists appear as they type (no internet lookups). Answers are checked forgivingly: capitals, accents, punctuation, "the", "feat. …" and version tags like "- Remastered" are ignored, and a typo or two is allowed in longer names. For songs by several artists, naming one of them counts. Each correct name is worth **+5 points** in Guess the year, or a **vinyl** (the little record icon) in the timeline modes, whether or not the card was placed right. Vinyls break ties at the end. A wrong name costs nothing.
 
-Everyone starts with one face-up card, which doesn't count towards the score: everyone starts on 0. The host sets the number of cards needed to win (not counting the starting card), which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
+Everyone starts with one face-up card, which doesn't count towards the score: everyone starts on 0. In **All at once** everyone gets the same starting card (players who join mid-game too); in **Take turns** each player gets their own. The host sets the number of cards needed to win (not counting the starting card), which defaults to 10. Scoring rules are kept in `js/game.js` and `js/host.js` so they're easy to change later.
 
 ## Languages
 
@@ -101,7 +101,7 @@ songs/
 - A genre file can mix languages. The Latin list, for example, has Spanish songs and English hits by Latin artists.
 - Spanish songs are looked up in Apple's Spanish store first, which has many Spanish originals the US store doesn't. Live, acoustic and remix versions are avoided when the original is available, in English or Spanish ("En Directo", "Acústico"…).
 
-The library comes with 346 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & Disco, Latin, **Pop en español** and **Rock en español**. That's 231 songs in Spanish and 115 in English.
+The library comes with 1,091 songs in 9 genres: Pop (English), Rock (English), Hip-Hop & R&B, Dance & Disco, Latin, Pop (Español), Rock (Español), Reggaeton and Metal (English). That's 414 songs in Spanish and 677 in English.
 
 **Genres**: add a new `.txt` file in `songs/`, then add a line to `genres.txt`:
 
@@ -109,9 +109,9 @@ The library comes with 346 songs in 7 genres: Pop, Rock, Hip-Hop & R&B, Dance & 
 80s Classics | eighties.txt
 ```
 
-The host picks which genres to use in the lobby (the **All** and **None** buttons tick or clear them all at once), and the choice is remembered. A song listed in two selected genres only appears once. The order of songs in a file doesn't matter, because each game shuffles them.
+The host picks which genres to use in the lobby (the **All** and **None** buttons tick or clear them all at once), and the choice is remembered. A song listed in two selected genres only appears once, even if it's spelled a little differently (capitals, accents, punctuation, and "&" / "and" / "y" are ignored: "Fito & Fitipaldis" and "Fito y Fitipaldis" are the same artist). The order of songs in a file doesn't matter, because each game shuffles them.
 
-**Release years**: the two-handle slider in the lobby limits the game to songs released between two years (for example only 1980–1999). It spans the earliest to the latest year in the song lists, so it grows when you add older or newer songs. The genre and language counts follow it.
+**Release years**: the two-handle slider in the lobby limits the game to songs released between two years (for example only 1980–1999). It spans the earliest to the latest year in the song lists, so it grows when you add older or newer songs. The genre and language counts follow it. Above the slider, a small bar chart shows how many songs there are from each year in the ticked genres and languages. It updates as you tick boxes or drag the handles, and years outside the chosen range are dimmed.
 
 **From a Spotify playlist**: export the playlist as a CSV (for example with Exportify), then run `python tools/csv-to-songs.py playlist.csv songs/new-genre.txt`. It writes a new song file in the format above (add `--lang en` for English songs). Check the years by hand: Spotify gives the date of the exact recording, so remasters and compilations show later years.
 
@@ -130,7 +130,7 @@ If a song has no preview on iTunes, it's skipped automatically. Skipped songs ar
 | `fonts/Flames.ttf` | The "Flames" logo and number font ([FontSpace](https://www.fontspace.com/flames-font-f25529), freeware) |
 | `img/hero-wide.jpg` | Guitarist poster on the home page on wide screens (laptops, TVs) |
 | `img/hero.jpg` | Portrait guitarist poster on the home page on phones |
-| `img/record.svg` | Vinyl record next to the logo, also used as the naming-bonus "vinyl" |
+| `img/vinyl-icon.svg` | Vinyl record with a white rim: next to the logo, and the naming-bonus "vinyl" |
 | `img/favicon.svg` | Browser tab icon (the H from the logo) |
 | `img/swirl2.jpg` | Swirl painting behind the game screens |
 | `img/swirl3.jpg` | Blue-green swirl on the mystery song card |

@@ -3,32 +3,273 @@
 # Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
 # Lines starting with # are ignored.
 
+1951 | Jackie Brenston and His Delta Cats | Rocket 88 | en
+1954 | Elvis Presley | That's All Right | en
+1955 | Chuck Berry | Maybellene | en
+1955 | Little Richard | Tutti Frutti | en
+1956 | Carl Perkins | Blue Suede Shoes | en
+1956 | Elvis Presley | Heartbreak Hotel | en
+1956 | Elvis Presley | Hound Dog | en
+1957 | Elvis Presley | All Shook Up | en
+1957 | Buddy Holly | Peggy Sue | en
+1957 | Elvis Presley | Jailhouse Rock | en
+1957 | Jerry Lee Lewis | Great Balls of Fire | en
+1958 | Chuck Berry | Johnny B. Goode | en
+1958 | Eddie Cochran | Summertime Blues | en
+1959 | Buddy Holly | It Doesn't Matter Anymore | en
+1959 | Chuck Berry | Back in the U.S.A. | en
+1960 | The Ventures | Walk, Don't Run | en
+1961 | Del Shannon | Runaway | en
+1962 | Booker T. & the M.G.'s | Green Onions | en
+1963 | The Beach Boys | Surfin' U.S.A. | en
+1963 | The Kingsmen | Louie Louie | en
+1963 | The Beatles | She Loves You | en
+1964 | The Animals | The House of the Rising Sun | en
+1964 | The Beatles | A Hard Day's Night | en
+1964 | The Kinks | You Really Got Me | en
+1964 | Roy Orbison | Oh, Pretty Woman | en
 1965 | The Rolling Stones | (I Can't Get No) Satisfaction | en
+1965 | Bob Dylan | Like a Rolling Stone | en
+1965 | The Beatles | Help! | en
+1965 | The Who | My Generation | en
+1966 | The Rolling Stones | Paint It, Black | en
+1966 | The Beach Boys | Good Vibrations | en
+1966 | The Troggs | Wild Thing | en
 1967 | The Doors | Light My Fire | en
+1967 | The Jimi Hendrix Experience | Purple Haze | en
+1967 | Jefferson Airplane | White Rabbit | en
+1967 | Procol Harum | A Whiter Shade of Pale | en
 1968 | The Jimi Hendrix Experience | All Along the Watchtower | en
+1968 | Steppenwolf | Born to Be Wild | en
+1968 | The Rolling Stones | Jumpin' Jack Flash | en
+1968 | The Beatles | Hey Jude | en
 1969 | Creedence Clearwater Revival | Bad Moon Rising | en
+1969 | David Bowie | Space Oddity | en
+1969 | The Beatles | Come Together | en
+1969 | Creedence Clearwater Revival | Fortunate Son | en
+1969 | Led Zeppelin | Whole Lotta Love | en
+1970 | Free | All Right Now | en
+1970 | The Kinks | Lola | en
+1970 | Black Sabbath | Paranoid | en
+1970 | Led Zeppelin | Immigrant Song | en
 1971 | Led Zeppelin | Stairway to Heaven | en
+1971 | The Doors | Riders on the Storm | en
+1971 | The Who | Baba O'Riley | en
+1971 | John Lennon | Imagine | en
+1972 | David Bowie | Starman | en
+1972 | Elton John | Rocket Man | en
+1972 | Eagles | Take It Easy | en
+1973 | Pink Floyd | Money | en
+1973 | Aerosmith | Dream On | en
+1973 | The Rolling Stones | Angie | en
 1974 | Lynyrd Skynyrd | Sweet Home Alabama | en
+1974 | Bachman-Turner Overdrive | You Ain't Seen Nothing Yet | en
+1974 | Queen | Killer Queen | en
 1975 | Queen | Bohemian Rhapsody | en
+1975 | Aerosmith | Walk This Way | en
+1975 | Bruce Springsteen | Born to Run | en
+1975 | Pink Floyd | Wish You Were Here | en
+1976 | Ramones | Blitzkrieg Bop | en
+1976 | Thin Lizzy | The Boys Are Back in Town | en
+1976 | Blue Öyster Cult | (Don't Fear) The Reaper | en
+1976 | Boston | More Than a Feeling | en
 1977 | Fleetwood Mac | Dreams | en
+1977 | Heart | Barracuda | en
+1977 | David Bowie | Heroes | en
+1977 | Queen | We Will Rock You | en
+1978 | Van Halen | Runnin' with the Devil | en
+1978 | The Police | Roxanne | en
+1978 | Dire Straits | Sultans of Swing | en
+1978 | The Rolling Stones | Miss You | en
 1979 | Pink Floyd | Another Brick in the Wall, Pt. 2 | en
+1979 | The Knack | My Sharona | en
+1979 | AC/DC | Highway to Hell | en
+1979 | The Clash | London Calling | en
 1980 | AC/DC | Back in Black | en
+1980 | Blondie | Call Me | en
+1980 | Joy Division | Love Will Tear Us Apart | en
+1980 | Queen | Another One Bites the Dust | en
+1980 | Ozzy Osbourne | Crazy Train | en
 1981 | Journey | Don't Stop Believin' | en
+1981 | Phil Collins | In the Air Tonight | en
+1981 | Rush | Tom Sawyer | en
+1981 | The Rolling Stones | Start Me Up | en
+1981 | Queen & David Bowie | Under Pressure | en
 1982 | Survivor | Eye of the Tiger | en
+1982 | The Clash | Should I Stay or Should I Go | en
+1982 | Toto | Africa | en
+1982 | Billy Idol | White Wedding | en
 1983 | The Police | Every Breath You Take | en
+1983 | Def Leppard | Photograph | en
+1983 | U2 | Sunday Bloody Sunday | en
+1983 | ZZ Top | Sharp Dressed Man | en
 1984 | Bruce Springsteen | Born in the U.S.A. | en
+1984 | Scorpions | Rock You Like a Hurricane | en
+1984 | Twisted Sister | We're Not Gonna Take It | en
+1984 | Prince and The Revolution | Purple Rain | en
 1985 | Dire Straits | Money for Nothing | en
+1985 | Simple Minds | Don't You (Forget About Me) | en
+1985 | Tears for Fears | Everybody Wants to Rule the World | en
+1985 | The Cure | In Between Days | en
 1986 | Bon Jovi | Livin' on a Prayer | en
+1986 | Europe | The Final Countdown | en
+1986 | Metallica | Master of Puppets | en
 1987 | Guns N' Roses | Welcome to the Jungle | en
+1987 | U2 | With or Without You | en
+1987 | Def Leppard | Pour Some Sugar on Me | en
+1987 | INXS | Need You Tonight | en
+1988 | Tracy Chapman | Fast Car | en
+1988 | Living Colour | Cult of Personality | en
+1988 | Bon Jovi | Bad Medicine | en
+1988 | Poison | Every Rose Has Its Thorn | en
+1989 | Tom Petty | Free Fallin' | en
+1989 | The Cure | Lovesong | en
+1989 | Aerosmith | Love in an Elevator | en
+1989 | Billy Joel | We Didn't Start the Fire | en
+1990 | Depeche Mode | Enjoy the Silence | en
+1990 | AC/DC | Thunderstruck | en
+1990 | Jane's Addiction | Been Caught Stealing | en
 1991 | Nirvana | Smells Like Teen Spirit | en
 1991 | R.E.M. | Losing My Religion | en
+1991 | Metallica | Enter Sandman | en
+1991 | Pearl Jam | Alive | en
+1991 | Queen | The Show Must Go On | en
 1992 | Red Hot Chili Peppers | Under the Bridge | en
+1992 | The Cure | Friday I'm in Love | en
+1992 | Alice in Chains | Would? | en
+1992 | Rage Against the Machine | Killing in the Name | en
+1993 | The Cranberries | Linger | en
+1993 | The Smashing Pumpkins | Today | en
+1993 | Nirvana | Heart-Shaped Box | en
+1993 | Meat Loaf | I'd Do Anything for Love (But I Won't Do That) | en
+1994 | Soundgarden | Black Hole Sun | en
+1994 | Green Day | Basket Case | en
+1994 | Oasis | Live Forever | en
+1994 | The Cranberries | Zombie | en
+1994 | Weezer | Buddy Holly | en
 1995 | Oasis | Wonderwall | en
+1995 | Foo Fighters | This Is a Call | en
+1995 | Alanis Morissette | You Oughta Know | en
+1995 | The Smashing Pumpkins | Bullet with Butterfly Wings | en
+1996 | Sublime | What I Got | en
+1996 | Cake | The Distance | en
+1996 | Sheryl Crow | If It Makes You Happy | en
+1997 | Blur | Song 2 | en
+1997 | The Verve | Bitter Sweet Symphony | en
+1997 | Foo Fighters | Everlong | en
+1997 | Radiohead | Karma Police | en
+1997 | Green Day | Good Riddance (Time of Your Life) | en
+1998 | Pearl Jam | Given to Fly | en
+1998 | Goo Goo Dolls | Iris | en
+1998 | Aerosmith | I Don't Want to Miss a Thing | en
+1998 | The Offspring | Pretty Fly (For a White Guy) | en
 1999 | Red Hot Chili Peppers | Scar Tissue | en
+1999 | Blink-182 | What's My Age Again? | en
+1999 | Santana feat. Rob Thomas | Smooth | en
+1999 | Foo Fighters | Learn to Fly | en
+2000 | 3 Doors Down | Kryptonite | en
+2000 | Bon Jovi | It's My Life | en
+2000 | Coldplay | Yellow | en
+2000 | Papa Roach | Last Resort | en
+2000 | U2 | Beautiful Day | en
 2001 | The Strokes | Last Nite | en
+2001 | Nickelback | How You Remind Me | en
+2001 | System of a Down | Chop Suey! | en
+2001 | Jimmy Eat World | The Middle | en
+2002 | Avril Lavigne | Complicated | en
+2002 | Coldplay | The Scientist | en
+2002 | Audioslave | Cochise | en
+2002 | Queens of the Stone Age | No One Knows | en
 2003 | The White Stripes | Seven Nation Army | en
 2003 | Linkin Park | Numb | en
+2003 | Evanescence | Bring Me to Life | en
+2003 | Jet | Are You Gonna Be My Girl | en
+2003 | Muse | Time Is Running Out | en
 2004 | Franz Ferdinand | Take Me Out | en
+2004 | Keane | Somewhere Only We Know | en
+2004 | The Killers | Somebody Told Me | en
+2004 | Modest Mouse | Float On | en
+2004 | Green Day | Boulevard of Broken Dreams | en
+2005 | System of a Down | B.Y.O.B. | en
+2005 | Fall Out Boy | Sugar, We're Goin Down | en
+2005 | Gorillaz | Feel Good Inc. | en
+2005 | Foo Fighters | Best of You | en
+2005 | Coldplay | Fix You | en
+2006 | Red Hot Chili Peppers | Dani California | en
+2006 | Snow Patrol | Chasing Cars | en
+2006 | Muse | Supermassive Black Hole | en
+2006 | My Chemical Romance | Welcome to the Black Parade | en
+2007 | Linkin Park | What I've Done | en
+2007 | Paramore | Misery Business | en
+2007 | Foo Fighters | The Pretender | en
 2008 | Kings of Leon | Use Somebody | en
+2008 | Vampire Weekend | A-Punk | en
+2008 | Coldplay | Viva la Vida | en
+2008 | Kings of Leon | Sex on Fire | en
+2009 | Phoenix | 1901 | en
+2009 | Green Day | 21 Guns | en
+2009 | Muse | Uprising | en
+2010 | Neon Trees | Animal | en
+2010 | The Black Keys | Tighten Up | en
+2010 | Linkin Park | The Catalyst | en
+2010 | My Chemical Romance | Na Na Na (Na Na Na Na Na Na Na Na Na) | en
+2011 | Awolnation | Sail | en
+2011 | Foo Fighters | Walk | en
+2011 | Coldplay | Paradise | en
+2011 | The Black Keys | Lonely Boy | en
+2012 | Fun. | Some Nights | en
+2012 | The Lumineers | Ho Hey | en
+2012 | Muse | Madness | en
+2012 | Imagine Dragons | Radioactive | en
 2013 | Arctic Monkeys | Do I Wanna Know? | en
+2013 | Bastille | Pompeii | en
+2013 | Fall Out Boy | My Songs Know What You Did in the Dark (Light Em Up) | en
+2013 | Paramore | Still Into You | en
+2013 | Queens of the Stone Age | My God Is the Sun | en
+2014 | The War on Drugs | Red Eyes | en
+2014 | Royal Blood | Figure It Out | en
+2014 | Walk the Moon | Shut Up and Dance | en
+2014 | Foo Fighters | Something from Nothing | en
+2015 | Alabama Shakes | Don't Wanna Fight | en
+2015 | Tame Impala | The Less I Know the Better | en
+2015 | Twenty One Pilots | Stressed Out | en
+2015 | Coldplay | Adventure of a Lifetime | en
+2016 | Blink-182 | Bored to Death | en
+2016 | Red Hot Chili Peppers | Dark Necessities | en
+2016 | Twenty One Pilots | Heathens | en
+2016 | Green Day | Bang Bang | en
 2017 | Imagine Dragons | Believer | en
+2017 | Portugal. The Man | Feel It Still | en
+2017 | Imagine Dragons | Thunder | en
+2017 | Foo Fighters | Run | en
+2018 | Panic! at the Disco | High Hopes | en
+2018 | Greta Van Fleet | When the Curtain Falls | en
+2019 | Cage the Elephant | Ready to Let Go | en
+2019 | Vampire Weekend | Harmony Hall | en
+2019 | The Black Keys | Lo/Hi | en
+2019 | Tool | Fear Inoculum | en
+2020 | The Strokes | The Adults Are Talking | en
+2020 | Twenty One Pilots | Level of Concern | en
+2020 | Machine Gun Kelly | Bloody Valentine | en
+2020 | Glass Animals | Heat Waves | en
+2020 | AC/DC | Shot in the Dark | en
+2021 | Weezer | All My Favorite Songs | en
+2021 | Måneskin | I Wanna Be Your Slave | en
+2021 | Twenty One Pilots | Shy Away | en
+2021 | Olivia Rodrigo | good 4 u | en
+2022 | Muse | Won't Stand Down | en
+2022 | Ghost | Call Me Little Sunshine | en
+2022 | Red Hot Chili Peppers | Black Summer | en
+2022 | The Black Keys | Wild Child | en
+2022 | Arctic Monkeys | There'd Better Be a Mirrorball | en
+2023 | Fall Out Boy | Love From the Other Side | en
+2023 | Foo Fighters | Rescued | en
+2023 | Queens of the Stone Age | Emotion Sickness | en
+2023 | The Rolling Stones | Angry | en
+2024 | Cage the Elephant | Neon Pill | en
+2024 | Pearl Jam | Dark Matter | en
+2024 | Fontaines D.C. | Starburster | en
+2024 | Linkin Park | The Emptiness Machine | en
+2025 | Ghost | Satanized | en
+2025 | Wet Leg | Catch These Fists | en
+2025 | Linkin Park | Up From the Bottom | en

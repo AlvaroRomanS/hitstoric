@@ -1,0 +1,188 @@
+# One song per line:   Year | Artist | Title | Language
+# Language: en (English) or es (Spanish).
+# Optional 5th column: an Apple Music/iTunes track ID, to force a specific recording.
+# Lines starting with # are ignored.
+
+2002 | Tego Calderón | Pa' Que Retozen | es
+2003 | Ivy Queen | Yo Quiero Bailar | es
+2003 | Don Omar | Dile | es
+2003 | Don Omar | Dale Don Dale | es
+2004 | Daddy Yankee | Gasolina | es
+2004 | Daddy Yankee | Lo Que Pasó, Pasó | es
+2004 | Héctor & Tito | Baila Morena | es
+2004 | Ángel y Khriz | Ven Báilalo | es
+2005 | Wisin & Yandel | Rakata | es
+2005 | Luny Tunes | Mayor Que Yo | es
+2005 | Calle 13 | Atrévete-Te-Te | es
+2005 | Daddy Yankee | Rompe | es
+2006 | R.K.M & Ken-Y | Down | es
+2006 | Tito "El Bambino" | Caile | es
+2007 | Wisin & Yandel | Sexy Movimiento | es
+2007 | Daddy Yankee | Impacto | es
+2008 | Daddy Yankee | Llamado de Emergencia | es
+2008 | Wisin & Yandel | Me Estás Tentando | es
+2009 | Wisin & Yandel | Abusadora | es
+2009 | Tito "El Bambino" | El Amor | es
+2010 | Don Omar | Danza Kuduro | es
+2010 | Plan B | Si No Le Contesto | es
+2010 | Plan B | Es Un Secreto | es
+2011 | Daddy Yankee feat. Prince Royce | Ven Conmigo | es
+2012 | Daddy Yankee | Limbo | es
+2012 | Don Omar | Zumba | es
+2013 | J Balvin feat. Farruko | 6 AM | es
+2014 | Nicky Jam | Travesuras | es
+2014 | J Balvin | Ay Vamos | es
+2014 | Plan B | Fanática Sensual | es
+2015 | Nicky Jam & Enrique Iglesias | El Perdón | es
+2015 | J Balvin | Ginza | es
+2015 | Maluma | Borró Cassette | es
+2015 | Gente de Zona feat. Marc Anthony | La Gozadera | es
+2016 | Nicky Jam | Hasta el Amanecer | es
+2016 | Daddy Yankee | Shaky Shaky | es
+2016 | J Balvin | Bobo | es
+2016 | J Balvin feat. Pharrell Williams, BIA & Sky | Safari | es
+2016 | Shakira feat. Maluma | Chantaje | es
+2016 | Zion & Lennox feat. J Balvin | Otra Vez | es
+2016 | Carlos Vives & Shakira | La Bicicleta | es
+2016 | CNCO | Reggaetón Lento (Bailemos) | es
+2017 | Luis Fonsi & Daddy Yankee | Despacito | es
+2017 | J Balvin & Willy William | Mi Gente | es
+2017 | Maluma | Felices los 4 | es
+2017 | Nicky Jam | El Amante | es
+2017 | Wisin feat. Ozuna | Escápate Conmigo | es
+2017 | Chris Jeday feat. J Balvin, Ozuna & Arcángel | Ahora Dice | es
+2017 | Ozuna | Se Preparó | es
+2017 | Nacho | Báilame | es
+2017 | Becky G & Bad Bunny | Mayores | es
+2017 | Farruko | Krippy Kush | es
+2018 | Daddy Yankee | Dura | es
+2018 | Nicky Jam & J Balvin | X | es
+2018 | Becky G & Natti Natasha | Sin Pijama | es
+2018 | Pedro Capó | Calma | es
+2018 | Bad Bunny feat. Drake | MIA | es
+2018 | Ozuna & Manuel Turizo | Vaina Loca | es
+2018 | Daddy Yankee & Anuel AA | Adictiva | es
+2018 | Reik feat. Ozuna & Wisin | Me Niego | es
+2018 | Piso 21 feat. Paulo Londra | Te Amo | es
+2018 | Karol G | Mi Cama | es
+2019 | Daddy Yankee feat. Snow | Con Calma | es
+2019 | ROSALÍA & J Balvin feat. El Guincho | Con Altura | es
+2019 | Bad Bunny | Callaíta | es
+2019 | J Balvin & Bad Bunny | La Canción | es
+2019 | KAROL G & Nicki Minaj | Tusa | es
+2019 | Anuel AA, Daddy Yankee, KAROL G, J Balvin & Ozuna | China | es
+2019 | Lunay | Soltera | es
+2019 | Anuel AA & KAROL G | Secreto | es
+2019 | Rauw Alejandro & Farruko | Fantasías | es
+2019 | Sech feat. Darell | Otro Trago | es
+2019 | Daddy Yankee | Que Tire Pa Lante | es
+2019 | Dalex feat. Sech, Rafa Pabön, Cazzu, Feid, Khea & Lenny Tavárez | Pa Mí (Remix) | es
+2020 | Bad Bunny, Jowell & Randy & Ñengo Flow | Safaera | es
+2020 | Bad Bunny | Yo Perreo Sola | es
+2020 | Bad Bunny & Jhay Cortez | Dákiti | es
+2020 | Maluma | Hawái | es
+2020 | KAROL G | BICHOTA | es
+2020 | KAROL G | Ay, DiOs Mío! | es
+2020 | Nio García, Brray & Juanka | La Jeepeta | es
+2020 | Jay Wheeler & Myke Towers | La Curiosidad | es
+2020 | Sech | Relación | es
+2020 | Ozuna | Caramelo | es
+2020 | Rauw Alejandro | Tattoo | es
+2020 | Myke Towers & Juhn | Bandido | es
+2021 | Rauw Alejandro | Todo de Ti | es
+2021 | Bad Bunny | Yonaguni | es
+2021 | Farruko | Pepas | es
+2021 | Sebastián Yatra & Myke Towers | Pareja del Año | es
+2021 | Aventura & Bad Bunny | Volví | es
+2021 | Maluma | Sobrio | es
+2021 | Nio García, J Balvin & Bad Bunny | AM (Remix) | es
+2021 | Rauw Alejandro | 2/Catorce | es
+2021 | Mora & Jhay Cortez | 512 | es
+2021 | Sech | Sal y Perrea | es
+2021 | J Balvin & Maria Becerra | Qué Más Pues? | es
+2021 | Justin Quiles, Chimbala & Zion & Lennox | Loco | es
+2021 | Feid | Si Tú Supieras | es
+2022 | Bad Bunny | Moscow Mule | es
+2022 | Bad Bunny & Chencho Corleone | Me Porto Bonito | es
+2022 | Bad Bunny | Tití Me Preguntó | es
+2022 | Bad Bunny & Bomba Estéreo | Ojitos Lindos | es
+2022 | Bad Bunny | Efecto | es
+2022 | KAROL G | PROVENZA | es
+2022 | Becky G & KAROL G | MAMIII | es
+2022 | KAROL G & Maldy | GATÚBELA | es
+2022 | Cris Mj | Una Noche en Medellín | es
+2022 | Mora & Feid | La Inocente | es
+2022 | Feid | Feliz Cumpleaños Ferxxo | es
+2022 | Feid | Normal | es
+2022 | Ozuna & Feid | Hey Mor | es
+2022 | Rauw Alejandro, Lyanno & Brray | LOKERA | es
+2022 | Wisin & Yandel & ROSALÍA | Besos Moja2 | es
+2022 | Arcángel & Bad Bunny | La Jumpa | es
+2022 | Bizarrap & Quevedo | Quevedo: Bzrp Music Sessions, Vol. 52 | es
+2023 | KAROL G & Shakira | TQG | es
+2023 | Saiko, Quevedo, Feid & Mora | POLARIS - Remix | es
+2023 | Feid & Young Miko | Classy 101 | es
+2023 | Quevedo | Columbia | es
+2023 | Yng Lvcas & Peso Pluma | La Bebé (Remix) | es
+2023 | Bad Bunny | WHERE SHE GOES | es
+2023 | Bad Bunny | MONACO | es
+2023 | Bad Bunny & Feid | PERRO NEGRO | es
+2023 | Bad Bunny & Young Miko | FINA | es
+2023 | KAROL G & Peso Pluma | QLONA | es
+2023 | ROSALÍA & Rauw Alejandro | BESO | es
+2023 | Myke Towers | LALA | es
+2023 | Sky Rompiendo, Feid & Myke Towers | El Cielo | es
+2023 | Feid & Sean Paul | Niña Bonita | es
+2023 | Feid & ATL Jacob | LUNA | es
+2023 | Jhayco | Holanda | es
+2023 | Ryan Castro & Peso Pluma | QUEMA | es
+2023 | Darell | Lollipop | es
+2024 | FloyyMenor & Cris Mj | Gata Only | es
+2024 | Cris Mj | SI NO ES CONTIGO | es
+2024 | KAROL G | Si Antes Te Hubiera Conocido | es
+2024 | Rvssian, Rauw Alejandro & Ayra Starr | Santa | es
+2024 | Blessd & Ovy On The Drums | Mírame | es
+2024 | Bizarrap & Young Miko | Young Miko: Bzrp Music Sessions, Vol. 58 | es
+2024 | Kapo | Ohnana | es
+2024 | Kapo | UWAIE | es
+2024 | Myke Towers & benny blanco | DEGENERE | es
+2024 | Rauw Alejandro & Romeo Santos | Khé? | es
+2024 | Rauw Alejandro & Feid | Revolú | es
+2024 | KAROL G, Feid & DFZM feat. Ovy On The Drums, J Balvin, Maluma, Ryan Castro & Blessd | +57 | es
+2024 | Shakira | Soltera | es
+2024 | Omar Courtz & De La Rose | Qué Vas Hacer Hoy? | es
+2024 | FloyyMenor | PELIGROSA | es
+2025 | Bad Bunny | VOY A LLeVARTE PA PR | es
+2025 | Bad Bunny | DtMF | es
+2025 | Bad Bunny | EoO | es
+2025 | Bad Bunny, Omar Courtz & Dei V | VeLDÁ | es
+2025 | W Sound, Beéle & Ovy On The Drums | La Plena (W Sound 05) | es
+2025 | Beéle | no tiene sentido | es
+2025 | Beéle | si te pillara | es
+2025 | Beéle | top diesel | es
+2025 | KAROL G | Latina Foreva | es
+2025 | KAROL G & Feid | Verano Rosa | es
+2025 | Feid | KELOIDE | es
+2025 | Mora & De La Rose | Aurora | es
+2025 | Mora & Young Miko | Toa | es
+2025 | Mora & Ryan Castro | Mil Vidas | es
+2025 | Rauw Alejandro | GuabanSexxx | es
+2025 | Ryan Castro, Kapo & Gangsta | LA VILLA | es
+2025 | Young Miko | Meiomi | es
+2025 | Bizarrap & Daddy Yankee | Daddy Yankee: Bzrp Music Sessions, Vol. 0 | es
+2025 | Bizarrap & J Balvin | J Balvin: Bzrp Music Sessions, Vol. 62 | es
+2026 | Quevedo | Ni borracho | es
+2026 | Quevedo | Scandic | es
+2026 | Quevedo & Elvis Crespo | La Graciosa | es
+2026 | J Balvin & Ryan Castro | Pal Agua | es
+2026 | J Balvin & Ryan Castro feat. Eladio Carrión | GWA | es
+2026 | Blessd & Myke Towers | HOLA QUÉ TAL | es
+2026 | KAROL G | MATADORA | es
+2026 | KAROL G, Judeline & rusowsky | BbY WOW | es
+2026 | Ozuna & Omar Courtz | ZIZI | es
+2026 | Feid, El Americano 4KT & Pirlo | PARADIXE | es
+2026 | Feid & Yandel | PENXAMIENTOS DE MADRUGADA | es
+2026 | Feid & Bad Gyal | DE DIOR XL | es
+2026 | Dei V, Myke Towers & Nicky Jam | UNA DE UNA | es
+2026 | Dei V & Rauw Alejandro | All Night | es
+2026 | Omar Courtz | Por Si Mañana No Estoy | es
